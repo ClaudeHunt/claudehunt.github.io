@@ -31,5 +31,6 @@ jobs:
           git add data/facts
           git diff --cached --quiet && exit 0
           git commit -m 'Refresh skill facts and security scans'
+          git pull --rebase
           git push
           gh workflow run deploy.yml
