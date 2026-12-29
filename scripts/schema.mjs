@@ -29,6 +29,8 @@ export const Skill = z.strictObject({
   install: z.string().max(300).optional(),
   added: day,
   addedBy: handle,
+  // Set by a person who has confirmed a real problem. Automatic scans never set this.
+  warning: z.strictObject({ reason: z.string().min(20).max(400), by: handle, date: day }).optional(),
   // Only filled in after someone has really used it. Points out of 45.
   handsOn: z.strictObject({
     usefulness: z.number().int().min(0).max(35),
@@ -51,7 +53,7 @@ export const Facts = z.strictObject({
   readmeHasInstall: z.boolean(),
   archived: z.boolean(),
   scan: z.strictObject({
-    status: z.enum(['clear', 'caution', 'risky', 'unscanned']),
+    status: z.enum(['clear', 'caution', 'unscanned']),
     tool: z.string(),
     date: day,
     commit: z.string(),

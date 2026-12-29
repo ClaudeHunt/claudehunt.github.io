@@ -1,7 +1,7 @@
 // Updates data/facts for every listed skill. With --scan it also runs SkillSpector.
 // Nothing from a listed repository is ever executed: files are only fetched and read.
 import { execFile } from 'node:child_process';
-import { mkdir, mkdtemp, rename, rm } from 'node:fs/promises';
+import { mkdir, mkdtemp, readdir, rename, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { basename, join } from 'node:path';
 import { promisify } from 'node:util';
@@ -9,7 +9,10 @@ import { github, pool, readAll, today, writeJson } from './lib.mjs';
 
 const run = promisify(execFile);
 const BIN = process.env.SKILLSPECTOR_BIN ?? 'skillspector';
-const MAX_SKILLS = 25;
+const MAX_SKILLS = 10;
+const PARALLEL = Number(process.env.SCAN_PARALLEL ?? 2); // each scan needs about half a gigabyte of memory
+// Not signs of risk: AE1 appears because we leave out media files, LP3 is a missing optional header.
+const IGNORED = new Set(['AE1', 'LP3']);
 const MEDIA = ['mp4', 'mov', 'webm', 'png', 'jpg', 'jpeg', 'gif', 'webp', 'mp3', 'wav', 'ttf', 'otf', 'woff', 'woff2', 'glb', 'hdr'];
 const env = { ...process.env, PYTHONUTF8: '1', GIT_LFS_SKIP_SMUDGE: '1', GIT_TERMINAL_PROMPT: '0' };
 
@@ -24,9 +27,29 @@ export function skillDirs(paths) {
   return [...seen.values()];
 }
 
-export function verdict(skills) {
-  if (skills.some((s) => ['HIGH', 'CRITICAL'].includes(s.risk_severity))) return 'risky';
-  return skills.some((s) => s.risk_severity !== 'LOW' || s.finding_count > 0) ? 'caution' : 'clear';
+export const matches = (skill) => skill.issues.filter((i) => !IGNORED.has(i.id));
+
+async function runScanner(path, recursive, timeout) {
+  const args = ['scan', path, '--no-llm', '--format', 'json', ...(recursive ? ['--recursive'] : [])];
+  const job = run(BIN, args, { env, maxBuffer: 1 << 28 });
+  // On Windows a plain timeout stops only the launcher and leaves the real scanner running.
+  const timer = setTimeout(() => {
+    if (process.platform === 'win32') execFile('taskkill', ['/pid', String(job.child.pid), '/T', '/F'], () => {});
+    else job.child.kill('SIGKILL');
+  }, timeout);
+  const { stdout } = await job
+    .catch((e) => { if (e.stdout?.trimStart().startsWith('{')) return e; throw e; }) // a non-zero exit can just mean matches
+    .finally(() => clearTimeout(timer));
+  const out = JSON.parse(stdout);
+  return (out.skills ?? [out]).filter((s) => s.execution_successful !== false && s.issues);
+}
+
+/** All at once is quick. If one huge skill makes that time out, scan them one by one and skip only that one. */
+async function scanFolders(stage) {
+  try { return await runScanner(stage, true, 90_000); } catch { /* fall through */ }
+  const done = [];
+  for (const d of await readdir(stage)) done.push(...await runScanner(join(stage, d), false, 45_000).catch(() => []));
+  return done;
 }
 
 async function scan(repo) {
@@ -48,21 +71,19 @@ async function scan(repo) {
       if (d) await rename(join(src, d), join(stage, `${i}-${basename(d)}`));
       else { await rm(join(src, '.git'), { recursive: true, force: true }); await rename(src, join(stage, 'root')); }
     }
-    const { stdout } = await run(BIN, ['scan', stage, '--no-llm', '--recursive', '--format', 'json'], { env, timeout: 240_000, maxBuffer: 1 << 28 })
-      .catch((e) => { if (e.stdout?.trimStart().startsWith('{')) return e; throw e; }); // non-zero exit just means findings
-    const out = JSON.parse(stdout);
-    const skills = out.skills.filter((s) => s.execution_successful);
+    const skills = await scanFolders(stage);
     base.tool = `SkillSpector ${skills[0]?.metadata?.skillspector_version ?? ''}`.trim();
     if (!skills.length) return { ...base, status: 'unscanned', note: 'The scanner could not read this repository.' };
     const rules = new Map();
-    for (const issue of skills.flatMap((s) => s.issues)) {
+    for (const issue of skills.flatMap(matches)) {
       const id = issue.id ?? issue.rule_id ?? 'unknown';
       const r = rules.get(id) ?? { id, title: String(issue.pattern ?? issue.category ?? issue.title ?? id).slice(0, 80), severity: String(issue.severity ?? '').toLowerCase(), count: 0 };
       r.count++; rules.set(id, r);
     }
+    const flagged = skills.filter((s) => matches(s).length).length;
     return {
-      ...base, status: verdict(skills), skillsScanned: skills.length,
-      skillsFlagged: skills.filter((s) => s.finding_count > 0).length,
+      ...base, status: flagged ? 'caution' : 'clear', skillsScanned: skills.length,
+      skillsFlagged: flagged,
       rules: [...rules.values()].sort((a, b) => b.count - a.count).slice(0, 8),
       ...(found.length > skills.length && { note: `Scanned ${skills.length} of ${found.length} skills in this collection.` }),
     };
@@ -80,7 +101,7 @@ if (process.argv[1]?.endsWith('refresh-skills.mjs')) {
   const old = new Map((await readAll('facts')).map((f) => [f.data.slug, f.data]));
   const list = (await readAll('skills')).map((s) => s.data).filter((s) => !only.length || only.includes(s.slug));
   let failed = 0;
-  await pool(list, 4, async (s) => {
+  await pool(list, PARALLEL, async (s) => {
     try {
       const [r, readme] = await Promise.all([
         github(`repos/${s.repo}`),

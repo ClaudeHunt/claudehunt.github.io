@@ -17,9 +17,9 @@ export function totalScore(skill, facts, now) {
   return { auto, hands: h ? h.usefulness + h.originality : null, total: h ? auto.total + h.usefulness + h.originality : null };
 }
 
-/** Tested skills first, then by automatic points; risky ones sink to the bottom. */
+/** Tested skills first, then by automatic points; confirmed risks sink to the bottom. */
 export function rank(rows) {
-  const key = (r) => [r.facts?.scan?.status === 'risky' ? 1 : 0, r.score.total === null ? 1 : 0, -(r.score.total ?? r.score.auto.total), -(r.facts?.stars ?? 0)];
+  const key = (r) => [r.skill.warning ? 1 : 0, r.score.total === null ? 1 : 0, -(r.score.total ?? r.score.auto.total), -(r.facts?.stars ?? 0)];
   return [...rows].sort((a, b) => {
     const x = key(a), y = key(b);
     for (let i = 0; i < x.length; i++) if (x[i] !== y[i]) return x[i] - y[i];

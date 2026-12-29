@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { shortlist } from '../scripts/collect.mjs';
 import { urlKey } from '../scripts/lib.mjs';
-import { skillDirs, verdict } from '../scripts/refresh-skills.mjs';
+import { matches, skillDirs } from '../scripts/refresh-skills.mjs';
 import { autoScore, rank, totalScore } from '../scripts/score.mjs';
 import { spamReason } from '../scripts/spam.mjs';
 import { check } from '../scripts/validate.mjs';
@@ -47,18 +47,16 @@ test('automatic score stays within 55 and falls with neglect', () => {
 });
 
 test('ranking: tested first, risky last', () => {
-  const facts = (stars, status = 'clear') => ({ readmeLength: 4000, readmeHasInstall: true, license: 'MIT', pushed: '2026-12-27', archived: false, stars, scan: { status } });
-  const row = (name, f, handsOn) => ({ skill: { name, handsOn }, facts: f, score: totalScore({ handsOn }, f, new Date('2026-12-28')) });
-  const out = rank([row('risky', facts(1e6, 'risky')), row('popular', facts(1e5)), row('tested', facts(10), { usefulness: 20, originality: 5 })]);
+  const facts = (stars) => ({ readmeLength: 4000, readmeHasInstall: true, license: 'MIT', pushed: '2026-12-27', archived: false, stars });
+  const row = (name, f, handsOn, warning) => ({ skill: { name, handsOn, warning }, facts: f, score: totalScore({ handsOn }, f, new Date('2026-12-28')) });
+  const out = rank([row('risky', facts(1e6), undefined, { reason: 'steals keys' }), row('popular', facts(1e5)), row('tested', facts(10), { usefulness: 20, originality: 5 })]);
   assert.deepEqual(out.map((r) => r.skill.name), ['tested', 'popular', 'risky']);
 });
 
 test('scan helpers', () => {
   assert.deepEqual(skillDirs(['skills/a/SKILL.md', '.cursor/skills/a/SKILL.md', 'skills/b/SKILL.md', 'tests/c/SKILL.md', 'README.md']), ['skills/a', 'skills/b']);
   assert.deepEqual(skillDirs(['SKILL.md']), ['']);
-  assert.equal(verdict([{ risk_severity: 'LOW', finding_count: 0 }]), 'clear');
-  assert.equal(verdict([{ risk_severity: 'LOW', finding_count: 2 }]), 'caution');
-  assert.equal(verdict([{ risk_severity: 'LOW', finding_count: 0 }, { risk_severity: 'HIGH', finding_count: 1 }]), 'risky');
+  assert.equal(matches({ issues: [{ id: 'AE1' }, { id: 'E2' }] }).length, 1);
 });
 
 test('validation rejects unfinished drafts, repeats and unknown skills', () => {
