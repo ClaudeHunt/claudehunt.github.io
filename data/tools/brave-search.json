@@ -1,0 +1,14 @@
+{
+  "slug": "brave-search",
+  "name": "Brave Search",
+  "kind": "mcp",
+  "group": "web",
+  "repo": "brave/brave-search-mcp-server",
+  "maker": "Brave",
+  "by": "official",
+  "does": "Search the web, news and local places with Brave’s own index.",
+  "connect": "claude mcp add brave-search --env BRAVE_API_KEY=YOUR_KEY -- npx -y @brave/brave-search-mcp-server --transport stdio",
+  "note": "Needs a Brave Search API key.",
+  "added": "2026-12-28",
+  "addedBy": "Anjan50"
+}

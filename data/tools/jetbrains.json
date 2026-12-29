@@ -1,0 +1,12 @@
+{
+  "slug": "jetbrains",
+  "name": "JetBrains",
+  "kind": "helper",
+  "group": "places",
+  "url": "https://code.claude.com/docs/en/jetbrains",
+  "maker": "Anthropic",
+  "by": "anthropic",
+  "does": "Claude Code inside IntelliJ, PyCharm, WebStorm and the others.",
+  "added": "2026-12-28",
+  "addedBy": "Anjan50"
+}

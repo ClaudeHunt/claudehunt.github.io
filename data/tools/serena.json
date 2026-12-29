@@ -1,0 +1,13 @@
+{
+  "slug": "serena",
+  "name": "Serena",
+  "kind": "mcp",
+  "group": "code",
+  "repo": "oraios/serena",
+  "maker": "Oraios",
+  "by": "community",
+  "does": "Finds and edits code by function and class name, which helps in big projects.",
+  "note": "Worth it for large codebases. Small ones do not need it.",
+  "added": "2026-12-28",
+  "addedBy": "Anjan50"
+}

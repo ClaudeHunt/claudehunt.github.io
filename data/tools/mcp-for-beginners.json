@@ -1,0 +1,12 @@
+{
+  "slug": "mcp-for-beginners",
+  "name": "MCP for Beginners",
+  "kind": "helper",
+  "group": "build",
+  "repo": "microsoft/mcp-for-beginners",
+  "maker": "Microsoft",
+  "by": "community",
+  "does": "A free course on MCP with examples in six languages.",
+  "added": "2026-12-28",
+  "addedBy": "Anjan50"
+}

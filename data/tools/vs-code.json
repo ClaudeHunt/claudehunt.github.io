@@ -1,0 +1,12 @@
+{
+  "slug": "vs-code",
+  "name": "VS Code",
+  "kind": "helper",
+  "group": "places",
+  "url": "https://code.claude.com/docs/en/vs-code",
+  "maker": "Anthropic",
+  "by": "anthropic",
+  "does": "Claude Code in the editor, with changes shown side by side.",
+  "added": "2026-12-28",
+  "addedBy": "Anjan50"
+}

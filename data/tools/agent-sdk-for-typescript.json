@@ -1,0 +1,13 @@
+{
+  "slug": "agent-sdk-for-typescript",
+  "name": "Agent SDK for TypeScript",
+  "kind": "agent",
+  "group": "anthropic",
+  "repo": "anthropics/claude-agent-sdk-typescript",
+  "maker": "Anthropic",
+  "by": "anthropic",
+  "does": "The same engine for JavaScript and TypeScript programs.",
+  "connect": "npm install @anthropic-ai/claude-agent-sdk",
+  "added": "2026-12-28",
+  "addedBy": "Anjan50"
+}

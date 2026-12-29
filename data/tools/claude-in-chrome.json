@@ -1,0 +1,13 @@
+{
+  "slug": "claude-in-chrome",
+  "name": "Claude in Chrome",
+  "kind": "helper",
+  "group": "places",
+  "url": "https://code.claude.com/docs/en/chrome",
+  "maker": "Anthropic",
+  "by": "anthropic",
+  "does": "Claude reads and uses web pages in your own browser.",
+  "note": "It sees sites where you are signed in. Watch what it does.",
+  "added": "2026-12-28",
+  "addedBy": "Anjan50"
+}

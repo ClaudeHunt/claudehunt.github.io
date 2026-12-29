@@ -1,0 +1,13 @@
+{
+  "slug": "composio",
+  "name": "Composio",
+  "kind": "mcp",
+  "group": "automation",
+  "repo": "ComposioHQ/composio",
+  "maker": "Composio",
+  "by": "community",
+  "does": "One connection to thousands of actions in other apps, with sign-in handled.",
+  "note": "Your app access goes through their service.",
+  "added": "2026-12-28",
+  "addedBy": "Anjan50"
+}

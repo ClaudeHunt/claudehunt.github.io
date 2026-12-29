@@ -1,0 +1,14 @@
+{
+  "slug": "beads",
+  "name": "Beads",
+  "kind": "agent",
+  "group": "methods",
+  "repo": "gastownhall/beads",
+  "maker": "Gas Town Hall",
+  "by": "community",
+  "does": "A task list that agents can read and update, so long jobs survive a new session.",
+  "connect": "bd setup claude",
+  "note": "Install the bd program first.",
+  "added": "2026-12-28",
+  "addedBy": "Anjan50"
+}

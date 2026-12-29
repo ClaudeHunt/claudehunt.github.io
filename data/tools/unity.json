@@ -1,0 +1,13 @@
+{
+  "slug": "unity",
+  "name": "Unity",
+  "kind": "mcp",
+  "group": "design",
+  "repo": "CoplayDev/unity-mcp",
+  "maker": "Coplay",
+  "by": "community",
+  "does": "Create scenes, scripts and objects in the Unity game editor.",
+  "note": "Use version control, because it changes your project.",
+  "added": "2026-12-28",
+  "addedBy": "Anjan50"
+}

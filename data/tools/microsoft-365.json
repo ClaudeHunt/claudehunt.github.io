@@ -1,0 +1,13 @@
+{
+  "slug": "microsoft-365",
+  "name": "Microsoft 365",
+  "kind": "mcp",
+  "group": "apps",
+  "url": "https://claude.ai/directory/ce0c9cda-5ea5-44c5-9cf2-40810dfa6582",
+  "maker": "Microsoft 365",
+  "by": "official",
+  "does": "Reach Outlook, Teams, SharePoint and OneDrive from one chat.",
+  "note": "At work, your admin may need to allow it first.",
+  "added": "2026-12-28",
+  "addedBy": "Anjan50"
+}

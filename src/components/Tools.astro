@@ -1,0 +1,44 @@
+---
+import { MADE_BY, TOOLS, compact, longDate, tools } from '../lib/data.js';
+import Icon from './Icon.astro';
+const { kind } = Astro.props;
+const PLACES = ['First place', 'Second place', 'Third place'];
+const place = (t) => (PLACES.indexOf(t.award?.label) + 1) || 9;
+const mine = tools.filter((t) => t.kind === kind).sort((a, b) => place(a) - place(b));
+const groups = Object.entries(TOOLS[kind]).map(([key, name]) => [key, name, mine.filter((t) => t.group === key)]);
+---
+<div class="tool-filter">
+  <div class="search"><Icon name="search" /><label class="sr" for="tool-q">Search this page</label><input id="tool-q" type="search" placeholder="Search this page" autocomplete="off" /></div>
+  {groups.length > 2 && <ul class="chips">{groups.map(([key, name]) => <li><a href={`#${key}`}>{name}</a></li>)}</ul>}
+</div>
+<p class="empty" role="status" data-none hidden>Nothing here matches. Try a shorter word.</p>
+{groups.map(([key, name, list]) => (
+  <section class="tool-group" id={key}>
+    <h2>{name}</h2>
+    <ul class="tools">{list.map((t) => (
+      <li class="tool copy" id={`tool-${t.slug}`} data-text={`${t.name} ${t.maker} ${t.does} ${name}`.toLowerCase()}>
+        <h3><a href={t.link} rel="noopener">{t.name}</a></h3>
+        <p class="tags">{t.award ? <a class="tag winner" href={t.award.source} rel="noopener"><Icon name="trophy" />{t.award.label}</a> : <span class={`tag ${t.by}`}>{MADE_BY[t.by]}</span>}
+          {t.facts && <span class="stars"><Icon name="star" />{compact(t.facts.stars)}<span class="sr"> GitHub stars</span></span>}</p>
+        <p>{t.does}</p>
+        {t.connect && <details><summary>How to add it</summary><pre tabindex="0">{t.connect}</pre><button class="button" type="button" data-copy>Copy</button></details>}
+        {t.note && <p class="note">{t.note}</p>}
+        <p class="small">By {t.maker}{t.facts && `, updated ${longDate(t.facts.pushed)}`}</p>
+      </li>
+    ))}</ul>
+  </section>
+))}
+<script>
+  const q = document.querySelector<HTMLInputElement>('#tool-q')!;
+  const groups = [...document.querySelectorAll<HTMLElement>('.tool-group')];
+  q.addEventListener('input', () => {
+    const words = q.value.toLowerCase().split(/\s+/).filter(Boolean);
+    let any = false;
+    for (const g of groups) {
+      let n = 0;
+      for (const t of g.querySelectorAll<HTMLElement>('.tool')) { t.hidden = !words.every((w) => t.dataset.text!.includes(w)); if (!t.hidden) n++; }
+      g.hidden = !n; any ||= n > 0;
+    }
+    document.querySelector<HTMLElement>('[data-none]')!.hidden = any;
+  });
+</script>

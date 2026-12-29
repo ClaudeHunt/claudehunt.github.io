@@ -1,0 +1,16 @@
+{
+  "slug": "conductr",
+  "name": "Conductr",
+  "kind": "winner",
+  "group": "opus-4-6",
+  "repo": "nanassound/conductr",
+  "maker": "Asep Bagja Priandana",
+  "by": "community",
+  "does": "A band in the browser that plays along with you.",
+  "award": {
+    "label": "Creative exploration prize",
+    "source": "https://claude.com/blog/meet-the-winners-of-our-built-with-opus-4-6-claude-code-hackathon"
+  },
+  "added": "2026-12-28",
+  "addedBy": "Anjan50"
+}

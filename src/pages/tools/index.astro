@@ -1,0 +1,24 @@
+---
+import Page from '../../layouts/Page.astro';
+import ToolNav from '../../components/ToolNav.astro';
+import { ICONS } from '../../lib/icons.js';
+import { tools } from '../../lib/data.js';
+const n = (k) => tools.filter((t) => t.kind === k).length;
+const cards = [
+  ['/tools/mcp/', 'plug', 'MCP servers', `${n('mcp')} picked servers that connect Claude to email, code, databases and more. Search the whole official registry too.`, 'coding'],
+  ['/tools/agents/', 'gear', 'Agents', `${n('agent')} agents, subagent collections and kits that work with Claude.`, 'video'],
+  ['/tools/integrations/', 'box', 'Integrations and helpers', `Claude in your browser, editor and office apps, and ${n('helper') - 9} helpers around Claude Code.`, 'jobs'],
+  ['/tools/winners/', 'trophy', 'Hackathon winners', `${n('winner')} projects that won Anthropic’s “Built with Opus” hackathons.`, 'writing'],
+];
+---
+<Page title="Tools that work with Claude" description="MCP servers, agents, integrations and hackathon winners, each with a plain explanation, the maker and a source link.">
+  <div class="wrap page">
+    <h1>Tools that work with Claude</h1>
+    <p class="intro">Start with one tool that removes a job you do by hand every week. Each entry says who made it and what to watch out for.</p>
+    <ToolNav />
+    <ul class="doors">{cards.map(([h, icon, name, text, tint]) => <li class={tint}><svg viewBox="0 0 48 48" aria-hidden="true" set:html={ICONS[icon]} /><h2><a class="cover" href={h}>{name}</a></h2><p>{text}</p></li>)}</ul>
+    <section class="block-top prose"><h2>Before you connect anything</h2>
+      <ul class="steps"><li>Check who made it. “Official” means the company behind the service made it. “Community” means somebody else did.</li><li>Give it the smallest access that works, and a test account if you can.</li><li>Let it read first. Add sending, buying or deleting later, if ever.</li></ul>
+      <p>We read each project’s page, but we have not tested or security-scanned these tools. New to all this? Read <a href="/learn/connectors/">how connectors work</a> and <a href="/learn/stay-safe/">how to stay safe</a> first.</p></section>
+  </div>
+</Page>

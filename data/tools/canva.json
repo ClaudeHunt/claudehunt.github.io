@@ -1,0 +1,13 @@
+{
+  "slug": "canva",
+  "name": "Canva",
+  "kind": "mcp",
+  "group": "design",
+  "url": "https://claude.ai/directory/eb9240f2-e1c1-43c1-828f-0fda40c22e4c",
+  "maker": "Canva",
+  "by": "official",
+  "does": "Search, create and export Canva designs from a chat.",
+  "note": "Added with one click in the Claude app.",
+  "added": "2026-12-28",
+  "addedBy": "Anjan50"
+}

@@ -1,0 +1,12 @@
+{
+  "slug": "remote-control",
+  "name": "Remote Control",
+  "kind": "helper",
+  "group": "places",
+  "url": "https://code.claude.com/docs/en/remote-control",
+  "maker": "Anthropic",
+  "by": "anthropic",
+  "does": "Follow and steer a session on your computer from your phone.",
+  "added": "2026-12-28",
+  "addedBy": "Anjan50"
+}

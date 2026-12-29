@@ -1,0 +1,12 @@
+{
+  "slug": "pydantic-ai",
+  "name": "Pydantic AI",
+  "kind": "agent",
+  "group": "frameworks",
+  "repo": "pydantic/pydantic-ai",
+  "maker": "Pydantic",
+  "by": "community",
+  "does": "Python agents whose answers are checked against the shape you define.",
+  "added": "2026-12-28",
+  "addedBy": "Anjan50"
+}

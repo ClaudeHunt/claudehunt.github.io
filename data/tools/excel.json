@@ -1,0 +1,14 @@
+{
+  "slug": "excel",
+  "name": "Excel",
+  "kind": "mcp",
+  "group": "data",
+  "repo": "haris-musa/excel-mcp-server",
+  "maker": "Haris Musa",
+  "by": "community",
+  "does": "Create and edit Excel files without opening Excel.",
+  "connect": "claude mcp add excel --scope user -- uvx excel-mcp-server stdio --allow-dir /path/to/workbooks",
+  "note": "Give it a folder of copies.",
+  "added": "2026-12-28",
+  "addedBy": "Anjan50"
+}

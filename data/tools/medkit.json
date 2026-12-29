@@ -1,0 +1,17 @@
+{
+  "slug": "medkit",
+  "name": "Medkit",
+  "kind": "winner",
+  "group": "opus-4-7",
+  "repo": "bedriyan/medkit-app",
+  "maker": "Bedirhan Keskin",
+  "by": "community",
+  "does": "Medical students talk to a simulated patient and practise a diagnosis.",
+  "note": "Look, but do not reuse: the project says it is not licensed for sharing.",
+  "award": {
+    "label": "First place",
+    "source": "https://claude.com/blog/meet-the-winners-of-built-with-opus-4-7-claude-code-hackathon"
+  },
+  "added": "2026-12-28",
+  "addedBy": "Anjan50"
+}

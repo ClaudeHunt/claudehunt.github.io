@@ -1,0 +1,12 @@
+{
+  "slug": "t3-code",
+  "name": "T3 Code",
+  "kind": "helper",
+  "group": "sessions",
+  "repo": "pingdotgg/t3code",
+  "maker": "Ping",
+  "by": "community",
+  "does": "Control Claude Code and other agents from a computer or phone.",
+  "added": "2026-12-28",
+  "addedBy": "Anjan50"
+}

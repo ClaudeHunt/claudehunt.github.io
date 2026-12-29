@@ -1,0 +1,13 @@
+{
+  "slug": "n8n",
+  "name": "n8n",
+  "kind": "mcp",
+  "group": "automation",
+  "repo": "czlonkowski/n8n-mcp",
+  "maker": "Romuald Członkowski",
+  "by": "community",
+  "does": "Build n8n automations by describing them.",
+  "note": "Test a new flow on a copy before you switch it on.",
+  "added": "2026-12-28",
+  "addedBy": "Anjan50"
+}

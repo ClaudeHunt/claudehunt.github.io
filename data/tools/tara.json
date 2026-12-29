@@ -1,0 +1,16 @@
+{
+  "slug": "tara",
+  "name": "TARA",
+  "kind": "winner",
+  "group": "opus-4-6",
+  "repo": "Kye256/tara-transport-assessment",
+  "maker": "Kyeyune Kazibwe",
+  "by": "community",
+  "does": "Turns dashcam video of a road into a full investment report.",
+  "award": {
+    "label": "“Keep Thinking” prize",
+    "source": "https://claude.com/blog/meet-the-winners-of-our-built-with-opus-4-6-claude-code-hackathon"
+  },
+  "added": "2026-12-28",
+  "addedBy": "Anjan50"
+}

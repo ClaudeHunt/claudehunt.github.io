@@ -1,0 +1,13 @@
+{
+  "slug": "mcp-toolbox-for-databases",
+  "name": "MCP Toolbox for Databases",
+  "kind": "mcp",
+  "group": "data",
+  "repo": "googleapis/mcp-toolbox",
+  "maker": "Google",
+  "by": "official",
+  "does": "Connect many databases with safe, prepared queries for a team.",
+  "note": "More setup than the others, and more control.",
+  "added": "2026-12-28",
+  "addedBy": "Anjan50"
+}

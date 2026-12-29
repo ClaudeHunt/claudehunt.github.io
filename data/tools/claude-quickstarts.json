@@ -1,0 +1,12 @@
+{
+  "slug": "claude-quickstarts",
+  "name": "Claude Quickstarts",
+  "kind": "agent",
+  "group": "anthropic",
+  "repo": "anthropics/claude-quickstarts",
+  "maker": "Anthropic",
+  "by": "anthropic",
+  "does": "Working example apps to copy, such as a support agent and computer use.",
+  "added": "2026-12-28",
+  "addedBy": "Anjan50"
+}

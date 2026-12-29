@@ -1,0 +1,12 @@
+{
+  "slug": "awesome-claude-code-subagents",
+  "name": "Awesome Claude Code Subagents",
+  "kind": "agent",
+  "group": "helpers",
+  "repo": "VoltAgent/awesome-claude-code-subagents",
+  "maker": "VoltAgent",
+  "by": "community",
+  "does": "More than 100 ready-made subagents, sorted by job. Take only the ones you need.",
+  "added": "2026-12-28",
+  "addedBy": "Anjan50"
+}

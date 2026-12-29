@@ -1,0 +1,12 @@
+{
+  "slug": "archon",
+  "name": "Archon",
+  "kind": "agent",
+  "group": "methods",
+  "repo": "coleam00/Archon",
+  "maker": "Cole Medin",
+  "by": "community",
+  "does": "Write your process once and have coding agents follow the same steps each time.",
+  "added": "2026-12-28",
+  "addedBy": "Anjan50"
+}

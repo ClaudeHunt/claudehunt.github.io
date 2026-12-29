@@ -1,0 +1,13 @@
+{
+  "slug": "gas-town",
+  "name": "Gas Town",
+  "kind": "agent",
+  "group": "methods",
+  "repo": "gastownhall/gastown",
+  "maker": "Gas Town Hall",
+  "by": "community",
+  "does": "Runs many coding agents side by side and keeps track of their work.",
+  "note": "For experienced users. It can use up a limit quickly.",
+  "added": "2026-12-28",
+  "addedBy": "Anjan50"
+}

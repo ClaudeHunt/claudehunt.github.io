@@ -1,0 +1,13 @@
+{
+  "slug": "grafana",
+  "name": "Grafana",
+  "kind": "mcp",
+  "group": "cloud",
+  "repo": "grafana/mcp-grafana",
+  "maker": "Grafana Labs",
+  "by": "official",
+  "does": "Ask about dashboards, metrics and alerts in plain language.",
+  "note": "Needs a service account token. A read-only one is enough.",
+  "added": "2026-12-28",
+  "addedBy": "Anjan50"
+}

@@ -1,0 +1,13 @@
+{
+  "slug": "google-calendar",
+  "name": "Google Calendar",
+  "kind": "mcp",
+  "group": "apps",
+  "url": "https://claude.ai/directory/2a838eaa-f7b4-4bc2-bd47-c326f3c813c5",
+  "maker": "Google",
+  "by": "official",
+  "does": "See your day, find free time and prepare for meetings.",
+  "note": "Added with one click in the Claude app.",
+  "added": "2026-12-28",
+  "addedBy": "Anjan50"
+}

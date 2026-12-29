@@ -1,0 +1,45 @@
+---
+import Page from '../../layouts/Page.astro';
+import ToolNav from '../../components/ToolNav.astro';
+import Tools from '../../components/Tools.astro';
+import Icon from '../../components/Icon.astro';
+---
+<Page title="MCP servers for Claude" description="Picked MCP servers with the command to add each one, plus a live search of the whole official MCP registry.">
+  <div class="wrap page">
+    <h1>MCP servers</h1>
+    <p class="intro">An MCP server lets Claude use another app or service. Not sure what that means? <a href="/learn/connectors/">See the picture</a>.</p>
+    <ToolNav />
+    <p class="jump"><a class="button" href="#registry">Search every server in the official registry</a></p>
+    <Tools kind="mcp" />
+    <section class="live" id="registry">
+      <h2>Every MCP server in the official registry</h2>
+      <p>This searches the <a href="https://registry.modelcontextprotocol.io/" rel="noopener">official MCP registry</a> live, by name. Anyone can publish there and we have not checked these. Read the source before you connect one.</p>
+      <form class="search" role="search" data-registry><Icon name="search" /><label class="sr" for="reg-q">Search the registry</label><input id="reg-q" type="search" name="q" placeholder="Try “calendar”" autocomplete="off" required /><button>Search</button></form>
+      <p role="status" class="count" data-status></p>
+      <ul class="tools" data-results></ul>
+      <button class="button" type="button" data-more hidden>Show more</button>
+      <p class="small">Your search word goes to the registry, not to us. You can also browse the <a href="https://claude.com/connectors" rel="noopener">connectors in Anthropic’s own directory</a>.</p>
+    </section>
+  </div>
+  <script>
+    import { clip, row, safeLink } from '../../lib/live.js';
+    const form = document.querySelector<HTMLFormElement>('[data-registry]')!, list = document.querySelector('[data-results]')!, status = document.querySelector('[data-status]')!, more = document.querySelector<HTMLButtonElement>('[data-more]')!;
+    let word = '', cursor = '', run = 0;
+    const load = async () => {
+      const mine = ++run; more.hidden = true; status.textContent = 'Searching…';
+      try {
+        const u = new URL('https://registry.modelcontextprotocol.io/v0.1/servers');
+        u.search = new URLSearchParams({ limit: '24', version: 'latest', search: word, ...(cursor && { cursor }) }).toString();
+        const r = await fetch(u, { signal: AbortSignal.timeout(15000) });
+        if (!r.ok) throw new Error(String(r.status));
+        const data = await r.json();
+        if (mine !== run) return;
+        for (const { server: s } of data.servers ?? []) list.append(row({ title: clip(s.title || s.name, 70), text: clip(s.description), link: safeLink(s.repository?.url) ?? safeLink(s.websiteUrl), command: '' }));
+        cursor = data.metadata?.nextCursor ?? ''; more.hidden = !cursor;
+        status.textContent = list.children.length ? `${list.children.length}${cursor ? ' shown, more available' : ' found'}` : 'No server has that word in its name. Try another word.';
+      } catch { if (mine === run) status.textContent = 'The registry did not answer. Try again in a moment.'; }
+    };
+    form.addEventListener('submit', (e) => { e.preventDefault(); word = form.q.value.trim(); if (!word) return; cursor = ''; list.replaceChildren(); load(); });
+    more.addEventListener('click', load);
+  </script>
+</Page>

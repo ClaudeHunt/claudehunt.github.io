@@ -1,0 +1,13 @@
+{
+  "slug": "browser-use",
+  "name": "Browser Use",
+  "kind": "agent",
+  "group": "others",
+  "repo": "browser-use/browser-use",
+  "maker": "Browser Use",
+  "by": "community",
+  "does": "Lets a model use a web browser to finish a task.",
+  "note": "Keep it away from accounts that matter.",
+  "added": "2026-12-28",
+  "addedBy": "Anjan50"
+}

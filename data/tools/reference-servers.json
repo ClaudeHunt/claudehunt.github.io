@@ -1,0 +1,14 @@
+{
+  "slug": "reference-servers",
+  "name": "Reference servers",
+  "kind": "mcp",
+  "group": "code",
+  "repo": "modelcontextprotocol/servers",
+  "maker": "MCP project",
+  "by": "official",
+  "does": "Small examples from the makers of MCP: files, git, memory, web pages and time.",
+  "connect": "claude mcp add memory -- npx -y @modelcontextprotocol/server-memory",
+  "note": "Made to teach and test. Read the warnings before serious use.",
+  "added": "2026-12-28",
+  "addedBy": "Anjan50"
+}

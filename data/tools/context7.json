@@ -1,0 +1,14 @@
+{
+  "slug": "context7",
+  "name": "Context7",
+  "kind": "mcp",
+  "group": "code",
+  "repo": "upstash/context7",
+  "maker": "Upstash",
+  "by": "community",
+  "does": "Gives Claude current documentation for code libraries, so it guesses less.",
+  "connect": "claude mcp add --transport http context7 https://mcp.context7.com/mcp",
+  "note": "Library pages are written by many people. Check unusual advice.",
+  "added": "2026-12-28",
+  "addedBy": "Anjan50"
+}

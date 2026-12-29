@@ -1,0 +1,12 @@
+{
+  "slug": "superclaude",
+  "name": "SuperClaude",
+  "kind": "agent",
+  "group": "methods",
+  "repo": "SuperClaude-Org/SuperClaude_Framework",
+  "maker": "SuperClaude",
+  "by": "community",
+  "does": "Adds commands and working styles to Claude Code.",
+  "added": "2026-12-28",
+  "addedBy": "Anjan50"
+}

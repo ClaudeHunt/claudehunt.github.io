@@ -1,0 +1,14 @@
+{
+  "slug": "superpowers",
+  "name": "Superpowers",
+  "kind": "agent",
+  "group": "methods",
+  "repo": "obra/superpowers",
+  "maker": "Jesse Vincent",
+  "by": "community",
+  "does": "Makes Claude plan, write tests first and review its own work.",
+  "connect": "/plugin install superpowers@claude-plugins-official",
+  "note": "Slower for tiny changes, better for real features.",
+  "added": "2026-12-28",
+  "addedBy": "Anjan50"
+}

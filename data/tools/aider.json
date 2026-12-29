@@ -1,0 +1,13 @@
+{
+  "slug": "aider",
+  "name": "Aider",
+  "kind": "agent",
+  "group": "others",
+  "repo": "Aider-AI/aider",
+  "maker": "Paul Gauthier",
+  "by": "community",
+  "does": "Pair programming in the terminal, with a git commit for every change.",
+  "note": "Few updates in 2026.",
+  "added": "2026-12-28",
+  "addedBy": "Anjan50"
+}

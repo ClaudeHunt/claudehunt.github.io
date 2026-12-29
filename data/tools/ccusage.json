@@ -1,0 +1,14 @@
+{
+  "slug": "ccusage",
+  "name": "ccusage",
+  "kind": "helper",
+  "group": "insight",
+  "repo": "ccusage/ccusage",
+  "maker": "ccusage",
+  "by": "community",
+  "does": "Shows how many tokens you used per day and what they would cost.",
+  "connect": "npx ccusage",
+  "note": "Reads files on your own computer.",
+  "added": "2026-12-28",
+  "addedBy": "Anjan50"
+}

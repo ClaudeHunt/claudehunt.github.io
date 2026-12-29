@@ -1,0 +1,14 @@
+{
+  "slug": "github",
+  "name": "GitHub",
+  "kind": "mcp",
+  "group": "code",
+  "repo": "github/github-mcp-server",
+  "maker": "GitHub",
+  "by": "official",
+  "does": "Read repositories, handle issues and pull requests, and check failed builds.",
+  "connect": "claude mcp add --transport http github https://api.githubcopilot.com/mcp/ --header \"Authorization: Bearer YOUR_GITHUB_PAT\"",
+  "note": "Create a token with access to only the repositories you need.",
+  "added": "2026-12-28",
+  "addedBy": "Anjan50"
+}

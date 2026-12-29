@@ -1,0 +1,12 @@
+{
+  "slug": "zed",
+  "name": "Zed",
+  "kind": "helper",
+  "group": "places",
+  "repo": "zed-industries/zed",
+  "maker": "Zed",
+  "by": "community",
+  "does": "A very fast code editor that can use agents, Claude Code among them.",
+  "added": "2026-12-28",
+  "addedBy": "Anjan50"
+}

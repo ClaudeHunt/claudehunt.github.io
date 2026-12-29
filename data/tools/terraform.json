@@ -1,0 +1,13 @@
+{
+  "slug": "terraform",
+  "name": "Terraform",
+  "kind": "mcp",
+  "group": "cloud",
+  "repo": "hashicorp/terraform-mcp-server",
+  "maker": "HashiCorp",
+  "by": "official",
+  "does": "Look up current Terraform modules and write better setup files.",
+  "connect": "claude mcp add terraform -s user -t stdio -- docker run -i --rm hashicorp/terraform-mcp-server",
+  "added": "2026-12-28",
+  "addedBy": "Anjan50"
+}

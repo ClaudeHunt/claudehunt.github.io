@@ -1,0 +1,13 @@
+{
+  "slug": "exa",
+  "name": "Exa",
+  "kind": "mcp",
+  "group": "web",
+  "repo": "exa-labs/exa-mcp-server",
+  "maker": "Exa",
+  "by": "official",
+  "does": "Web search made for AI, good for research and code examples.",
+  "connect": "claude mcp add --transport http exa https://mcp.exa.ai/mcp",
+  "added": "2026-12-28",
+  "addedBy": "Anjan50"
+}

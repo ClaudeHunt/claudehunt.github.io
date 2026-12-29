@@ -1,0 +1,14 @@
+{
+  "slug": "mongodb",
+  "name": "MongoDB",
+  "kind": "mcp",
+  "group": "data",
+  "repo": "mongodb-js/mongodb-mcp-server",
+  "maker": "MongoDB",
+  "by": "official",
+  "does": "Explore collections and write queries for MongoDB and Atlas.",
+  "connect": "claude mcp add mongodb -- npx -y mongodb-mcp-server@latest --readOnly",
+  "note": "The --readOnly part stops it from changing data.",
+  "added": "2026-12-28",
+  "addedBy": "Anjan50"
+}

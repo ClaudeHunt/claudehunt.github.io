@@ -1,0 +1,16 @@
+{
+  "slug": "elisa",
+  "name": "Elisa",
+  "kind": "winner",
+  "group": "opus-4-6",
+  "repo": "zoidbergclawd/elisa",
+  "maker": "Jon McBee",
+  "by": "community",
+  "does": "Children build real software with blocks, while agents write the code.",
+  "award": {
+    "label": "Second place",
+    "source": "https://claude.com/blog/meet-the-winners-of-our-built-with-opus-4-6-claude-code-hackathon"
+  },
+  "added": "2026-12-28",
+  "addedBy": "Anjan50"
+}

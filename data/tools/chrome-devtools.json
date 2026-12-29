@@ -1,0 +1,14 @@
+{
+  "slug": "chrome-devtools",
+  "name": "Chrome DevTools",
+  "kind": "mcp",
+  "group": "web",
+  "repo": "ChromeDevTools/chrome-devtools-mcp",
+  "maker": "Google Chrome",
+  "by": "official",
+  "does": "Finds out why a page is slow or broken, using Chrome’s own tools.",
+  "connect": "claude mcp add chrome-devtools -- npx -y chrome-devtools-mcp@latest",
+  "note": "It sends usage statistics unless you add --no-usage-statistics.",
+  "added": "2026-12-28",
+  "addedBy": "Anjan50"
+}

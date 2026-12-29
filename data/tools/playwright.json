@@ -1,0 +1,14 @@
+{
+  "slug": "playwright",
+  "name": "Playwright",
+  "kind": "mcp",
+  "group": "web",
+  "repo": "microsoft/playwright-mcp",
+  "maker": "Microsoft",
+  "by": "official",
+  "does": "Opens web pages, clicks, fills in forms and tests your site.",
+  "connect": "claude mcp add playwright npx @playwright/mcp@latest",
+  "note": "Use a separate browser profile without your personal logins.",
+  "added": "2026-12-28",
+  "addedBy": "Anjan50"
+}

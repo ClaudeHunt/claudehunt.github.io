@@ -1,0 +1,16 @@
+{
+  "slug": "aria",
+  "name": "ARIA",
+  "kind": "winner",
+  "group": "opus-4-7",
+  "repo": "zestones/Aria",
+  "maker": "Idriss Benguezzou and Adam Hnaien",
+  "by": "community",
+  "does": "Watches factory machines and warns before one breaks.",
+  "award": {
+    "label": "Best use of Claude Managed Agents",
+    "source": "https://claude.com/blog/meet-the-winners-of-built-with-opus-4-7-claude-code-hackathon"
+  },
+  "added": "2026-12-28",
+  "addedBy": "Anjan50"
+}

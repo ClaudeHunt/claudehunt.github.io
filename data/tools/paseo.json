@@ -1,0 +1,12 @@
+{
+  "slug": "paseo",
+  "name": "Paseo",
+  "kind": "helper",
+  "group": "sessions",
+  "repo": "getpaseo/paseo",
+  "maker": "Paseo",
+  "by": "community",
+  "does": "Run several coding agents and check on them from your phone.",
+  "added": "2026-12-28",
+  "addedBy": "Anjan50"
+}

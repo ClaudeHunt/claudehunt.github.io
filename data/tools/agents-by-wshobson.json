@@ -1,0 +1,14 @@
+{
+  "slug": "agents-by-wshobson",
+  "name": "Agents by wshobson",
+  "kind": "agent",
+  "group": "helpers",
+  "repo": "wshobson/agents",
+  "maker": "Seth Hobson",
+  "by": "community",
+  "does": "A large set of plugins with subagents, skills and commands that work together.",
+  "connect": "/plugin marketplace add wshobson/agents",
+  "note": "Install single plugins, not everything.",
+  "added": "2026-12-28",
+  "addedBy": "Anjan50"
+}

@@ -1,0 +1,12 @@
+{
+  "slug": "deep-agents",
+  "name": "Deep Agents",
+  "kind": "agent",
+  "group": "frameworks",
+  "repo": "langchain-ai/deepagents",
+  "maker": "LangChain",
+  "by": "community",
+  "does": "A ready agent with planning, files and helpers that you can change.",
+  "added": "2026-12-28",
+  "addedBy": "Anjan50"
+}

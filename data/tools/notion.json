@@ -1,0 +1,14 @@
+{
+  "slug": "notion",
+  "name": "Notion",
+  "kind": "mcp",
+  "group": "apps",
+  "repo": "makenotion/notion-mcp-server",
+  "maker": "Notion",
+  "by": "official",
+  "does": "Search, read and update your Notion pages and databases.",
+  "connect": "claude mcp add --transport http notion https://mcp.notion.com/mcp",
+  "note": "The hosted version asks you to sign in. You choose the pages it may see.",
+  "added": "2026-12-28",
+  "addedBy": "Anjan50"
+}

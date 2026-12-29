@@ -1,0 +1,12 @@
+{
+  "slug": "spec-kit",
+  "name": "Spec Kit",
+  "kind": "agent",
+  "group": "methods",
+  "repo": "github/spec-kit",
+  "maker": "GitHub",
+  "by": "community",
+  "does": "Write what you want first, then let the agent build from that text.",
+  "added": "2026-12-28",
+  "addedBy": "Anjan50"
+}

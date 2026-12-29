@@ -1,7 +1,10 @@
-// Opens every link in the newest hunt (or all skills with --skills) and reports dead ones.
+// Opens every link in the newest hunt (all skills with --skills, all tools and lessons with --tools) and reports dead ones.
+import { lessons } from '../src/lib/lessons.js';
 import { pool, readAll } from './lib.mjs';
 
-const urls = process.argv.includes('--skills')
+const urls = process.argv.includes('--tools')
+  ? [...new Set((await readAll('tools')).flatMap(({ data: t }) => [t.url ?? `https://github.com/${t.repo}`, t.award?.source].filter(Boolean)).concat(lessons.flatMap((l) => l.links.map(([, u]) => u)).filter((u) => u.startsWith('https'))))]
+  : process.argv.includes('--skills')
   ? (await readAll('skills')).map((s) => `https://github.com/${s.data.repo}`)
   : (await readAll('daily')).at(-1).data.items.flatMap((i) => [i.url, i.discussion].filter(Boolean));
 const dead = [];

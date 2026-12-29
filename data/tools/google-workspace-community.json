@@ -1,0 +1,13 @@
+{
+  "slug": "google-workspace-community",
+  "name": "Google Workspace (community)",
+  "kind": "mcp",
+  "group": "apps",
+  "repo": "taylorwilsdon/google_workspace_mcp",
+  "maker": "Taylor Wilsdon",
+  "by": "community",
+  "does": "One server for Gmail, Drive, Docs, Sheets, Calendar and more that you run yourself.",
+  "note": "Needs your own Google sign-in setup, so it takes longer to start.",
+  "added": "2026-12-28",
+  "addedBy": "Anjan50"
+}

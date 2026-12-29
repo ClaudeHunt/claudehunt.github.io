@@ -1,0 +1,13 @@
+{
+  "slug": "cloudcli-claude-code-ui",
+  "name": "CloudCLI (Claude Code UI)",
+  "kind": "helper",
+  "group": "sessions",
+  "repo": "siteboon/claudecodeui",
+  "maker": "Siteboon",
+  "by": "community",
+  "does": "A web page and mobile view for your Claude Code sessions.",
+  "note": "Do not open it to the internet without a password.",
+  "added": "2026-12-28",
+  "addedBy": "Anjan50"
+}

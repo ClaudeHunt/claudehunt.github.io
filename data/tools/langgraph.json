@@ -1,0 +1,12 @@
+{
+  "slug": "langgraph",
+  "name": "LangGraph",
+  "kind": "agent",
+  "group": "frameworks",
+  "repo": "langchain-ai/langgraph",
+  "maker": "LangChain",
+  "by": "community",
+  "does": "Build agents as a map of steps, with memory and points where a person approves.",
+  "added": "2026-12-28",
+  "addedBy": "Anjan50"
+}

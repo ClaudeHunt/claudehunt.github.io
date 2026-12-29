@@ -1,0 +1,13 @@
+{
+  "slug": "claude-code-templates",
+  "name": "Claude Code Templates",
+  "kind": "helper",
+  "group": "find",
+  "repo": "davila7/claude-code-templates",
+  "maker": "Daniel Avila",
+  "by": "community",
+  "does": "Browse agents, commands, hooks and settings, and install one at a time.",
+  "connect": "npx claude-code-templates@latest",
+  "added": "2026-12-28",
+  "addedBy": "Anjan50"
+}

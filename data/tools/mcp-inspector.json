@@ -1,0 +1,13 @@
+{
+  "slug": "mcp-inspector",
+  "name": "MCP Inspector",
+  "kind": "helper",
+  "group": "build",
+  "repo": "modelcontextprotocol/inspector",
+  "maker": "MCP project",
+  "by": "official",
+  "does": "A test page to try your server before Claude does.",
+  "connect": "npx @modelcontextprotocol/inspector",
+  "added": "2026-12-28",
+  "addedBy": "Anjan50"
+}

@@ -1,0 +1,13 @@
+{
+  "slug": "next-js-devtools",
+  "name": "Next.js DevTools",
+  "kind": "mcp",
+  "group": "code",
+  "repo": "vercel/next-devtools-mcp",
+  "maker": "Vercel",
+  "by": "official",
+  "does": "Lets Claude see the errors and pages of your running Next.js app.",
+  "connect": "claude mcp add next-devtools npx next-devtools-mcp@latest",
+  "added": "2026-12-28",
+  "addedBy": "Anjan50"
+}

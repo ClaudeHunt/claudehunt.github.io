@@ -1,0 +1,13 @@
+{
+  "slug": "neon",
+  "name": "Neon",
+  "kind": "mcp",
+  "group": "data",
+  "repo": "neondatabase/mcp-server-neon",
+  "maker": "Neon",
+  "by": "official",
+  "does": "Create and query Postgres databases, and test changes on a branch.",
+  "connect": "claude mcp add --transport http neon https://mcp.neon.tech/mcp",
+  "added": "2026-12-28",
+  "addedBy": "Anjan50"
+}

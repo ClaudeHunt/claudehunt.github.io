@@ -1,0 +1,12 @@
+{
+  "slug": "claude-code-on-the-web",
+  "name": "Claude Code on the web",
+  "kind": "helper",
+  "group": "places",
+  "url": "https://code.claude.com/docs/en/claude-code-on-the-web",
+  "maker": "Anthropic",
+  "by": "anthropic",
+  "does": "Start a job from any browser. It runs in the cloud on your GitHub project.",
+  "added": "2026-12-28",
+  "addedBy": "Anjan50"
+}

@@ -1,0 +1,13 @@
+{
+  "slug": "obsidian",
+  "name": "Obsidian",
+  "kind": "mcp",
+  "group": "apps",
+  "repo": "MarkusPfundstein/mcp-obsidian",
+  "maker": "Markus Pfundstein",
+  "by": "community",
+  "does": "Search and edit the notes in your Obsidian vault.",
+  "note": "Works through a community plugin inside Obsidian. Back up your vault first.",
+  "added": "2026-12-28",
+  "addedBy": "Anjan50"
+}

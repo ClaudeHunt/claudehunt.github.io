@@ -1,0 +1,12 @@
+{
+  "slug": "crewai",
+  "name": "CrewAI",
+  "kind": "agent",
+  "group": "frameworks",
+  "repo": "crewAIInc/crewAI",
+  "maker": "CrewAI",
+  "by": "community",
+  "does": "A team of agents with roles that pass work to each other.",
+  "added": "2026-12-28",
+  "addedBy": "Anjan50"
+}

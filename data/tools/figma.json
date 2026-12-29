@@ -1,0 +1,13 @@
+{
+  "slug": "figma",
+  "name": "Figma",
+  "kind": "mcp",
+  "group": "design",
+  "repo": "figma/mcp-server-guide",
+  "maker": "Figma",
+  "by": "official",
+  "does": "Turn a Figma design into code that matches it.",
+  "connect": "claude mcp add --transport http figma https://mcp.figma.com/mcp",
+  "added": "2026-12-28",
+  "addedBy": "Anjan50"
+}

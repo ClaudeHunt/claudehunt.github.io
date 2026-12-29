@@ -1,0 +1,14 @@
+{
+  "slug": "gitmcp",
+  "name": "GitMCP",
+  "kind": "mcp",
+  "group": "code",
+  "repo": "idosal/git-mcp",
+  "maker": "Ido Salomon",
+  "by": "community",
+  "does": "Turns the documentation of any public GitHub project into something Claude can search.",
+  "connect": "claude mcp add --transport http gitmcp https://gitmcp.io/docs",
+  "note": "Good for new or little-known libraries.",
+  "added": "2026-12-28",
+  "addedBy": "Anjan50"
+}

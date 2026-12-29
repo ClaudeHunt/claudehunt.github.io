@@ -1,0 +1,14 @@
+{
+  "slug": "cloudflare",
+  "name": "Cloudflare",
+  "kind": "mcp",
+  "group": "cloud",
+  "repo": "cloudflare/mcp-server-cloudflare",
+  "maker": "Cloudflare",
+  "by": "official",
+  "does": "Manage Workers, storage and logs on Cloudflare.",
+  "connect": "claude mcp add --transport http cloudflare https://bindings.mcp.cloudflare.com/mcp",
+  "note": "Cloudflare has several servers. Add only the one you need.",
+  "added": "2026-12-28",
+  "addedBy": "Anjan50"
+}

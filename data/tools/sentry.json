@@ -1,0 +1,13 @@
+{
+  "slug": "sentry",
+  "name": "Sentry",
+  "kind": "mcp",
+  "group": "cloud",
+  "repo": "getsentry/toolkit",
+  "maker": "Sentry",
+  "by": "official",
+  "does": "Find the cause of a crash from the real error report.",
+  "connect": "claude mcp add --transport http sentry https://mcp.sentry.dev/mcp",
+  "added": "2026-12-28",
+  "addedBy": "Anjan50"
+}

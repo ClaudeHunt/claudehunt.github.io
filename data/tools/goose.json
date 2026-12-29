@@ -1,0 +1,12 @@
+{
+  "slug": "goose",
+  "name": "Goose",
+  "kind": "agent",
+  "group": "others",
+  "repo": "aaif-goose/goose",
+  "maker": "Agentic AI Foundation",
+  "by": "community",
+  "does": "An agent on your computer that does more than code. Connects to many models.",
+  "added": "2026-12-28",
+  "addedBy": "Anjan50"
+}

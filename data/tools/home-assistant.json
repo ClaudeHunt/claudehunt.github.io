@@ -1,0 +1,13 @@
+{
+  "slug": "home-assistant",
+  "name": "Home Assistant",
+  "kind": "mcp",
+  "group": "apps",
+  "repo": "homeassistant-ai/ha-mcp",
+  "maker": "Community",
+  "by": "community",
+  "does": "Control your smart home and fix automations by describing them.",
+  "note": "It can switch real devices. Leave locks and alarms out.",
+  "added": "2026-12-28",
+  "addedBy": "Anjan50"
+}

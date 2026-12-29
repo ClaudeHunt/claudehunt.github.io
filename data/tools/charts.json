@@ -1,0 +1,14 @@
+{
+  "slug": "charts",
+  "name": "Charts",
+  "kind": "mcp",
+  "group": "data",
+  "repo": "antvis/mcp-server-chart",
+  "maker": "AntV",
+  "by": "community",
+  "does": "Draw more than 25 kinds of charts from your numbers.",
+  "connect": "claude mcp add chart -- npx -y @antv/mcp-server-chart",
+  "note": "By default the chart is made on an outside service. Do not send private numbers.",
+  "added": "2026-12-28",
+  "addedBy": "Anjan50"
+}

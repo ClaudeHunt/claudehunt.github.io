@@ -1,0 +1,14 @@
+{
+  "slug": "desktop-commander",
+  "name": "Desktop Commander",
+  "kind": "mcp",
+  "group": "automation",
+  "repo": "wonderwhy-er/DesktopCommanderMCP",
+  "maker": "Desktop Commander",
+  "by": "community",
+  "does": "Lets the Claude app search files and run commands on your computer.",
+  "connect": "claude mcp add --scope user desktop-commander -- npx -y @wonderwhy-er/desktop-commander@latest",
+  "note": "Very powerful, so also risky. Claude Code can already do most of this.",
+  "added": "2026-12-28",
+  "addedBy": "Anjan50"
+}

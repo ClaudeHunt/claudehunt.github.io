@@ -1,0 +1,12 @@
+{
+  "slug": "worktrunk",
+  "name": "Worktrunk",
+  "kind": "helper",
+  "group": "sessions",
+  "repo": "max-sixty/worktrunk",
+  "maker": "Maximilian Roos",
+  "by": "community",
+  "does": "Makes separate project copies easy, so agents do not collide.",
+  "added": "2026-12-28",
+  "addedBy": "Anjan50"
+}

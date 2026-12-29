@@ -1,0 +1,16 @@
+{
+  "slug": "wrench-board",
+  "name": "Wrench Board",
+  "kind": "winner",
+  "group": "opus-4-7",
+  "repo": "Junkz3/wrench-board",
+  "maker": "Alexis Chapellier",
+  "by": "community",
+  "does": "Helps repair shops find a fault on a circuit board, step by step.",
+  "award": {
+    "label": "Second place",
+    "source": "https://claude.com/blog/meet-the-winners-of-built-with-opus-4-7-claude-code-hackathon"
+  },
+  "added": "2026-12-28",
+  "addedBy": "Anjan50"
+}

@@ -1,0 +1,14 @@
+{
+  "slug": "dbhub",
+  "name": "DBHub",
+  "kind": "mcp",
+  "group": "data",
+  "repo": "bytebase/dbhub",
+  "maker": "Bytebase",
+  "by": "community",
+  "does": "Ask questions about Postgres, MySQL, SQL Server, MariaDB or SQLite.",
+  "connect": "claude mcp add db -- npx -y @bytebase/dbhub@latest --dsn \"postgresql://readonly:PASSWORD@localhost:5432/mydb\"",
+  "note": "Use a database user that can only read.",
+  "added": "2026-12-28",
+  "addedBy": "Anjan50"
+}

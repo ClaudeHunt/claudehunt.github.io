@@ -1,0 +1,14 @@
+{
+  "slug": "slack",
+  "name": "Slack",
+  "kind": "mcp",
+  "group": "apps",
+  "url": "https://claude.ai/directory/597f662f-36de-437e-836e-5a81013cbfbe",
+  "maker": "Slack",
+  "by": "official",
+  "does": "Find old discussions, catch up on channels and post messages.",
+  "connect": "claude mcp add --transport http slack https://mcp.slack.com/mcp",
+  "note": "It can post as you. Ask for a draft first.",
+  "added": "2026-12-28",
+  "addedBy": "Anjan50"
+}

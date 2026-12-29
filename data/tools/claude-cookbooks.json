@@ -1,0 +1,12 @@
+{
+  "slug": "claude-cookbooks",
+  "name": "Claude Cookbooks",
+  "kind": "agent",
+  "group": "anthropic",
+  "repo": "anthropics/claude-cookbooks",
+  "maker": "Anthropic",
+  "by": "anthropic",
+  "does": "Short recipes with code for tools, search, images and agents.",
+  "added": "2026-12-28",
+  "addedBy": "Anjan50"
+}

@@ -1,0 +1,47 @@
+---
+import Page from '../../layouts/Page.astro';
+import ToolNav from '../../components/ToolNav.astro';
+import Tools from '../../components/Tools.astro';
+import Icon from '../../components/Icon.astro';
+---
+<Page title="Claude integrations and helper tools" description="Use Claude in your browser, editor and office apps, follow several sessions, and search Anthropic’s official plugin list.">
+  <div class="wrap page">
+    <h1>Integrations and helpers</h1>
+    <p class="intro">Bring Claude to the place where you already work, and see what it is doing.</p>
+    <ToolNav />
+    <p class="jump"><a class="button" href="#plugins">Search the official plugins</a></p>
+    <Tools kind="helper" />
+    <section class="live" id="plugins">
+      <h2>Anthropic’s official plugin list</h2>
+      <p>These are the plugins that Claude Code offers by default, loaded live from <a href="https://github.com/anthropics/claude-plugins-official" rel="noopener">Anthropic’s list</a>. Many are made by other companies. <a href="/learn/plugins/">What is a plugin?</a></p>
+      <form class="search" role="search" data-plugins><Icon name="search" /><label class="sr" for="plug-q">Search official plugins</label><input id="plug-q" type="search" name="q" placeholder="Try “design”" autocomplete="off" /><button>Search</button></form>
+      <p role="status" class="count" data-status></p>
+      <ul class="tools" data-results></ul>
+      <button class="button" type="button" data-more hidden>Show more</button>
+    </section>
+  </div>
+  <script>
+    import { clip, row, safeLink } from '../../lib/live.js';
+    const form = document.querySelector<HTMLFormElement>('[data-plugins]')!, list = document.querySelector('[data-results]')!, status = document.querySelector('[data-status]')!, more = document.querySelector<HTMLButtonElement>('[data-more]')!;
+    let all: any[] | undefined, found: any[] = [], shown = 0;
+    const next = () => {
+      for (const p of found.slice(shown, shown + 24)) list.append(row({ title: clip(p.name, 60), text: clip(p.description), link: safeLink(p.homepage), command: `/plugin install ${p.name}@claude-plugins-official` }));
+      shown = Math.min(shown + 24, found.length); more.hidden = shown >= found.length;
+      status.textContent = found.length ? `${found.length} ${found.length === 1 ? 'plugin' : 'plugins'}` : 'No plugin matches. Try a shorter word.';
+    };
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault(); list.replaceChildren(); more.hidden = true; shown = 0; status.textContent = 'Loading…';
+      try {
+        if (!all) {
+          const r = await fetch('https://raw.githubusercontent.com/anthropics/claude-plugins-official/main/.claude-plugin/marketplace.json', { signal: AbortSignal.timeout(15000) });
+          if (!r.ok) throw new Error(String(r.status));
+          all = (await r.json()).plugins.filter((p: any) => /^[a-z0-9][a-z0-9._-]*$/i.test(p.name));
+        }
+        const words = form.q.value.toLowerCase().split(/\s+/).filter(Boolean);
+        found = all!.filter((p) => words.every((w: string) => `${p.name} ${p.description} ${p.category}`.toLowerCase().includes(w)));
+        next();
+      } catch { status.textContent = 'The list did not load. Try again in a moment.'; }
+    });
+    more.addEventListener('click', next);
+  </script>
+</Page>

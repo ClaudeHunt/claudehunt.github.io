@@ -1,0 +1,13 @@
+{
+  "slug": "agency-agents",
+  "name": "Agency Agents",
+  "kind": "agent",
+  "group": "helpers",
+  "repo": "msitarzewski/agency-agents",
+  "maker": "Michael Sitarzewski",
+  "by": "community",
+  "does": "Specialists with clear roles, from interface design to marketing and testing.",
+  "note": "Many overlap. Three good ones beat thirty.",
+  "added": "2026-12-28",
+  "addedBy": "Anjan50"
+}

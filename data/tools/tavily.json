@@ -1,0 +1,14 @@
+{
+  "slug": "tavily",
+  "name": "Tavily",
+  "kind": "mcp",
+  "group": "web",
+  "repo": "tavily-ai/tavily-mcp",
+  "maker": "Tavily",
+  "by": "official",
+  "does": "Search the web and pull out the useful parts of pages.",
+  "connect": "claude mcp add --transport http tavily https://mcp.tavily.com/mcp",
+  "note": "Needs an account.",
+  "added": "2026-12-28",
+  "addedBy": "Anjan50"
+}

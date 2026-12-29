@@ -1,0 +1,12 @@
+{
+  "slug": "claude-in-powerpoint",
+  "name": "Claude in PowerPoint",
+  "kind": "helper",
+  "group": "places",
+  "url": "https://academy.claude.com/tutorials/working-smarter-with-claude-in-powerpoint",
+  "maker": "Anthropic",
+  "by": "anthropic",
+  "does": "Build and refine slides that keep your template.",
+  "added": "2026-12-28",
+  "addedBy": "Anjan50"
+}

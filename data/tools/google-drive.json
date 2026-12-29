@@ -1,0 +1,13 @@
+{
+  "slug": "google-drive",
+  "name": "Google Drive",
+  "kind": "mcp",
+  "group": "apps",
+  "url": "https://claude.ai/directory/b89f7865-a755-4f86-8062-c3bd651740ce",
+  "maker": "Google",
+  "by": "official",
+  "does": "Search and read the documents you already have in Drive.",
+  "note": "Added with one click in the Claude app.",
+  "added": "2026-12-28",
+  "addedBy": "Anjan50"
+}

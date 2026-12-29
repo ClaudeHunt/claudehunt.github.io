@@ -1,0 +1,13 @@
+{
+  "slug": "agent-sdk-for-python",
+  "name": "Agent SDK for Python",
+  "kind": "agent",
+  "group": "anthropic",
+  "repo": "anthropics/claude-agent-sdk-python",
+  "maker": "Anthropic",
+  "by": "anthropic",
+  "does": "Put the engine of Claude Code inside your own Python program.",
+  "connect": "pip install claude-agent-sdk",
+  "added": "2026-12-28",
+  "addedBy": "Anjan50"
+}

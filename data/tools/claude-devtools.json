@@ -1,0 +1,12 @@
+{
+  "slug": "claude-devtools",
+  "name": "Claude DevTools",
+  "kind": "helper",
+  "group": "insight",
+  "repo": "matt1398/claude-devtools",
+  "maker": "matt1398",
+  "by": "community",
+  "does": "Look back at a session: every file read, every helper, every token.",
+  "added": "2026-12-28",
+  "addedBy": "Anjan50"
+}

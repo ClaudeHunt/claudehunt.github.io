@@ -1,0 +1,16 @@
+{
+  "slug": "maestria",
+  "name": "MaestrIA",
+  "kind": "winner",
+  "group": "opus-4-7",
+  "url": "https://www.youtube.com/watch?v=rkH4AjoTL5Q",
+  "maker": "Benjamin Torralbo",
+  "by": "community",
+  "does": "Helps building workers in Chile with their jobs, made by a 20-year-old who had never coded.",
+  "award": {
+    "label": "“Keep Thinking” prize",
+    "source": "https://claude.com/blog/meet-the-winners-of-built-with-opus-4-7-claude-code-hackathon"
+  },
+  "added": "2026-12-28",
+  "addedBy": "Anjan50"
+}

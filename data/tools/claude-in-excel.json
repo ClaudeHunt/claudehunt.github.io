@@ -1,0 +1,12 @@
+{
+  "slug": "claude-in-excel",
+  "name": "Claude in Excel",
+  "kind": "helper",
+  "group": "places",
+  "url": "https://academy.claude.com/tutorials/getting-started-with-claude-in-excel",
+  "maker": "Anthropic",
+  "by": "anthropic",
+  "does": "Ask about a workbook, fix formulas and build tables in Excel.",
+  "added": "2026-12-28",
+  "addedBy": "Anjan50"
+}

@@ -1,0 +1,12 @@
+{
+  "slug": "task-master",
+  "name": "Task Master",
+  "kind": "agent",
+  "group": "methods",
+  "repo": "eyaltoledano/claude-task-master",
+  "maker": "Eyal Toledano",
+  "by": "community",
+  "does": "Breaks a project description into small, ordered tasks for your agent.",
+  "added": "2026-12-28",
+  "addedBy": "Anjan50"
+}

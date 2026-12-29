@@ -3,6 +3,9 @@ on:
   schedule:
     - cron: '43 5 * * 1'
   workflow_dispatch:
+    inputs:
+      only:
+        description: Skill slugs to refresh, separated by spaces. Leave empty for all.
 permissions:
   contents: write
   actions: write
@@ -20,8 +23,12 @@ jobs:
         with: { python-version: '3.13' }
       - run: npm ci
       - run: pip install skillspector==2.14.0
-      - run: npm run refresh -- --scan
+      - run: npm run refresh:tools
         env:
+          GITHUB_TOKEN: ${{ github.token }}
+      - run: npm run refresh -- --scan $ONLY
+        env:
+          ONLY: ${{ inputs.only }}
           GITHUB_TOKEN: ${{ github.token }}
           SCAN_PARALLEL: '4'
       - run: npm run validate
@@ -29,7 +36,7 @@ jobs:
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add data/facts
+          git add data/facts data/tool-facts.json
           git diff --cached --quiet && exit 0
           git commit -m 'Refresh skill facts and security scans'
           git pull --rebase

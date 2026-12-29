@@ -1,0 +1,12 @@
+{
+  "slug": "claude-tag",
+  "name": "Claude Tag",
+  "kind": "helper",
+  "group": "places",
+  "url": "https://academy.claude.com/tutorials/getting-started-with-claude-tag",
+  "maker": "Anthropic",
+  "by": "anthropic",
+  "does": "Mention Claude in your team’s chat and give it a job there.",
+  "added": "2026-12-28",
+  "addedBy": "Anjan50"
+}

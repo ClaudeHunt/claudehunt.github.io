@@ -1,0 +1,13 @@
+{
+  "slug": "cline",
+  "name": "Cline",
+  "kind": "agent",
+  "group": "others",
+  "repo": "cline/cline",
+  "maker": "Cline",
+  "by": "community",
+  "does": "A coding agent inside your editor that shows each step for approval.",
+  "note": "Uses your own API key, paid by use.",
+  "added": "2026-12-28",
+  "addedBy": "Anjan50"
+}

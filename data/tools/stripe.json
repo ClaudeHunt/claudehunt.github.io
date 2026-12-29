@@ -1,0 +1,14 @@
+{
+  "slug": "stripe",
+  "name": "Stripe",
+  "kind": "mcp",
+  "group": "cloud",
+  "repo": "stripe/ai",
+  "maker": "Stripe",
+  "by": "official",
+  "does": "Look up payments and documentation, and build Stripe into your app.",
+  "connect": "claude mcp add --transport http stripe https://mcp.stripe.com",
+  "note": "This is about real money. Use a test account and a restricted key.",
+  "added": "2026-12-28",
+  "addedBy": "Anjan50"
+}

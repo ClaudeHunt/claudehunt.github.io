@@ -1,0 +1,14 @@
+{
+  "slug": "bmad-method",
+  "name": "BMAD Method",
+  "kind": "agent",
+  "group": "methods",
+  "repo": "bmad-code-org/BMAD-METHOD",
+  "maker": "BMad Code",
+  "by": "community",
+  "does": "Agents in team roles lead you from idea to plan to finished stories.",
+  "connect": "npx bmad-method install",
+  "note": "Made for bigger projects.",
+  "added": "2026-12-28",
+  "addedBy": "Anjan50"
+}

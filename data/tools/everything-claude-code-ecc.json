@@ -1,0 +1,13 @@
+{
+  "slug": "everything-claude-code-ecc",
+  "name": "Everything Claude Code (ECC)",
+  "kind": "agent",
+  "group": "methods",
+  "repo": "affaan-m/ECC",
+  "maker": "Affaan Mustafa",
+  "by": "community",
+  "does": "A very large setup of skills, agents, hooks and rules from daily use.",
+  "note": "Read it as a library and copy parts. All of it at once is heavy.",
+  "added": "2026-12-28",
+  "addedBy": "Anjan50"
+}

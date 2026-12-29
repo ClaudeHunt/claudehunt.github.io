@@ -1,0 +1,12 @@
+{
+  "slug": "mastra",
+  "name": "Mastra",
+  "kind": "agent",
+  "group": "frameworks",
+  "repo": "mastra-ai/mastra",
+  "maker": "Mastra",
+  "by": "community",
+  "does": "Agents and workflows for TypeScript developers.",
+  "added": "2026-12-28",
+  "addedBy": "Anjan50"
+}

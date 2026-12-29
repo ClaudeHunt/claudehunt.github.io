@@ -1,0 +1,13 @@
+{
+  "slug": "anthropics-official-plugins",
+  "name": "Anthropic’s official plugins",
+  "kind": "helper",
+  "group": "find",
+  "repo": "anthropics/claude-plugins-official",
+  "maker": "Anthropic",
+  "by": "anthropic",
+  "does": "The plugin list that Claude Code comes with. You can search it below.",
+  "connect": "/plugin",
+  "added": "2026-12-28",
+  "addedBy": "Anjan50"
+}

@@ -1,0 +1,14 @@
+{
+  "slug": "figma-context",
+  "name": "Figma Context",
+  "kind": "mcp",
+  "group": "design",
+  "repo": "GLips/Figma-Context-MCP",
+  "maker": "Graham Lipsman",
+  "by": "community",
+  "does": "A lighter way to give Claude the layout of a Figma file.",
+  "connect": "claude mcp add figma-context --env FIGMA_API_KEY=YOUR_KEY -- npx -y figma-developer-mcp --stdio",
+  "note": "Not made by Figma.",
+  "added": "2026-12-28",
+  "addedBy": "Anjan50"
+}

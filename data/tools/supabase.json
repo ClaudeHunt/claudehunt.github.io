@@ -1,0 +1,14 @@
+{
+  "slug": "supabase",
+  "name": "Supabase",
+  "kind": "mcp",
+  "group": "data",
+  "repo": "supabase/mcp",
+  "maker": "Supabase",
+  "by": "official",
+  "does": "Design tables, run queries and look at logs in your Supabase project.",
+  "connect": "claude mcp add --transport http supabase https://mcp.supabase.com/mcp",
+  "note": "Connect a test project, not the one your customers use.",
+  "added": "2026-12-28",
+  "addedBy": "Anjan50"
+}

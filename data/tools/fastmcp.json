@@ -1,0 +1,13 @@
+{
+  "slug": "fastmcp",
+  "name": "FastMCP",
+  "kind": "helper",
+  "group": "build",
+  "repo": "PrefectHQ/fastmcp",
+  "maker": "Prefect",
+  "by": "community",
+  "does": "Turns a Python function into an MCP tool with very little code.",
+  "connect": "pip install fastmcp",
+  "added": "2026-12-28",
+  "addedBy": "Anjan50"
+}

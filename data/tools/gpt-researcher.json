@@ -1,0 +1,13 @@
+{
+  "slug": "gpt-researcher",
+  "name": "GPT Researcher",
+  "kind": "agent",
+  "group": "others",
+  "repo": "assafelovic/gpt-researcher",
+  "maker": "Assaf Elovic",
+  "by": "community",
+  "does": "Researches a question on many websites and writes a report with sources.",
+  "note": "Works with Claude, despite the name.",
+  "added": "2026-12-28",
+  "addedBy": "Anjan50"
+}

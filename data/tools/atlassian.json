@@ -1,0 +1,14 @@
+{
+  "slug": "atlassian",
+  "name": "Atlassian",
+  "kind": "mcp",
+  "group": "apps",
+  "repo": "atlassian/atlassian-mcp-server",
+  "maker": "Atlassian",
+  "by": "official",
+  "does": "Work with Jira tickets and Confluence pages in plain language.",
+  "connect": "claude mcp add --transport http atlassian https://mcp.atlassian.com/v2/mcp",
+  "note": "It has the same access as your own account.",
+  "added": "2026-12-28",
+  "addedBy": "Anjan50"
+}

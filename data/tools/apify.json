@@ -1,0 +1,14 @@
+{
+  "slug": "apify",
+  "name": "Apify",
+  "kind": "mcp",
+  "group": "web",
+  "repo": "apify/apify-mcp-server",
+  "maker": "Apify",
+  "by": "official",
+  "does": "Run thousands of ready-made programs that collect data from websites.",
+  "connect": "claude mcp add --transport http apify https://mcp.apify.com",
+  "note": "Paid by use. Check that you may collect the data.",
+  "added": "2026-12-28",
+  "addedBy": "Anjan50"
+}

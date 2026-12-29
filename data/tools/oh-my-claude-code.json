@@ -1,0 +1,12 @@
+{
+  "slug": "oh-my-claude-code",
+  "name": "Oh My Claude Code",
+  "kind": "agent",
+  "group": "methods",
+  "repo": "Yeachan-Heo/oh-my-claudecode",
+  "maker": "Yeachan Heo",
+  "by": "community",
+  "does": "Splits work between a team of Claude Code agents.",
+  "added": "2026-12-28",
+  "addedBy": "Anjan50"
+}

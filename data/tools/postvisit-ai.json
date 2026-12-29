@@ -1,0 +1,16 @@
+{
+  "slug": "postvisit-ai",
+  "name": "PostVisit.ai",
+  "kind": "winner",
+  "group": "opus-4-6",
+  "url": "https://www.youtube.com/watch?v=V29UCOii2jE",
+  "maker": "Michał Nedoszytko",
+  "by": "community",
+  "does": "Explains a doctor’s visit in plain words, made by a cardiologist.",
+  "award": {
+    "label": "Third place",
+    "source": "https://claude.com/blog/meet-the-winners-of-our-built-with-opus-4-6-claude-code-hackathon"
+  },
+  "added": "2026-12-28",
+  "addedBy": "Anjan50"
+}

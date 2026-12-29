@@ -1,0 +1,13 @@
+{
+  "slug": "draw-io-diagrams",
+  "name": "draw.io diagrams",
+  "kind": "mcp",
+  "group": "design",
+  "repo": "DayuanJiang/next-ai-draw-io",
+  "maker": "Dayuan Jiang",
+  "by": "community",
+  "does": "Make and edit draw.io diagrams by talking.",
+  "connect": "claude mcp add --scope user drawio -- npx @next-ai-drawio/mcp-server@latest",
+  "added": "2026-12-28",
+  "addedBy": "Anjan50"
+}

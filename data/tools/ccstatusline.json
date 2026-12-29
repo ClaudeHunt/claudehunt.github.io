@@ -1,0 +1,13 @@
+{
+  "slug": "ccstatusline",
+  "name": "ccstatusline",
+  "kind": "helper",
+  "group": "insight",
+  "repo": "sirmalloc/ccstatusline",
+  "maker": "Matthew Breedlove",
+  "by": "community",
+  "does": "A status line for Claude Code: model, context, branch and more.",
+  "connect": "npx ccstatusline@latest",
+  "added": "2026-12-28",
+  "addedBy": "Anjan50"
+}

@@ -1,0 +1,14 @@
+{
+  "slug": "claude-code",
+  "name": "Claude Code",
+  "kind": "agent",
+  "group": "anthropic",
+  "repo": "anthropics/claude-code",
+  "maker": "Anthropic",
+  "by": "anthropic",
+  "does": "The agent that works in your project folder: reads, edits, runs and checks.",
+  "connect": "irm https://claude.ai/install.ps1 | iex",
+  "note": "This command is for Windows PowerShell. The quickstart has Mac and Linux.",
+  "added": "2026-12-28",
+  "addedBy": "Anjan50"
+}

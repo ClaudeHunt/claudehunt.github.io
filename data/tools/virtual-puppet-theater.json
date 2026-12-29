@@ -1,0 +1,16 @@
+{
+  "slug": "virtual-puppet-theater",
+  "name": "Virtual Puppet Theater",
+  "kind": "winner",
+  "group": "opus-4-7",
+  "repo": "rhmoller/virtual-puppet-theater",
+  "maker": "Rene Hangstrup Møller",
+  "by": "community",
+  "does": "Your hand moves one puppet and Claude plays the other.",
+  "award": {
+    "label": "Most creative use of Opus 4.7",
+    "source": "https://claude.com/blog/meet-the-winners-of-built-with-opus-4-7-claude-code-hackathon"
+  },
+  "added": "2026-12-28",
+  "addedBy": "Anjan50"
+}

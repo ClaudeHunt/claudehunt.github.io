@@ -1,0 +1,12 @@
+{
+  "slug": "nanoclaw",
+  "name": "NanoClaw",
+  "kind": "agent",
+  "group": "others",
+  "repo": "nanocoai/nanoclaw",
+  "maker": "NanoCo",
+  "by": "community",
+  "does": "A small personal assistant that keeps each agent in its own container.",
+  "added": "2026-12-28",
+  "addedBy": "Anjan50"
+}

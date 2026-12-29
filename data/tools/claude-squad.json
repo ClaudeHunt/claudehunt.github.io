@@ -1,0 +1,12 @@
+{
+  "slug": "claude-squad",
+  "name": "Claude Squad",
+  "kind": "helper",
+  "group": "sessions",
+  "repo": "smtg-ai/claude-squad",
+  "maker": "smtg-ai",
+  "by": "community",
+  "does": "Several sessions in one terminal, each with its own copy of the code.",
+  "added": "2026-12-28",
+  "addedBy": "Anjan50"
+}

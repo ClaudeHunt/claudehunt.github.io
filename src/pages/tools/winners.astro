@@ -1,0 +1,13 @@
+---
+import Page from '../../layouts/Page.astro';
+import ToolNav from '../../components/ToolNav.astro';
+import Tools from '../../components/Tools.astro';
+---
+<Page title="Anthropic hackathon winners" description="Projects that won Anthropic’s Built with Opus hackathons, what they do and where to see the code.">
+  <div class="wrap page">
+    <h1>Hackathon winners</h1>
+    <p class="intro">What people built with Claude in about a week. Among the winners are a heart doctor, a lawyer, a musician and a 20-year-old who had never coded. Each prize links to Anthropic’s own announcement.</p>
+    <ToolNav />
+    <Tools kind="winner" />
+  </div>
+</Page>

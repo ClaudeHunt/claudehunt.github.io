@@ -10,12 +10,22 @@ export const CATEGORIES = {
   business: 'Business',
   everyday: 'Everyday',
 };
+/** Groups on the tools pages, in the order they are shown. */
+export const TOOLS = {
+  mcp: { apps: 'Everyday apps', code: 'Code and documentation', web: 'Browse and search the web', data: 'Databases and numbers', design: 'Design and 3D', cloud: 'Servers, errors and payments', automation: 'Automation' },
+  agent: { anthropic: 'Made by Anthropic', helpers: 'Ready-made subagents', methods: 'Ways of working with Claude Code', others: 'Other agents that work with Claude', frameworks: 'Kits for building your own agent' },
+  helper: { places: 'Use Claude where you already work', sessions: 'Run and follow several sessions', insight: 'See what Claude did and used', find: 'Places to find more', build: 'Build your own MCP server' },
+  winner: { 'opus-4-7': 'Built with Opus 4.7, April 2026', 'opus-4-6': 'Built with Opus 4.6, February 2026' },
+};
 export const TYPES = ['news', 'project', 'skill', 'video', 'guide'];
 
 const slug = z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/);
 const day = z.string().regex(/^\d{4}-\d{2}-\d{2}$/);
 const https = z.url({ protocol: /^https$/ });
 const handle = z.string().regex(/^[A-Za-z0-9-]{1,39}$/);
+
+// A prize or listing. The source must be a page where anyone can check it.
+const award = z.strictObject({ label: z.string().min(5).max(60), source: https });
 
 /** Written by people, in data/skills. */
 export const Skill = z.strictObject({
@@ -27,6 +37,7 @@ export const Skill = z.strictObject({
   bestFor: z.string().min(5).max(120),
   watchOut: z.string().min(5).max(240).optional(),
   install: z.string().max(300).optional(),
+  tags: z.array(award.extend({ kind: z.enum(['winner', 'anthropic', 'listed']) })).max(3).optional(),
   added: day,
   addedBy: handle,
   // Set by a person who has confirmed a real problem. Automatic scans never set this.
@@ -40,6 +51,27 @@ export const Skill = z.strictObject({
     notes: z.string().min(40).max(600),
   }).optional(),
 });
+
+/** An MCP server, agent, helper or winning project. Written by people, in data/tools. */
+export const Tool = z.strictObject({
+  slug,
+  name: z.string().min(2).max(60),
+  kind: z.enum(Object.keys(TOOLS)),
+  group: z.string(),
+  repo: z.string().regex(/^[\w.-]+\/[\w.-]+$/).optional(),
+  url: https.optional(),
+  maker: z.string().min(2).max(60),
+  // official: made by the service it connects to. anthropic: made by Anthropic. community: made by anyone else.
+  by: z.enum(['anthropic', 'official', 'community']),
+  does: z.string().min(20).max(160),
+  connect: z.string().max(300).optional(),
+  note: z.string().min(10).max(200).optional(),
+  award: award.optional(),
+  added: day,
+  addedBy: handle,
+}).refine((t) => !t.repo !== !t.url, 'give either repo or url')
+  .refine((t) => t.group in TOOLS[t.kind], { path: ['group'], message: 'unknown group for this kind' })
+  .refine((t) => (t.kind === 'winner') === Boolean(t.award), { path: ['award'], message: 'winners need an award with a source, others do not have one' });
 
 /** Written by scripts, in data/facts. */
 export const Facts = z.strictObject({

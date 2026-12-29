@@ -1,0 +1,13 @@
+{
+  "slug": "mcp-python-sdk",
+  "name": "MCP Python SDK",
+  "kind": "helper",
+  "group": "build",
+  "repo": "modelcontextprotocol/python-sdk",
+  "maker": "MCP project",
+  "by": "official",
+  "does": "The official kit for writing a server in Python.",
+  "connect": "pip install \"mcp[cli]\"",
+  "added": "2026-12-28",
+  "addedBy": "Anjan50"
+}

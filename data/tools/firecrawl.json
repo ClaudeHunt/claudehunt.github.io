@@ -1,0 +1,13 @@
+{
+  "slug": "firecrawl",
+  "name": "Firecrawl",
+  "kind": "mcp",
+  "group": "web",
+  "repo": "firecrawl/firecrawl-mcp-server",
+  "maker": "Firecrawl",
+  "by": "official",
+  "does": "Turns web pages into clean text that Claude can read.",
+  "note": "Paid beyond the free amount. Respect each site’s rules.",
+  "added": "2026-12-28",
+  "addedBy": "Anjan50"
+}

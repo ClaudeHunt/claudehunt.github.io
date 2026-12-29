@@ -1,10 +1,14 @@
-import { CATEGORIES } from '../../scripts/schema.mjs';
+import toolFacts from '../../data/tool-facts.json';
+import { CATEGORIES, TOOLS } from '../../scripts/schema.mjs';
 import { rank, totalScore } from '../../scripts/score.mjs';
 
 const load = (glob) => Object.values(glob);
 const facts = new Map(load(import.meta.glob('/data/facts/*.json', { eager: true, import: 'default' })).map((f) => [f.slug, f]));
 
-export { CATEGORIES };
+export { CATEGORIES, TOOLS };
+export const tools = load(import.meta.glob('/data/tools/*.json', { eager: true, import: 'default' })).map((t) => ({ ...t, link: t.url ?? `https://github.com/${t.repo}`, facts: toolFacts[t.slug] }))
+  .sort((a, b) => (b.facts?.stars ?? 1e9) - (a.facts?.stars ?? 1e9));
+export const MADE_BY = { anthropic: 'By Anthropic', official: 'Official', community: 'Community' };
 export const skills = rank(load(import.meta.glob('/data/skills/*.json', { eager: true, import: 'default' })).map((skill) => {
   const f = facts.get(skill.slug);
   return { skill, facts: f, score: totalScore(skill, f) };

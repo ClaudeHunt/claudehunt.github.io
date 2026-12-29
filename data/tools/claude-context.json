@@ -1,0 +1,13 @@
+{
+  "slug": "claude-context",
+  "name": "Claude Context",
+  "kind": "mcp",
+  "group": "code",
+  "repo": "zilliztech/claude-context",
+  "maker": "Zilliz",
+  "by": "community",
+  "does": "Makes a whole codebase searchable by meaning.",
+  "note": "Builds an index in a vector database. Know where your code is stored.",
+  "added": "2026-12-28",
+  "addedBy": "Anjan50"
+}

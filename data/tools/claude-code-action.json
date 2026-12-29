@@ -1,0 +1,14 @@
+{
+  "slug": "claude-code-action",
+  "name": "Claude Code Action",
+  "kind": "agent",
+  "group": "anthropic",
+  "repo": "anthropics/claude-code-action",
+  "maker": "Anthropic",
+  "by": "anthropic",
+  "does": "Answers questions and makes changes in GitHub issues and pull requests.",
+  "connect": "/install-github-app",
+  "note": "Type the command inside Claude Code.",
+  "added": "2026-12-28",
+  "addedBy": "Anjan50"
+}

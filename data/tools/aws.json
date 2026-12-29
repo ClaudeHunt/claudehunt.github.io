@@ -1,0 +1,14 @@
+{
+  "slug": "aws",
+  "name": "AWS",
+  "kind": "mcp",
+  "group": "cloud",
+  "repo": "awslabs/mcp",
+  "maker": "AWS Labs",
+  "by": "official",
+  "does": "A family of servers for AWS documentation and services.",
+  "connect": "claude mcp add aws-docs uvx awslabs.aws-documentation-mcp-server@latest",
+  "note": "Start with the documentation server. It cannot change anything.",
+  "added": "2026-12-28",
+  "addedBy": "Anjan50"
+}

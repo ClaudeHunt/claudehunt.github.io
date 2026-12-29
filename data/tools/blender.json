@@ -1,0 +1,14 @@
+{
+  "slug": "blender",
+  "name": "Blender",
+  "kind": "mcp",
+  "group": "design",
+  "repo": "ahujasid/mcp-for-blender",
+  "maker": "Siddharth Ahuja",
+  "by": "community",
+  "does": "Build 3D scenes in Blender by describing them.",
+  "connect": "claude mcp add blender uvx mcp-for-blender",
+  "note": "It runs code inside Blender. Save your work first.",
+  "added": "2026-12-28",
+  "addedBy": "Anjan50"
+}
