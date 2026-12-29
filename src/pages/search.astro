@@ -1,0 +1,37 @@
+---
+import Page from '../layouts/Page.astro';
+import Search from '../components/Search.astro';
+---
+<Page title="Search" description="Search every skill, daily find and use case.">
+  <div class="wrap page narrow">
+    <h1>Search</h1>
+    <Search id="page-q" />
+    <p class="count" role="status"></p>
+    <ul class="results"></ul>
+    <noscript><p>Search needs JavaScript. You can still <a href="/skills/">browse the skills</a>.</p></noscript>
+  </div>
+  <script>
+    type Item = { kind: string; title: string; text: string; url: string };
+    const input = document.querySelector<HTMLInputElement>('#page-q')!;
+    const list = document.querySelector('.results')!, count = document.querySelector('.count')!;
+    input.value = new URLSearchParams(location.search).get('q') ?? '';
+    const items: Item[] = await fetch('/search.json').then((r) => r.json()).catch(() => []);
+    const show = () => {
+      const words = input.value.toLowerCase().split(/\s+/).filter(Boolean);
+      const hits = !words.length ? [] : items
+        .map((i) => ({ i, t: i.title.toLowerCase(), all: `${i.title} ${i.text} ${i.kind}`.toLowerCase() }))
+        .filter((x) => words.every((w) => x.all.includes(w)))
+        .sort((a, b) => Number(words.every((w) => b.t.includes(w))) - Number(words.every((w) => a.t.includes(w))));
+      count.textContent = !items.length ? 'Search could not load. Refresh the page to try again.' : !words.length ? 'Type what you want to do.' : hits.length ? `${hits.length} ${hits.length === 1 ? 'result' : 'results'}` : 'Nothing found. Try one shorter word.';
+      list.replaceChildren(...hits.slice(0, 40).map(({ i }) => {
+        const li = document.createElement('li'), h = document.createElement('h2'), a = document.createElement('a'), p = document.createElement('p'), k = document.createElement('p');
+        a.href = i.url; a.textContent = i.title; a.className = 'cover'; h.append(a); p.textContent = i.text; k.textContent = i.kind; k.className = 'meta';
+        li.append(h, p, k); return li;
+      }));
+      history.replaceState(null, '', input.value ? `?q=${encodeURIComponent(input.value)}` : location.pathname);
+    };
+    input.addEventListener('input', show);
+    input.form!.addEventListener('submit', (e) => { e.preventDefault(); show(); });
+    show(); input.focus();
+  </script>
+</Page>
