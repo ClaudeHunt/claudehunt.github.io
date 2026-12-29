@@ -30,7 +30,7 @@ npm install
 npm run dev
 ```
 
-To rename the project or change its address, edit `site.config.mjs` and this file, then run `npm run brand` to remake the logo files and share image.
+To rename the project or change its address, edit `site.config.mjs` and this file, change `src/lib/logo.js` and `brand/share-card.svg`, then run `npm run brand`.
 
 ## Design
 
