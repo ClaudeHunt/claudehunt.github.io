@@ -1,0 +1,13 @@
+---
+import { CATEGORIES } from '../lib/data.js';
+import { SCENES } from '../lib/art.js';
+const { u } = Astro.props;
+---
+<li class="case" data-category={u.category}>
+  <svg class={`scene ${u.category}`} viewBox="0 0 320 180" aria-hidden="true" set:html={SCENES[u.category]} />
+  <div>
+    <h3><a class="cover" href={`/use-cases/${u.slug}/`}>{u.title}</a></h3>
+    <p>{u.summary}</p>
+    <p class="meta"><b>{CATEGORIES[u.category]}</b> <span>{u.steps.length} steps and a prompt</span></p>
+  </div>
+</li>
