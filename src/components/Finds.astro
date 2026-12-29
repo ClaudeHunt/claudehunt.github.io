@@ -1,21 +1,38 @@
 ---
-import { TYPE_LABEL } from '../lib/data.js';
+import { TYPE_LABEL, plural } from '../lib/data.js';
+import { KINDS } from '../lib/art.js';
 const { hunt } = Astro.props;
+const types = [...new Set(hunt.items.map((i) => i.type))];
+const host = (u) => new URL(u).hostname.replace(/^www\./, '');
 ---
-<ol class="finds">
-  {hunt.items.map((it, i) => (
-    <li id={`find-${i + 1}`}>
-      <span class="marker" aria-hidden="true">{i + 1}</span>
-      <div>
-        <h3><a href={it.url} rel="noopener">{it.title}</a></h3>
-        <p>{it.why}</p>
-        <p class="meta">
-          <span class={`type ${it.type}`}>{TYPE_LABEL[it.type]}</span>
-          <span>from {it.source}</span>
-          {it.discussion && <a href={it.discussion} rel="noopener">Read the discussion</a>}
-          {it.submittedBy && <span>found by <a href={`https://github.com/${it.submittedBy}`}>{it.submittedBy}</a></span>}
-        </p>
-      </div>
-    </li>
-  ))}
-</ol>
+<div class="finds">
+  <div class="chips" role="group" aria-label="Show">
+    <button type="button" aria-pressed="true" data-show="">All {hunt.items.length}</button>
+    {types.map((t) => <button type="button" aria-pressed="false" data-show={t}>{{ news: 'News', project: 'Projects', skill: 'Skills', video: 'Videos', guide: 'Guides' }[t]} {hunt.items.filter((i) => i.type === t).length}</button>)}
+  </div>
+  <ol>
+    {hunt.items.map((it, i) => (
+      <li class:list={['find', { lead: i === 0 }]} data-type={it.type}>
+        <svg class="kind" viewBox="0 0 48 48" aria-hidden="true" set:html={KINDS[it.type]} />
+        <div>
+          <h3><a class="cover" href={it.url} rel="noopener">{it.title}</a></h3>
+          <p>{it.why}</p>
+          <p class="meta">
+            <span><b>{TYPE_LABEL[it.type]}</b> on {host(it.url)}</span>
+            {it.discussion && <a href={it.discussion} rel="noopener">Read the discussion</a>}
+            {it.submittedBy && <span>Found by <a href={`https://github.com/${it.submittedBy}`}>{it.submittedBy}</a></span>}
+          </p>
+        </div>
+      </li>
+    ))}
+  </ol>
+</div>
+<script>
+  for (const box of document.querySelectorAll('.finds')) {
+    const buttons = [...box.querySelectorAll<HTMLButtonElement>('[data-show]')];
+    for (const b of buttons) b.addEventListener('click', () => {
+      for (const o of buttons) o.setAttribute('aria-pressed', String(o === b));
+      for (const li of box.querySelectorAll<HTMLElement>('.find')) li.hidden = !!b.dataset.show && li.dataset.type !== b.dataset.show;
+    });
+  }
+</script>

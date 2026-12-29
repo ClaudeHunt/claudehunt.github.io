@@ -1,17 +1,18 @@
 ---
-import { CATEGORIES, SCAN, statusOf } from '../lib/data.js';
+import { CATEGORIES, SCAN, compact, statusOf } from '../lib/data.js';
+import Icon from './Icon.astro';
 const { row } = Astro.props;
 const { skill, facts, score, rank } = row;
 const status = statusOf(row);
 ---
-<li class="skill-row" data-category={skill.category} data-status={status} data-rank={rank} data-stars={facts?.stars ?? 0} data-pushed={facts?.pushed ?? ''}
+<li class="skill" data-category={skill.category} data-status={status} data-rank={rank} data-stars={facts?.stars ?? 0} data-pushed={facts?.pushed ?? ''}
   data-text={`${skill.name} ${skill.repo} ${skill.bestFor} ${skill.review} ${CATEGORIES[skill.category]}`.toLowerCase()}>
-  <span class="rank" aria-label={`Rank ${rank}`}>{rank}</span>
+  <span class={`rank ${skill.category}`}><span class="sr">Rank </span>{rank}</span>
   <div class="what">
-    <h3><a href={`/skills/${skill.slug}/`}>{skill.name}</a></h3>
+    <h3><a class="cover" href={`/skills/${skill.slug}/`}>{skill.name}</a></h3>
     <p>{skill.bestFor}</p>
   </div>
-  <span class="cat">{CATEGORIES[skill.category]}</span>
   <span class={`scan ${status}`}>{SCAN[status].label}</span>
-  <span class="points">{score.total === null ? <><b>{score.auto.total}</b> of 55</> : <><b>{score.total}</b> of 100</>}</span>
+  <span class="stars" title="GitHub stars"><Icon name="star" />{compact(facts?.stars ?? 0)}<span class="sr"> GitHub stars</span></span>
+  {score.total !== null && <span class="tested">Tested: {score.total} of 100</span>}
 </li>

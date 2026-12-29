@@ -14,6 +14,7 @@ export const usecases = load(import.meta.glob('/data/usecases/*.json', { eager: 
 
 export const longDate = (d) => new Date(`${d}T00:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 export const plural = (n, one, many = `${one}s`) => `${n.toLocaleString('en')} ${n === 1 ? one : many}`;
+export const compact = (n) => new Intl.NumberFormat('en', { notation: 'compact', maximumFractionDigits: 1 }).format(n);
 export const TYPE_LABEL = { news: 'News', project: 'Project', skill: 'Skill', video: 'Video', guide: 'Guide' };
 export const SCAN = {
   clear: { label: 'No known issues found', help: 'The scanner found nothing it recognises as risky. That is not a promise that the skill is harmless.' },

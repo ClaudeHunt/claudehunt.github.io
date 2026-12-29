@@ -4,11 +4,11 @@ import site from '../../site.config.mjs';
 import { SCAN } from '../lib/data.js';
 ---
 <Page title="How we check" description="How finds are chosen, how skills get points and what the security scan can and cannot tell you.">
-  <article class="wrap page prose">
+  <article class="wrap page narrow prose">
     <h1>How we check</h1>
-    <p class="lead">{site.name} is a free, open source list. Here is what our labels mean, and what they do not.</p>
+    <p class="intro">{site.name} is a free, open source list. Here is what our labels mean, and what they do not.</p>
     <h2>Daily finds</h2>
-    <p>A script collects links from Hacker News, GitHub and other public sources, plus the ones people submit. It drops duplicates, shortened links, account resellers, copies of known projects and repositories whose stars look bought. A person approves the final 10 to 15 before they go live.</p>
+    <p>A script collects links from Hacker News, GitHub and other public sources, plus the ones people submit. It drops duplicates, shortened links, account resellers, copies of known projects and repositories whose stars look bought. Claude helps choose the final 10 to 15 and write the reasons, and the first-look reviews of skills. A first look is based on the project’s own pages, not on using it. If we got something wrong, tell us.</p>
     <p>We link to the original and credit its maker. We do not copy anyone's videos.</p>
     <h2>Points</h2>
     <table>

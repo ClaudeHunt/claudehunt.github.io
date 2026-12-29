@@ -1,6 +1,7 @@
 ---
 import Page from '../../layouts/Page.astro';
-import { CATEGORIES, longDate, plural, SCAN, statusOf, skills, usecases } from '../../lib/data.js';
+import Icon from '../../components/Icon.astro';
+import { CATEGORIES, compact, longDate, plural, SCAN, statusOf, skills, usecases } from '../../lib/data.js';
 export const getStaticPaths = () => skills.map((row) => ({ params: { slug: row.skill.slug }, props: { row } }));
 const { skill, facts, score, rank } = Astro.props.row;
 const scan = facts?.scan, status = statusOf(Astro.props.row), info = SCAN[status];
@@ -9,16 +10,20 @@ const gh = `https://github.com/${skill.repo}`;
 ---
 <Page title={`${skill.name}: review and security scan`} description={skill.review}>
   <article class="wrap page detail">
-    <p class="crumb"><a href="/skills/">All skills</a></p>
-    <h1>{skill.name}</h1>
-    <p class="lead">{skill.review}</p>
+    <p class="crumb"><a href="/skills/">Skills</a> <span aria-hidden="true">/</span> <a href={`/skills/?category=${skill.category}`}>{CATEGORIES[skill.category]}</a></p>
+    <header class="skill-head">
+      <span class={`rank ${skill.category}`}><span class="sr">Rank </span>{rank}</span>
+      <div><h1>{skill.name}</h1><p class="meta"><span class={`scan ${status}`}>{info.label}</span>{facts && <span class="stars"><Icon name="star" />{compact(facts.stars)}<span class="sr"> GitHub stars</span></span>}</p></div>
+      <a class="button" href={gh} rel="noopener">Open on GitHub</a>
+    </header>
     <div class="cols">
       <div>
+        <h2>First look</h2><p>{skill.review}</p>
         <h2>Good for</h2><p>{skill.bestFor}</p>
         {skill.watchOut && <><h2>Watch out</h2><p>{skill.watchOut}</p></>}
         <h2>Install</h2>
         {skill.install
-          ? <><p>From the project's own instructions. Read the scan result first.</p><div class="copy"><pre tabindex="0">{skill.install}</pre><button type="button" data-copy>Copy</button></div></>
+          ? <><p>From the project's own instructions. Read the scan result first.</p><div class="copy code"><pre tabindex="0">{skill.install}</pre><button class="button light" type="button" data-copy>Copy</button></div></>
           : <p>Setup depends on your tool. Follow <a href={gh} rel="noopener">the instructions on GitHub</a>.</p>}
         {skill.handsOn && <><h2>Hands-on test</h2><p>{skill.handsOn.notes}</p><p class="meta"><span>Tested by {skill.handsOn.by} on {longDate(skill.handsOn.date)}</span></p></>}
         {used.length > 0 && <><h2>Use it to</h2><ul class="plain">{used.map((u) => <li><a href={`/use-cases/${u.slug}/`}>{u.title}</a></li>)}</ul></>}
@@ -32,7 +37,7 @@ const gh = `https://github.com/${skill.repo}`;
           {status === 'unscanned' && scan?.note && <p class="small">{scan.note}</p>}
         </section>
         <section class="panel">
-          <h2>{score.total === null ? `${score.auto.total} of 55 points so far` : `${score.total} of 100 points`}</h2>
+          <h2>Score: {score.total === null ? `${score.auto.total} of 55 points so far` : `${score.total} of 100 points`}</h2>
           <dl>
             <dt>Documentation</dt><dd>{score.auto.docs} of 20</dd>
             <dt>Upkeep</dt><dd>{score.auto.upkeep} of 20</dd>
@@ -44,7 +49,6 @@ const gh = `https://github.com/${skill.repo}`;
         </section>
         {facts && <section class="panel"><dl>
           <dt>Source</dt><dd><a href={gh} rel="noopener">{skill.repo}</a></dd>
-          <dt>Category</dt><dd>{CATEGORIES[skill.category]}</dd>
           <dt>GitHub stars</dt><dd>{facts.stars.toLocaleString('en')}</dd>
           <dt>Licence</dt><dd>{facts.license ?? 'Not recognised, check first'}</dd>
           <dt>Last update</dt><dd>{longDate(facts.pushed)}</dd>

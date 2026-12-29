@@ -1,21 +1,23 @@
 ---
 import Page from '../../layouts/Page.astro';
 import SkillRow from '../../components/SkillRow.astro';
+import { SCENES } from '../../lib/art.js';
 import { skills, usecases } from '../../lib/data.js';
 export const getStaticPaths = () => usecases.map((u) => ({ params: { slug: u.slug }, props: { u } }));
 const { u } = Astro.props;
 const rows = skills.filter((r) => u.skills.includes(r.skill.slug));
 ---
 <Page title={u.title} description={u.summary}>
-  <article class="wrap page detail">
-    <p class="crumb"><a href="/use-cases/">All use cases</a></p>
-    <h1>{u.title}</h1>
-    <p class="lead">{u.summary}</p>
+  <article class="wrap page narrow detail">
+    <p class="crumb"><a href="/use-cases/">Use cases</a></p>
+    <header class="case-head">
+      <div><h1>{u.title}</h1><p class="intro">{u.summary}</p></div>
+      <svg class={`scene ${u.category}`} viewBox="0 0 320 180" aria-hidden="true" set:html={SCENES[u.category]} />
+    </header>
     <h2>Steps</h2>
     <ol class="steps">{u.steps.map((s) => <li>{s}</li>)}</ol>
-    <h2>Prompt</h2>
-    <div class="copy prompt"><pre tabindex="0">{u.prompt}</pre><button type="button" data-copy>Copy</button></div>
-    {rows.length > 0 && <><h2>Skills that help</h2><ul class="skill-list">{rows.map((row) => <SkillRow row={row} />)}</ul></>}
+    <div class="copy prompt"><header><h2>Prompt</h2><button class="button" type="button" data-copy>Copy prompt</button></header><pre tabindex="0">{u.prompt}</pre></div>
+    {rows.length > 0 && <><h2>Skills that help</h2><ul class="skills">{rows.map((row) => <SkillRow row={row} />)}</ul></>}
     {u.source && <p><a href={u.source} rel="noopener">Original source</a></p>}
   </article>
 </Page>

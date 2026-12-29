@@ -1,28 +1,33 @@
 ---
 import Page from '../../layouts/Page.astro';
+import Icon from '../../components/Icon.astro';
 import SkillRow from '../../components/SkillRow.astro';
 import { CATEGORIES, skills } from '../../lib/data.js';
 ---
 <Page title="Claude skills, ranked and scanned" description={`${skills.length} Claude skills with a short review, a security scan and the install command.`}>
   <div class="wrap page">
-    <h1>Skills</h1>
-    <p class="lead">Each one has a short review and a security scan. The reviews are first looks, based on reading each project's documentation. <a href="/about/">See how points and scans work</a>.</p>
+    <h1>Claude skills, ranked</h1>
+    <p class="intro">Skills teach Claude how to do a job well. Each one here has a first-look review and a security scan. <a href="/about/">How we check</a></p>
     <form class="filters" role="search" onsubmit="return false">
-      <label>Search <input type="search" name="q" placeholder="video, CV, slides" autocomplete="off" /></label>
-      <label>Category <select name="category"><option value="">All</option>{Object.entries(CATEGORIES).map(([k, v]) => <option value={k}>{v}</option>)}</select></label>
+      <div class="search"><Icon name="search" /><label class="sr" for="skill-q">Search skills</label><input id="skill-q" type="search" name="q" placeholder="Search skills" autocomplete="off" /></div>
       <label>Security scan <select name="status"><option value="">Any result</option><option value="clear">No known issues found</option><option value="caution">Has matches to read</option></select></label>
       <label>Sort by <select name="sort"><option value="rank">Rank</option><option value="stars">GitHub stars</option><option value="pushed">Last update</option></select></label>
+      <fieldset class="chips"><legend class="sr">Category</legend>
+        {[['', 'All', skills.length], ...Object.entries(CATEGORIES).map(([k, v]) => [k, v, skills.filter((r) => r.skill.category === k).length])].map(([k, v, n]) => (
+          <label><input class="sr" type="radio" name="category" value={k} checked={k === ''} /><span>{v} {n}</span></label>
+        ))}
+      </fieldset>
     </form>
     <p class="count" role="status" data-count>{skills.length} skills</p>
-    <ul class="skill-list">{skills.map((row) => <SkillRow row={row} />)}</ul>
-    <p class="empty" hidden>No skill matches. Try a shorter word or choose “All” categories.</p>
+    <ul class="skills" data-list>{skills.map((row) => <SkillRow row={row} />)}</ul>
+    <p class="empty" hidden>No skill matches. Try a shorter word, or choose “All”.</p>
   </div>
   <script>
     const form = document.querySelector<HTMLFormElement>('.filters')!;
-    const list = document.querySelector('.skill-list')!;
-    const rows = [...list.querySelectorAll<HTMLElement>('.skill-row')];
+    const list = document.querySelector('[data-list]')!;
+    const rows = [...list.querySelectorAll<HTMLElement>('.skill')];
     const params = new URLSearchParams(location.search);
-    for (const el of form.elements as any) if (el.name && params.has(el.name)) el.value = params.get(el.name);
+    for (const [k, v] of params) { const el = form.elements.namedItem(k) as any; if (el) el.value = v; } // also works for the radio group
     const apply = () => {
       const f = Object.fromEntries(new FormData(form)) as Record<string, string>;
       const words = f.q.toLowerCase().split(/\s+/).filter(Boolean);

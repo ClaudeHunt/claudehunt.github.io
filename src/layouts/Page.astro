@@ -1,12 +1,17 @@
 ---
-import '@fontsource-variable/overpass';
+import '@fontsource-variable/source-serif-4/opsz.css';
+import '@fontsource-variable/hanken-grotesk';
 import '../styles/site.css';
 import site from '../../site.config.mjs';
-const { title, description = site.tagline } = Astro.props;
+import { MARK } from '../lib/logo.js';
+import { POST } from '../lib/art.js';
+import Icon from '../components/Icon.astro';
+const { title, description = site.tagline, submit = true } = Astro.props;
 const full = title ? `${title} | ${site.name}` : `${site.name}: ${site.tagline}`;
 const url = new URL(Astro.url.pathname, Astro.site);
 const nav = [['/', 'Today'], ['/skills/', 'Skills'], ['/use-cases/', 'Use cases'], ['/about/', 'How we check']];
 const here = (h) => (h === '/' ? Astro.url.pathname === '/' : Astro.url.pathname.startsWith(h));
+const form = `https://github.com/${site.repo}/issues/new/choose`;
 ---
 <!doctype html>
 <html lang="en">
@@ -15,8 +20,10 @@ const here = (h) => (h === '/' ? Astro.url.pathname === '/' : Astro.url.pathname
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{full}</title>
     <meta name="description" content={description} />
+    <meta name="theme-color" content="#faf8f3" />
     <link rel="canonical" href={url} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="alternate" type="application/rss+xml" title={site.name} href="/rss.xml" />
     <meta property="og:title" content={full} />
     <meta property="og:description" content={description} />
@@ -27,23 +34,38 @@ const here = (h) => (h === '/' ? Astro.url.pathname === '/' : Astro.url.pathname
   <body>
     <a class="skip" href="#main">Skip to content</a>
     <header class="top">
-      <a class="logo" href="/"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="13" /><circle cx="16" cy="16" r="7" /></svg>{site.name}</a>
-      <nav aria-label="Main">{nav.map(([h, t]) => <a href={h} aria-current={here(h) ? 'page' : undefined}>{t}</a>)}</nav>
-      <a class="button" href={`https://github.com/${site.repo}/issues/new/choose`}>Submit a find</a>
+      <div class="wrap">
+        <a class="logo" href="/"><svg viewBox="0 0 64 64" aria-hidden="true" set:html={MARK} />{site.name}</a>
+        <nav class="links" aria-label="Main">{nav.map(([h, t]) => <a href={h} aria-current={here(h) ? 'page' : undefined}>{t}</a>)}</nav>
+        <a class="find-link" href="/search/" aria-label="Search"><Icon name="search" /></a>
+        <a class="button" href={form}>Submit a find</a>
+        <details class="menu">
+          <summary aria-label="Menu"><Icon name="menu" /></summary>
+          <nav aria-label="Menu">{nav.map(([h, t]) => <a href={h} aria-current={here(h) ? 'page' : undefined}>{t}</a>)}<a href={form}>Submit a find</a></nav>
+        </details>
+      </div>
     </header>
     <main id="main"><slot /></main>
-    <footer>
-      <p>{site.disclaimer}</p>
-      <p><a href={`https://github.com/${site.repo}`}>Source on GitHub</a> <a href="/hunts/">Past hunts</a> <a href="/rss.xml">RSS feed</a></p>
-    </footer>
+    {submit && (
+      <section class="submit"><div class="wrap">
+        <svg viewBox="20 14 262 184" aria-hidden="true" set:html={POST} />
+        <div><h2>Found something great?</h2><p>Send us the link. If it makes the list, your name goes next to it.</p><a class="button light" href={form}>Submit a find</a></div>
+      </div></section>
+    )}
+    <footer><div class="wrap">
+      <p class="logo"><svg viewBox="0 0 64 64" aria-hidden="true" set:html={MARK} />{site.name}</p>
+      <p class="links"><a href="/hunts/">Past hunts</a><a href="/rss.xml">RSS feed</a><a href="/skills.json">Open data</a><a href={`https://github.com/${site.repo}`}>GitHub</a></p>
+      <p class="small">{site.disclaimer} Claude is a trademark of Anthropic, PBC.</p>
+    </div></footer>
     <script>
       document.addEventListener('click', async (e) => {
         const b = (e.target as HTMLElement).closest<HTMLButtonElement>('button[data-copy]');
         if (!b) return;
-        const text = b.parentElement!.querySelector('pre')!.textContent!;
-        try { await navigator.clipboard.writeText(text); b.textContent = 'Copied'; }
-        catch { b.textContent = 'Press Ctrl+C to copy'; getSelection()!.selectAllChildren(b.parentElement!.querySelector('pre')!); }
-        setTimeout(() => (b.textContent = 'Copy'), 2000);
+        const pre = b.closest('.copy')!.querySelector('pre')!;
+        const label = b.textContent;
+        try { await navigator.clipboard.writeText(pre.textContent!); b.textContent = 'Copied'; }
+        catch { b.textContent = 'Press Ctrl+C'; getSelection()!.selectAllChildren(pre); }
+        setTimeout(() => (b.textContent = label), 2000);
       });
     </script>
   </body>
