@@ -1,0 +1,17 @@
+---
+import { CATEGORIES, SCAN, statusOf } from '../lib/data.js';
+const { row } = Astro.props;
+const { skill, facts, score, rank } = row;
+const status = statusOf(row);
+---
+<li class="skill-row" data-category={skill.category} data-status={status} data-rank={rank} data-stars={facts?.stars ?? 0} data-pushed={facts?.pushed ?? ''}
+  data-text={`${skill.name} ${skill.repo} ${skill.bestFor} ${skill.review} ${CATEGORIES[skill.category]}`.toLowerCase()}>
+  <span class="rank" aria-label={`Rank ${rank}`}>{rank}</span>
+  <div class="what">
+    <h3><a href={`/skills/${skill.slug}/`}>{skill.name}</a></h3>
+    <p>{skill.bestFor}</p>
+  </div>
+  <span class="cat">{CATEGORIES[skill.category]}</span>
+  <span class={`scan ${status}`}>{SCAN[status].label}</span>
+  <span class="points">{score.total === null ? <><b>{score.auto.total}</b> of 55</> : <><b>{score.total}</b> of 100</>}</span>
+</li>

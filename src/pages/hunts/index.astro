@@ -1,0 +1,10 @@
+---
+import Page from '../../layouts/Page.astro';
+import { hunts, longDate } from '../../lib/data.js';
+---
+<Page title="Past hunts" description="Every daily hunt, newest first.">
+  <div class="wrap page">
+    <h1>Past hunts</h1>
+    <ul class="cases">{hunts.map((h) => <li><h2><a href={`/hunts/${h.date}/`}>{longDate(h.date)}</a></h2><p>{h.items.length} finds, starting with “{h.items[0].title}”</p></li>)}</ul>
+  </div>
+</Page>

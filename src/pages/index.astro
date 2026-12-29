@@ -1,0 +1,50 @@
+---
+import Page from '../layouts/Page.astro';
+import CourseMap from '../components/CourseMap.astro';
+import Finds from '../components/Finds.astro';
+import SkillRow from '../components/SkillRow.astro';
+import { hunts, longDate, skills, usecases } from '../lib/data.js';
+const [hunt] = hunts;
+const top = skills.slice(0, 8);
+const tested = skills.filter((s) => s.skill.handsOn).length;
+const picks = ['tailor-your-cv-honestly', 'turn-a-long-video-into-shorts', 'check-a-skill-before-installing', 'write-a-post-that-sounds-like-you'];
+const cases = usecases.filter((u) => picks.includes(u.slug));
+---
+<Page>
+  <section class="hero">
+    <CourseMap hunt={hunt} />
+    <div class="legend">
+      <h1>{hunt.items.length} Claude finds worth your time</h1>
+      <p>Every day we go through the noise and pick the news, projects, videos and skills that are worth opening.</p>
+      <p class="caption" data-caption>{longDate(hunt.date)}. Pick a number on the map.</p>
+    </div>
+  </section>
+  <section class="wrap">
+    <h2>Today's finds</h2>
+    <Finds hunt={hunt} />
+    <p class="more"><a href="/hunts/">See past hunts</a></p>
+  </section>
+  <section class="band">
+    <div class="wrap">
+      <h2>Top skills</h2>
+      <p class="lead">Ranked by documentation, upkeep and community use, and scanned for known warning signs. {tested ? `People have tested ${tested} of them on real work so far.` : 'Nobody has tested these by hand yet, so the top scores are close and 45 of the 100 points are still open.'}</p>
+      <ul class="skill-list">{top.map((row) => <SkillRow row={row} />)}</ul>
+      <p class="more"><a href="/skills/">See all {skills.length} skills</a></p>
+    </div>
+  </section>
+  <section class="wrap">
+    <h2>Try one yourself</h2>
+    <ul class="cases">{cases.map((u) => <li><h3><a href={`/use-cases/${u.slug}/`}>{u.title}</a></h3><p>{u.summary}</p></li>)}</ul>
+    <p class="more"><a href="/use-cases/">See all {usecases.length} use cases</a></p>
+  </section>
+  <script>
+    const cap = document.querySelector<HTMLElement>('[data-caption]')!;
+    const rest = cap.textContent;
+    for (const a of document.querySelectorAll<SVGAElement>('.map a')) {
+      const show = () => (cap.textContent = a.dataset.title!);
+      const hide = () => (cap.textContent = rest);
+      a.addEventListener('pointerenter', show); a.addEventListener('focus', show);
+      a.addEventListener('pointerleave', hide); a.addEventListener('blur', hide);
+    }
+  </script>
+</Page>

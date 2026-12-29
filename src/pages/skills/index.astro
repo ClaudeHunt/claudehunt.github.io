@@ -1,0 +1,45 @@
+---
+import Page from '../../layouts/Page.astro';
+import SkillRow from '../../components/SkillRow.astro';
+import { CATEGORIES, skills } from '../../lib/data.js';
+---
+<Page title="Claude skills, ranked and scanned" description={`${skills.length} Claude skills with a short review, a security scan and the install command.`}>
+  <div class="wrap page">
+    <h1>Skills</h1>
+    <p class="lead">Each one has a short review and a security scan. The reviews are first looks, based on reading each project's documentation. <a href="/about/">See how points and scans work</a>.</p>
+    <form class="filters" role="search" onsubmit="return false">
+      <label>Search <input type="search" name="q" placeholder="video, CV, slides" autocomplete="off" /></label>
+      <label>Category <select name="category"><option value="">All</option>{Object.entries(CATEGORIES).map(([k, v]) => <option value={k}>{v}</option>)}</select></label>
+      <label>Security scan <select name="status"><option value="">Any result</option><option value="clear">No known issues found</option><option value="caution">Has matches to read</option></select></label>
+      <label>Sort by <select name="sort"><option value="rank">Rank</option><option value="stars">GitHub stars</option><option value="pushed">Last update</option></select></label>
+    </form>
+    <p class="count" role="status" data-count>{skills.length} skills</p>
+    <ul class="skill-list">{skills.map((row) => <SkillRow row={row} />)}</ul>
+    <p class="empty" hidden>No skill matches. Try a shorter word or choose “All” categories.</p>
+  </div>
+  <script>
+    const form = document.querySelector<HTMLFormElement>('.filters')!;
+    const list = document.querySelector('.skill-list')!;
+    const rows = [...list.querySelectorAll<HTMLElement>('.skill-row')];
+    const params = new URLSearchParams(location.search);
+    for (const el of form.elements as any) if (el.name && params.has(el.name)) el.value = params.get(el.name);
+    const apply = () => {
+      const f = Object.fromEntries(new FormData(form)) as Record<string, string>;
+      const words = f.q.toLowerCase().split(/\s+/).filter(Boolean);
+      let n = 0;
+      for (const r of rows) {
+        const d = r.dataset;
+        r.hidden = !(words.every((w) => d.text!.includes(w)) && (!f.category || d.category === f.category) && (!f.status || f.status.split(' ').includes(d.status!)));
+        if (!r.hidden) n++;
+      }
+      const by = { rank: (a: HTMLElement, b: HTMLElement) => +a.dataset.rank! - +b.dataset.rank!, stars: (a: HTMLElement, b: HTMLElement) => +b.dataset.stars! - +a.dataset.stars!, pushed: (a: HTMLElement, b: HTMLElement) => b.dataset.pushed!.localeCompare(a.dataset.pushed!) };
+      list.append(...[...rows].sort(by[f.sort as keyof typeof by] ?? by.rank));
+      document.querySelector('[data-count]')!.textContent = `${n} ${n === 1 ? 'skill' : 'skills'}`;
+      document.querySelector<HTMLElement>('.empty')!.hidden = n > 0;
+      const q = new URLSearchParams(Object.entries(f).filter(([k, v]) => v && !(k === 'sort' && v === 'rank')));
+      history.replaceState(null, '', q.size ? `?${q}` : location.pathname);
+    };
+    form.addEventListener('input', apply);
+    apply();
+  </script>
+</Page>

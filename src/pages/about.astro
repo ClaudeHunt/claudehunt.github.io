@@ -1,0 +1,35 @@
+---
+import Page from '../layouts/Page.astro';
+import site from '../../site.config.mjs';
+import { SCAN } from '../lib/data.js';
+---
+<Page title="How we check" description="How finds are chosen, how skills get points and what the security scan can and cannot tell you.">
+  <article class="wrap page prose">
+    <h1>How we check</h1>
+    <p class="lead">{site.name} is a free, open source list. Here is what our labels mean, and what they do not.</p>
+    <h2>Daily finds</h2>
+    <p>A script collects links from Hacker News, GitHub and other public sources, plus the ones people submit. It drops duplicates, shortened links, account resellers, copies of known projects and repositories whose stars look bought. A person approves the final 10 to 15 before they go live.</p>
+    <p>We link to the original and credit its maker. We do not copy anyone's videos.</p>
+    <h2>Points</h2>
+    <table>
+      <thead><tr><th>What</th><th>Points</th><th>How</th></tr></thead>
+      <tbody>
+        <tr><td>Usefulness</td><td>35</td><td>A person uses it on real work</td></tr>
+        <tr><td>Originality</td><td>10</td><td>A person compares it with similar skills</td></tr>
+        <tr><td>Documentation</td><td>20</td><td>Automatic: length, install steps and licence</td></tr>
+        <tr><td>Upkeep</td><td>20</td><td>Automatic: time since the last update</td></tr>
+        <tr><td>Community</td><td>15</td><td>Automatic: GitHub stars, with little weight because stars can be bought</td></tr>
+      </tbody>
+    </table>
+    <p>Until someone tests a skill, it shows points out of 55. Tested skills rank above untested ones, and skills with a confirmed risk go to the bottom. Nobody can pay for a better place.</p>
+    <h2>Security scan</h2>
+    <p>We use <a href="https://github.com/NVIDIA/SkillSpector">SkillSpector</a>, a free scanner from NVIDIA. It reads the files and looks for known warning signs. We never run the skill, and we scan at most 10 skills from each collection.</p>
+    <dl class="labels">{Object.entries(SCAN).map(([k, s]) => <><dt><span class={`scan ${k}`}>{s.label}</span></dt><dd>{s.help}</dd></>)}</dl>
+    <p>The scanner is cautious. It also matches many well-known skills, including some made by Anthropic, because useful tools often run commands and read settings. That is why a match alone does not lower a skill's rank.</p>
+    <p><b>We never call a skill safe.</b> A scan covers one version on one day, and careful attackers can get past scanners. Images, fonts and videos are not checked. Before you install anything, read its files or <a href="/use-cases/check-a-skill-before-installing/">ask Claude to help you check them</a>.</p>
+    <h2>Mistakes and removals</h2>
+    <p>If something is wrong, or you want your project removed, <a href={`https://github.com/${site.repo}/issues/new/choose`}>open an issue</a>.</p>
+    <h2>Who runs this</h2>
+    <p>{site.disclaimer} Claude is a trademark of Anthropic.</p>
+  </article>
+</Page>

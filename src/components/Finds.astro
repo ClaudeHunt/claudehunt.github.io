@@ -1,0 +1,21 @@
+---
+import { TYPE_LABEL } from '../lib/data.js';
+const { hunt } = Astro.props;
+---
+<ol class="finds">
+  {hunt.items.map((it, i) => (
+    <li id={`find-${i + 1}`}>
+      <span class="marker" aria-hidden="true">{i + 1}</span>
+      <div>
+        <h3><a href={it.url} rel="noopener">{it.title}</a></h3>
+        <p>{it.why}</p>
+        <p class="meta">
+          <span class={`type ${it.type}`}>{TYPE_LABEL[it.type]}</span>
+          <span>from {it.source}</span>
+          {it.discussion && <a href={it.discussion} rel="noopener">Read the discussion</a>}
+          {it.submittedBy && <span>found by <a href={`https://github.com/${it.submittedBy}`}>{it.submittedBy}</a></span>}
+        </p>
+      </div>
+    </li>
+  ))}
+</ol>

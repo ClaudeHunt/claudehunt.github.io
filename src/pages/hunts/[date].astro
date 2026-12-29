@@ -1,0 +1,14 @@
+---
+import Page from '../../layouts/Page.astro';
+import Finds from '../../components/Finds.astro';
+import { hunts, longDate } from '../../lib/data.js';
+export const getStaticPaths = () => hunts.map((hunt) => ({ params: { date: hunt.date }, props: { hunt } }));
+const { hunt } = Astro.props;
+---
+<Page title={`Hunt of ${longDate(hunt.date)}`} description={`${hunt.items.length} finds, including ${hunt.items[0].title}`}>
+  <div class="wrap page">
+    <h1>Hunt of {longDate(hunt.date)}</h1>
+    <Finds hunt={hunt} />
+    <p class="more"><a href="/hunts/">See past hunts</a></p>
+  </div>
+</Page>

@@ -1,0 +1,12 @@
+---
+import Page from '../../layouts/Page.astro';
+import { CATEGORIES, usecases } from '../../lib/data.js';
+const groups = Object.entries(CATEGORIES).map(([k, v]) => [v, usecases.filter((u) => u.category === k)]).filter(([, l]) => l.length);
+---
+<Page title="Things to do with Claude" description="Step-by-step ways to use Claude, each with a prompt you can copy.">
+  <div class="wrap page">
+    <h1>Use cases</h1>
+    <p class="lead">Each one has the steps, a prompt to copy and the skills that help. Change the parts in [brackets] to fit you.</p>
+    {groups.map(([name, list]) => <section class="group"><h2>{name}</h2><ul class="cases">{list.map((u) => <li><h3><a href={`/use-cases/${u.slug}/`}>{u.title}</a></h3><p>{u.summary}</p></li>)}</ul></section>)}
+  </div>
+</Page>
