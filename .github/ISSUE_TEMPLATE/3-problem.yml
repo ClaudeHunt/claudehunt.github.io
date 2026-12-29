@@ -1,0 +1,13 @@
+name: Report a problem
+description: Wrong information, a harmful skill, or a removal request
+title: 'Problem: '
+labels: [problem]
+body:
+  - type: input
+    id: page
+    attributes: { label: Which page or project? }
+    validations: { required: true }
+  - type: textarea
+    id: what
+    attributes: { label: What is wrong? }
+    validations: { required: true }

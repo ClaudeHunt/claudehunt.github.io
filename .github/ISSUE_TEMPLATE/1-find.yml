@@ -1,0 +1,22 @@
+name: Submit a find
+description: A project, video, article or trick made with Claude
+title: 'Find: '
+labels: [find]
+body:
+  - type: input
+    id: link
+    attributes: { label: Link to the original, description: The creator's own post or page. No shortened links., placeholder: 'https://' }
+    validations: { required: true }
+  - type: dropdown
+    id: type
+    attributes: { label: What is it?, options: [Video, Project, News, Guide, Skill] }
+    validations: { required: true }
+  - type: textarea
+    id: why
+    attributes: { label: Why is it worth someone's time? }
+    validations: { required: true }
+  - type: checkboxes
+    id: own
+    attributes:
+      label: Is it yours?
+      options: [{ label: I made this or work with the people who did }]

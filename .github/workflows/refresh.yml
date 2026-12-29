@@ -1,0 +1,35 @@
+name: Refresh facts and security scans
+on:
+  schedule:
+    - cron: '43 5 * * 1'
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: write
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with: { node-version: 22, cache: npm }
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with: { python-version: '3.13' }
+      - run: npm ci
+      - run: pip install skillspector==2.14.0
+      - run: npm run refresh -- --scan
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+      - run: npm run validate
+      - name: Save and publish changes
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add data/facts
+          git diff --cached --quiet && exit 0
+          git commit -m 'Refresh skill facts and security scans'
+          git push
+          gh workflow run deploy.yml
