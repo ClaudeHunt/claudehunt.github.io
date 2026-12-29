@@ -13,47 +13,59 @@
     "date": "2026-12-29",
     "commit": "c513e548d083446c50807536ca6bdf907c127ce1",
     "skillsFound": 33,
-    "skillsScanned": 8,
-    "skillsFlagged": 4,
+    "skillsScanned": 10,
+    "skillsFlagged": 6,
     "rules": [
-      {
-        "id": "AST4",
-        "title": "subprocess module call",
-        "severity": "medium",
-        "count": 3
-      },
       {
         "id": "EA2",
         "title": "Autonomous Decision Making",
         "severity": "medium",
-        "count": 2
+        "count": 22
       },
       {
-        "id": "AST3",
-        "title": "Dynamic import via __import__()",
+        "id": "AST4",
+        "title": "subprocess module call",
         "severity": "medium",
-        "count": 2
+        "count": 20
       },
       {
         "id": "PE3",
         "title": "Credential Access",
         "severity": "high",
-        "count": 1
+        "count": 7
       },
       {
-        "id": "MP1",
-        "title": "Persistent Context Injection",
+        "id": "AST3",
+        "title": "Dynamic import via __import__()",
         "severity": "medium",
-        "count": 1
+        "count": 3
+      },
+      {
+        "id": "SC4",
+        "title": "Unverifiable Dependency: setuptools has 11 known advisory(ies) (CVE-2013-1633 (S",
+        "severity": "low",
+        "count": 3
+      },
+      {
+        "id": "E2",
+        "title": "Environment Pass-Through to Child Process",
+        "severity": "low",
+        "count": 3
+      },
+      {
+        "id": "AST7",
+        "title": "Dynamic attribute access via getattr()",
+        "severity": "low",
+        "count": 2
       },
       {
         "id": "OH3",
         "title": "Unbounded Output",
         "severity": "medium",
-        "count": 1
+        "count": 2
       }
     ],
     "status": "caution",
-    "note": "Scanned 8 of 33 skills in this collection."
+    "note": "Scanned 10 of 33 skills in this collection."
   }
 }

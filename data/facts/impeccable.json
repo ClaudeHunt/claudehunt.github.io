@@ -2,21 +2,69 @@
   "slug": "impeccable",
   "refreshed": "2026-12-29",
   "description": "The design vocabulary for your coding agent. Steer with polish and bolder, review with critique and audit, catch AI slop before it ships.",
-  "stars": 132278,
+  "stars": 132291,
   "license": "Apache-2.0",
   "pushed": "2026-12-29",
   "readmeLength": 20781,
   "readmeHasInstall": true,
   "archived": false,
   "scan": {
-    "tool": "SkillSpector",
+    "tool": "SkillSpector 2.14.0",
     "date": "2026-12-29",
     "commit": "627cccb231eb9d83bd38ef8bcdbbae0fca7d3048",
     "skillsFound": 1,
-    "skillsScanned": 0,
-    "skillsFlagged": 0,
-    "rules": [],
-    "status": "unscanned",
-    "note": "The scanner could not read this repository."
+    "skillsScanned": 1,
+    "skillsFlagged": 1,
+    "rules": [
+      {
+        "id": "EA2",
+        "title": "Autonomous Decision Making",
+        "severity": "medium",
+        "count": 15
+      },
+      {
+        "id": "SSRF2",
+        "title": "Internal Network Request",
+        "severity": "medium",
+        "count": 14
+      },
+      {
+        "id": "AR2",
+        "title": "Anti-Refusal Statement",
+        "severity": "high",
+        "count": 4
+      },
+      {
+        "id": "RP1",
+        "title": "MCP server referenced without pinned version: 'npx impeccable'.",
+        "severity": "medium",
+        "count": 3
+      },
+      {
+        "id": "MP3",
+        "title": "Memory Manipulation",
+        "severity": "high",
+        "count": 2
+      },
+      {
+        "id": "E1",
+        "title": "External Transmission",
+        "severity": "medium",
+        "count": 2
+      },
+      {
+        "id": "AS1",
+        "title": "Agent Config Directory Access",
+        "severity": "high",
+        "count": 1
+      },
+      {
+        "id": "TM1",
+        "title": "Tool Parameter Abuse",
+        "severity": "high",
+        "count": 1
+      }
+    ],
+    "status": "caution"
   }
 }

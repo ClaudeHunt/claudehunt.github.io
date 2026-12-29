@@ -2,21 +2,63 @@
   "slug": "frontend-slides",
   "refreshed": "2026-12-29",
   "description": "Create beautiful slides on the web using a coding agent's frontend skills",
-  "stars": 35247,
+  "stars": 35250,
   "license": "MIT",
   "pushed": "2026-06-23",
   "readmeLength": 35285,
   "readmeHasInstall": true,
   "archived": false,
   "scan": {
-    "tool": "SkillSpector",
+    "tool": "SkillSpector 2.14.0",
     "date": "2026-12-29",
     "commit": "9906a34d640d2111f724544cbc50f7f130569ae1",
     "skillsFound": 1,
-    "skillsScanned": 0,
-    "skillsFlagged": 0,
-    "rules": [],
-    "status": "unscanned",
-    "note": "The scanner could not read this repository."
+    "skillsScanned": 1,
+    "skillsFlagged": 1,
+    "rules": [
+      {
+        "id": "RP1",
+        "title": "MCP server referenced without pinned version: 'npx vercel'.",
+        "severity": "medium",
+        "count": 9
+      },
+      {
+        "id": "EA2",
+        "title": "Autonomous Decision Making",
+        "severity": "medium",
+        "count": 4
+      },
+      {
+        "id": "EA3",
+        "title": "Scope Creep",
+        "severity": "low",
+        "count": 3
+      },
+      {
+        "id": "AR2",
+        "title": "Anti-Refusal Statement",
+        "severity": "high",
+        "count": 2
+      },
+      {
+        "id": "TM2",
+        "title": "Chaining Abuse",
+        "severity": "high",
+        "count": 2
+      },
+      {
+        "id": "P2",
+        "title": "Hidden Instructions",
+        "severity": "high",
+        "count": 1
+      },
+      {
+        "id": "E1",
+        "title": "External Transmission",
+        "severity": "medium",
+        "count": 1
+      }
+    ],
+    "status": "caution"
   }
 }

@@ -11,7 +11,7 @@
   "scan": {
     "tool": "SkillSpector 2.14.0",
     "date": "2026-12-29",
-    "commit": "43fa72a3ffae9453accbcb6578ac22f321939ea6",
+    "commit": "399e67535c519ba43836933677c1ba7aed86dddf",
     "skillsFound": 46,
     "skillsScanned": 10,
     "skillsFlagged": 5,
