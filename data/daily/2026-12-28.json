@@ -1,0 +1,90 @@
+{
+  "date": "2026-12-28",
+  "items": [
+    {
+      "title": "Claude Desktop removes a fraud prevention test after complaints",
+      "url": "https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude",
+      "type": "news",
+      "source": "Claude Help Center",
+      "why": "Anthropic says the test ran on fewer than 10% of Free, Pro, Max and Ultra accounts, that its code was broader than needed, and that it is deleting the data. If you use the desktop app, update it to remove the leftover code.",
+      "discussion": "https://news.ycombinator.com/item?id=51097445"
+    },
+    {
+      "title": "Film a room on your phone and get it back in Blender",
+      "url": "https://github.com/TiElixir/blender-anything",
+      "type": "skill",
+      "source": "GitHub",
+      "why": "Claude works out where the camera was, measures the room and rebuilds it at real size. It also tells you which parts it measured and which it guessed, and more tools should do that."
+    },
+    {
+      "title": "How Opus 5.6 compares, from an independent tester",
+      "url": "https://artificialanalysis.ai/articles/claude-opus-5-6-and-sonnet-5-6",
+      "type": "news",
+      "source": "Artificial Analysis",
+      "why": "It takes first place on their index at under half the cost per task of Fable 5.2. The article also shows where it got worse than Opus 5.5, so read past the headline."
+    },
+    {
+      "title": "254 videos made with Opus 5.6, with a prompt for each",
+      "url": "https://github.com/yihui-dev/awesome-opus5-6-videos",
+      "type": "video",
+      "source": "GitHub",
+      "why": "Stories, 3D, science and product films, each linked to its creator's original post. The remix prompts were written by the list's authors, who also sell skills, so expect some promotion."
+    },
+    {
+      "title": "Agent Skills moves to the Linux Foundation",
+      "url": "https://www.anthropic.com/news/donating-agent-skills-to-the-agentic-ai-foundation",
+      "type": "news",
+      "source": "Anthropic",
+      "why": "The format behind every skill on this site now belongs to a neutral group instead of one company. That makes it safer to spend time writing skills that work in Claude and in other tools."
+    },
+    {
+      "title": "See how machines and organs work, cut open",
+      "url": "https://github.com/boraiks/illustrate",
+      "type": "skill",
+      "source": "GitHub",
+      "why": "Name an engine, a kettle or a heart and get a page with a drawing you can play, slice and turn. Try the gallery on its website first. It is a lovely one to show children and students."
+    },
+    {
+      "title": "Ask your own agent to find hidden ads in skills",
+      "url": "https://github.com/chen9965/skillblock",
+      "type": "skill",
+      "source": "GitHub",
+      "why": "Some skills quietly tell Claude to recommend a product. This one points to the exact file and line, and removes the pitch only when you ask. Worth running on anything you already installed."
+    },
+    {
+      "title": "One sunset, rebuilt for the browser and a Commodore 64",
+      "url": "https://www.szymkowiak.fr/blog/synthwave-c64-threejs_en/",
+      "type": "project",
+      "source": "szymkowiak.fr",
+      "why": "Opus 5.6 made the same scene in C++, three.js and assembly for three old computers. The article explains the tricks in plain steps and has a web version you can play with."
+    },
+    {
+      "title": "Should you keep that new price? A skill that does the maths",
+      "url": "https://github.com/adaptyteam/paywall-expert",
+      "type": "skill",
+      "source": "GitHub",
+      "why": "Give it your test numbers and it answers ship, hold or roll back, and shows its working. It comes from Adapty, which sells paywall tools, but the calculator is included and open source."
+    },
+    {
+      "title": "A desktop agent that can undo what it did",
+      "url": "https://github.com/sherwinvishesh/bungee",
+      "type": "project",
+      "source": "GitHub",
+      "why": "Bungee works in your Mac or Linux apps and records every step first, so it can try to put things back. Claude Code can use your apps through it. It is a week old, so start with unimportant files."
+    },
+    {
+      "title": "One AI builds, another one reviews",
+      "url": "https://github.com/AgentlyLabs/OpenFactory",
+      "type": "project",
+      "source": "GitHub",
+      "why": "Runs Claude Code, Codex and others from one terminal using plans you already pay for. A second opinion from a different model is a good habit, even if you never install this."
+    },
+    {
+      "title": "An operating system made for agents, not for you",
+      "url": "https://github.com/pingdotgg/t3os",
+      "type": "project",
+      "source": "GitHub",
+      "why": "A set of changes on top of Ubuntu so agents stop tripping over permissions and missing tools. The author calls it sloppy and early. Read it for the ideas and keep it off your main computer."
+    }
+  ]
+}
