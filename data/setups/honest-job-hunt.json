@@ -1,0 +1,16 @@
+{
+  "slug": "honest-job-hunt",
+  "title": "Honest job hunt",
+  "forWho": "People who are looking for a job",
+  "why": "Career Ops keeps track of the search, Humanizer removes stiff wording, and Gmail finds replies you missed. You still send every message yourself.",
+  "skills": [
+    "career-ops",
+    "humanizer"
+  ],
+  "tools": [
+    "gmail"
+  ],
+  "prompt": "Here are my CV and a job post. List what the job asks for, then show where my CV proves it and where it does not. Never invent experience. After that, suggest changes to my CV and explain each one.",
+  "added": "2026-12-29",
+  "addedBy": "Anjan50"
+}

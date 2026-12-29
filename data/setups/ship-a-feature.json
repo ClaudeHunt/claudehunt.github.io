@@ -1,0 +1,16 @@
+{
+  "slug": "ship-a-feature",
+  "title": "Ship a feature without surprises",
+  "forWho": "Developers with a real project",
+  "why": "Superpowers plans and tests, Context7 gives Claude current documentation, and Playwright checks the result in a real browser. Each one covers a mistake the others miss.",
+  "skills": [
+    "superpowers"
+  ],
+  "tools": [
+    "context7",
+    "playwright"
+  ],
+  "prompt": "I want to add [feature] to this project. Ask me what is unclear, then write a short plan with the files you will change and how we will test it. Do not write code until I agree.",
+  "added": "2026-12-29",
+  "addedBy": "Anjan50"
+}

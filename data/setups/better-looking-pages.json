@@ -1,0 +1,16 @@
+{
+  "slug": "better-looking-pages",
+  "title": "Better looking pages",
+  "forWho": "People who build websites but do not design",
+  "why": "UI UX Pro Max helps you choose a direction, Impeccable improves what you have, and Playwright lets Claude look at its own work.",
+  "skills": [
+    "ui-ux-pro-max",
+    "impeccable"
+  ],
+  "tools": [
+    "playwright"
+  ],
+  "prompt": "Look at this page as a designer would. Name the three things that hurt it most and say why. Fix the first one, take a screenshot, and tell me if it is really better before you go on.",
+  "added": "2026-12-29",
+  "addedBy": "Anjan50"
+}

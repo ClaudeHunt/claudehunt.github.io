@@ -1,0 +1,90 @@
+---
+import Page from '../../layouts/Page.astro';
+import Icon from '../../components/Icon.astro';
+import { SCAN, formLink, setups, skills, statusOf, tools } from '../../lib/data.js';
+const skillOf = new Map(skills.map((r) => [r.skill.slug, r])), toolOf = new Map(tools.map((t) => [t.slug, t]));
+const link = (s) => `/setups/?${new URLSearchParams({ ...(s.skills.length && { s: s.skills.join('.') }), ...(s.tools.length && { t: s.tools.join('.') }) })}#build`;
+const parts = [
+  ...skills.filter((r) => !r.skill.warning).map((r) => ({ id: `s:${r.skill.slug}`, name: r.skill.name, kind: 'Skill', does: r.skill.bestFor, add: r.skill.install ?? '', url: `https://github.com/${r.skill.repo}`, scan: SCAN[statusOf(r)].label })),
+  ...tools.filter((t) => t.kind === 'mcp').map((t) => ({ id: `t:${t.slug}`, name: t.name, kind: 'MCP server', does: t.does, add: t.connect ?? '', url: t.link, scan: 'Not scanned' })),
+];
+const data = JSON.stringify(parts).replace(/</g, '\\u003c');
+---
+<Page title="Claude setups to copy, and a builder for your own" description="Skills and MCP servers that work well together, each with a first prompt. Build your own setup and share it with one link." submit={false}>
+  <div class="wrap page">
+    <h1>Claude setups</h1>
+    <p class="intro">One skill is useful. The right three together change how you work. Copy a setup, or <a href="#build">build your own</a> and share it with one link.</p>
+    <ul class="setups">{setups.map((s) => (
+      <li class="setup" id={s.slug}>
+        <h2>{s.title}</h2><p class="for">{s.forWho}</p>
+        <ul class="chips parts">{s.skills.map((x) => <li><a href={`/skills/${x}/`}>{skillOf.get(x).skill.name}</a></li>)}{s.tools.map((x) => <li><a href={`/tools/${toolOf.get(x).kind === 'mcp' ? 'mcp' : 'agents'}/#tool-${x}`}>{toolOf.get(x).name}</a></li>)}</ul>
+        <p>{s.why}</p>
+        <details class="copy"><summary>First prompt to try</summary><pre tabindex="0">{s.prompt}</pre><button class="button" type="button" data-copy>Copy</button></details>
+        <p class="end"><a class="more" href={link(s)}>Open and change it</a><span class="small">By <a href={`/hunters/${s.addedBy}/`}>{s.addedBy}</a></span></p>
+      </li>
+    ))}</ul>
+    <p class="small after">These starter setups are chosen from each project’s own description. We have not tested the combinations yet.</p>
+
+    <section class="builder" id="build" data-builder hidden>
+      <header><h2>Build your own</h2><p>Choose up to 8 parts. The list and the link are made for you.</p></header>
+      <div class="pick">
+        <div class="search"><Icon name="search" /><label class="sr" for="part-q">Search skills and MCP servers</label><input id="part-q" type="search" placeholder="Search skills and MCP servers" autocomplete="off" /></div>
+        <ul class="options" data-options></ul>
+        <p class="empty" data-none hidden>Nothing matches. Try a shorter word.</p>
+      </div>
+      <div class="mine">
+        <h3 role="status" data-title>Your setup is empty</h3>
+        <ol data-mine></ol>
+        <div data-ready hidden>
+          <div class="copy"><pre tabindex="0" data-sheet></pre><button class="button" type="button" data-copy>Copy the list</button></div>
+          <p class="actions"><button class="button light" type="button" data-share>Copy link</button><a class="button light" data-publish href="#build">Publish it for 15 points</a></p>
+          <p class="small">Read what each part does before you install it. A setup is a list of ideas, not a promise that everything in it is safe.</p>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script type="application/json" id="parts" set:html={data} />
+  <script is:inline define:vars={{ publish: formLink('7-setup.yml', { title: 'Setup: ' }) }}>window.__publish = publish;</script>
+  <script>
+    type Part = { id: string; name: string; kind: string; does: string; add: string; url: string; scan: string };
+    const MAX = 8;
+    const parts: Part[] = JSON.parse(document.getElementById('parts')!.textContent!);
+    const $ = <T extends HTMLElement>(s: string) => document.querySelector<T>(s)!;
+    const el = (tag: string, text = '', cls = '') => { const e = document.createElement(tag); e.textContent = text; if (cls) e.className = cls; return e; };
+    const q = $<HTMLInputElement>('#part-q'), options = $('[data-options]'), mine = $('[data-mine]');
+    const url = new URLSearchParams(location.search);
+    const wanted = [...(url.get('s') ?? '').split('.').map((x) => `s:${x}`), ...(url.get('t') ?? '').split('.').map((x) => `t:${x}`)];
+    let chosen = [...new Set(wanted)].map((id) => parts.find((p) => p.id === id)).filter((p): p is Part => !!p).slice(0, MAX);
+    const address = () => {
+      const u = new URL('/setups/', location.origin);
+      for (const k of ['s', 't']) { const v = chosen.filter((p) => p.id.startsWith(`${k}:`)).map((p) => p.id.slice(2)).join('.'); if (v) u.searchParams.set(k, v); }
+      return u;
+    };
+    const boxes = new Map(parts.map((p) => {
+      const li = document.createElement('li'), label = document.createElement('label'), box = document.createElement('input'), text = document.createElement('span');
+      box.type = 'checkbox'; text.append(el('b', p.name), el('small', `${p.kind}. ${p.does}`)); label.append(box, text); li.append(label); options.append(li);
+      box.addEventListener('change', () => { chosen = box.checked ? [...chosen, p] : chosen.filter((x) => x !== p); history.replaceState(null, '', address().href + '#build'); paint(); });
+      return [p, { li, box }] as const;
+    }));
+    const paint = () => {
+      for (const [p, { box }] of boxes) { box.checked = chosen.includes(p); box.disabled = !box.checked && chosen.length >= MAX; }
+      $('[data-title]').textContent = !chosen.length ? 'Your setup is empty' : chosen.length >= MAX ? `Your setup is full (${MAX} parts)` : `Your setup: ${chosen.length} ${chosen.length === 1 ? 'part' : 'parts'}`;
+      mine.replaceChildren(...chosen.map((p) => { const li = document.createElement('li'); li.append(el('b', p.name), el('small', `${p.kind}. Scan: ${p.scan.toLowerCase()}`)); return li; }));
+      $('[data-ready]').hidden = !chosen.length;
+      $('[data-sheet]').textContent = ['My Claude setup', address().href, '', ...chosen.flatMap((p) => [`${p.name} (${p.kind})`, p.add || `Follow ${p.url}`, ''])].join('\n').trim();
+      const form = new URL((window as any).__publish); form.searchParams.set('link', address().href); $<HTMLAnchorElement>('[data-publish]').href = form.href;
+    };
+    q.addEventListener('input', () => {
+      const words = q.value.toLowerCase().split(/\s+/).filter(Boolean); let any = false;
+      for (const [p, { li }] of boxes) { li.hidden = !words.every((w) => `${p.name} ${p.kind} ${p.does}`.toLowerCase().includes(w)); any ||= !li.hidden; }
+      $('[data-none]').hidden = any;
+    });
+    $('[data-share]').addEventListener('click', async (e) => {
+      const b = e.currentTarget as HTMLElement;
+      try { await navigator.clipboard.writeText(address().href); b.textContent = 'Link copied'; } catch { b.textContent = 'Copy it from the address bar'; }
+      setTimeout(() => (b.textContent = 'Copy link'), 2000);
+    });
+    paint(); $('[data-builder]').hidden = false;
+    if (location.hash === '#build') $('[data-builder]').scrollIntoView();
+  </script>
+</Page>

@@ -1,0 +1,16 @@
+{
+  "slug": "read-less-know-more",
+  "title": "Read less, know more",
+  "forWho": "Students and researchers",
+  "why": "Book to Skill turns a long book into something Claude can use, Planning with Files keeps notes between chats, and Exa finds new sources.",
+  "skills": [
+    "book-to-skill",
+    "planning-with-files"
+  ],
+  "tools": [
+    "exa"
+  ],
+  "prompt": "I am trying to understand [question]. Find five good sources that do not all agree. For each one, tell me what it claims, how strong the proof is, and where I can check it. Then tell me what is still unknown.",
+  "added": "2026-12-29",
+  "addedBy": "Anjan50"
+}
