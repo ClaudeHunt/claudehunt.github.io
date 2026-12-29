@@ -10,6 +10,14 @@ You do not need to write code. The quickest way to help is to [submit a find or 
 
 Scripts write the files in `data/facts`, so please do not edit those by hand.
 
+## Add a tool
+
+Copy a file in `data/tools` and change it. `scripts/schema.mjs` lists the kinds and groups. Use `official` only when the company behind the service made it. A prize needs a link to the official announcement.
+
+## Improve a lesson
+
+Lessons live in `src/lib/lessons.js`. Write in your own words, keep sentences short and link to the official page that proves the facts. Do not copy text or pictures.
+
 ## Test a skill
 
 This is the help we need most. Use a listed skill on real work, then add a `handsOn` block to its file:

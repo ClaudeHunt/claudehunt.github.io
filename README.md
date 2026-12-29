@@ -1,6 +1,6 @@
 # ClaudeHunt
 
-The best things people make with Claude, hunted daily: 10 to 15 finds a day, plus skills with short reviews and security scans, and prompts you can copy.
+The best things people make with Claude, hunted daily: short lessons with diagrams, 10 to 15 finds a day, skills with reviews and security scans, tools that work with Claude, and prompts you can copy.
 
 **Unofficial community project. Not affiliated with, sponsored by or endorsed by Anthropic.**
 
@@ -10,6 +10,8 @@ The best things people make with Claude, hunted daily: 10 to 15 finds a day, plu
 
 | Part | Where |
 |---|---|
+| Lessons, concepts and techniques | `src/lib/lessons.js`, checked against Anthropic’s own pages |
+| MCP servers, agents, integrations and winners | `data/tools`, with stars and dates in `data/tool-facts.json` |
 | Daily finds | `data/daily`, chosen with Claude’s help from an automatic shortlist |
 | Skills and reviews | `data/skills` |
 | Stars, licences and scan results | `data/facts`, written by scripts every week |
@@ -34,7 +36,11 @@ To rename the project or change its address, edit `site.config.mjs` and this fil
 
 ## Design
 
-The logo and illustrations were drawn for this project (`src/lib/logo.js` and `src/lib/art.js`). The fonts are Source Serif 4 and Hanken Grotesk, both under the SIL Open Font License. No artwork, fonts or logos from Anthropic are used.
+The logo and illustrations were drawn for this project (`src/lib/logo.js`, `src/lib/art.js` and `src/lib/icons.js`). The fonts are Source Serif 4 and Hanken Grotesk, both under the SIL Open Font License. No artwork, fonts or logos from Anthropic are used.
+
+## Maintainer
+
+[<img src="https://github.com/Anjan50.png?size=96" width="48" alt="">](https://github.com/Anjan50) [Anjan50](https://github.com/Anjan50)
 
 ## Licence
 

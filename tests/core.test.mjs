@@ -5,6 +5,9 @@ import { urlKey } from '../scripts/lib.mjs';
 import { matches, skillDirs } from '../scripts/refresh-skills.mjs';
 import { autoScore, rank, totalScore } from '../scripts/score.mjs';
 import { spamReason } from '../scripts/spam.mjs';
+import { ICONS } from '../src/lib/icons.js';
+import { CHOOSE, LEVELS, lessons } from '../src/lib/lessons.js';
+import { safeLink } from '../src/lib/live.js';
 import { check } from '../scripts/validate.mjs';
 
 const link = (o = {}) => ({ title: 'A Claude thing', url: 'https://example.com/a', type: 'news', source: 'x', heat: 5, ...o });
@@ -69,4 +72,30 @@ test('validation rejects unfinished drafts, repeats and unknown skills', () => {
   assert.match(errors, /write why this matters/);
   assert.match(errors, /already picked/);
   assert.match(errors, /unknown skill "ghost"/);
+});
+
+test('every lesson has a level, a drawable diagram and links, and no two share an address', () => {
+  const slugs = lessons.map((l) => l.slug);
+  assert.equal(new Set(slugs).size, slugs.length);
+  for (const l of lessons) {
+    assert.ok(LEVELS[l.level], l.slug);
+    assert.ok(l.links.length && l.points.length && l.mistake && l.try.text, l.slug);
+    if (l.diagram.type === 'flow') for (const [icon, , note] of l.diagram.cols.flat()) assert.ok(ICONS[icon] && note, `${l.slug}: ${icon}`);
+  }
+  for (const [, , slug] of CHOOSE) assert.ok(lessons.find((l) => l.slug === slug)?.concept, `${slug} needs a tab`);
+});
+
+test('tools need one address, a known group, and a source for each prize', () => {
+  const tool = (o) => [{ file: 'data/tools/x.json', data: { slug: 'x', name: 'Xx', kind: 'mcp', group: 'apps', repo: 'a/b', maker: 'Someone', by: 'community', does: 'Does one useful thing for you.', added: '2026-12-28', addedBy: 'a', ...o } }];
+  const errors = (o) => check({ skills: [], facts: [], daily: [], usecases: [], tools: tool(o) }).length;
+  assert.equal(errors({}), 0);
+  assert.equal(errors({ url: 'https://a.com' }), 1);
+  assert.equal(errors({ group: 'nope' }), 1);
+  assert.equal(errors({ kind: 'winner', group: 'opus-4-7' }), 1);
+  assert.equal(errors({ repo: undefined, url: 'javascript:alert(1)' }) > 0, true);
+});
+
+test('live results keep only plain https links', () => {
+  assert.equal(safeLink('https://a.com/x'), 'https://a.com/x');
+  for (const bad of ['javascript:alert(1)', 'http://a.com', 'https://user@a.com', '', undefined]) assert.equal(safeLink(bad), null);
 });

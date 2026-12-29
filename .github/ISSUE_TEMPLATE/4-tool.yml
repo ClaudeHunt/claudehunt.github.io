@@ -1,0 +1,21 @@
+name: Suggest a tool
+description: An MCP server, agent, integration or prize-winning project that works with Claude
+title: 'Tool: '
+labels: [tool]
+body:
+  - type: input
+    id: link
+    attributes: { label: Link to the source, description: The maker's own page or repository., placeholder: 'https://' }
+    validations: { required: true }
+  - type: input
+    id: does
+    attributes: { label: What does it do for you? }
+    validations: { required: true }
+  - type: input
+    id: proof
+    attributes: { label: Did it win a prize?, description: Link to the official announcement. Leave empty if not. }
+  - type: checkboxes
+    id: own
+    attributes:
+      label: Is it yours?
+      options: [{ label: I made this or work with the people who did }]
