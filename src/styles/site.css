@@ -9,7 +9,7 @@
   font: 400 1.0625rem/1.55 'Hanken Grotesk Variable', 'Segoe UI', sans-serif;
 }
 *, *::before, *::after { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 body { margin: 0; background: var(--paper); color: var(--ink); overflow-wrap: break-word; }
 h1, h2, h3 { margin: 0; font-family: var(--serif); font-weight: 560; line-height: 1.14; letter-spacing: -0.015em; text-wrap: balance; }
 h1 { font-size: clamp(2.2rem, 4.6vw, 3.25rem); letter-spacing: -0.028em; }
@@ -253,3 +253,44 @@ footer { padding-block: 2.5rem; } footer .wrap { display: grid; grid-template-co
   .lesson { grid-template-columns: 2.9rem minmax(0, 1fr); align-items: start; gap: 0.2rem 0.9rem; padding: 1rem; } .lesson .rank { grid-row: 1 / 3; } .time { grid-column: 2; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+/* Phones: one smaller scale for everything. Fields stay at 16px, because iPhones zoom the page in on anything smaller. */
+.show-all { display: none; }
+@media (max-width: 40rem) {
+  :root { font-size: 0.9375rem; line-height: 1.5; --gap: 1.1rem; }
+  h1, .skill-head h1 { font-size: 1.8rem; } h2 { font-size: 1.4rem; } h3, .find h3, .case h3, .starts h3, .view-cards .what h3 { font-size: 1.1rem; }
+  .intro { margin-top: 0.5rem; font-size: 1.03rem; }
+  .search input, .filters select { font-size: 16px; } .search { border-radius: 11px; padding: 0.25rem 0.25rem 0.25rem 0.85rem; } .search input { padding: 0.4rem 0; } .search button { padding-block: 0.5rem; border-radius: 8px; }
+  .block { padding-block: 2rem; } .page { padding-block: 1.3rem 2.2rem; } .block-top, .live, .builder { margin-top: 2.2rem; }
+  .film + .block { padding-top: 0.4rem; }
+  .top .wrap { min-height: 3.4rem; } .logo { font-size: 1.3rem; } .logo svg { width: 1.9rem; }
+  .button { padding: 0.55rem 1rem; } .chips { gap: 0.4rem; } .chips button, .chips span, .chips a { font-size: 0.93rem; padding: 0.38rem 0.75rem; }
+  .head { gap: 0.4rem; margin-bottom: 1rem; } .head p { margin-top: 0.2rem; } .after { margin-top: 1.2rem; }
+
+  .hero .wrap > div { padding-block: 1.7rem 1.2rem; } .hero h1 { font-size: 2.15rem; line-height: 1.06; } .hero p { margin-top: 0.7rem; font-size: 1.07rem; } .hero .search { margin-top: 1.1rem; }
+  .cta { margin-top: 0.8rem !important; } .hero .cta .button { font-size: 1rem; padding: 0.6rem 1.1rem; } .goals { gap: 0.4rem; margin-top: 0.8rem; } .goals a { padding: 0.35rem 0.75rem; font-size: 0.93rem; } .hero > .wrap > svg { max-width: 10.5rem; }
+
+  .finds ol { gap: 0.6rem; margin-top: 0.9rem; } .find { gap: 0.8rem; padding: 0.9rem 1rem; border-radius: 13px; } .kind { width: 2.2rem; height: 2.2rem; } .find p { margin-top: 0.25rem; } .find .meta { margin-top: 0.4rem; }
+  .find.lead { flex-direction: row; gap: 0.8rem; padding: 1.1rem 1rem; } .find.lead .kind { width: 2.2rem; height: 2.2rem; } .find.lead h3 { font-size: 1.25rem; }
+  .short .find:nth-child(n + 6), .top-skills .skill:nth-child(n + 6) { display: none; } .short + .show-all { display: block; width: 100%; margin-top: 0.8rem; }
+
+  .skill, .two .skill { grid-template-columns: 2.3rem minmax(0, 1fr) auto; padding: 0.8rem 0.9rem; column-gap: 0.75rem; } .two { gap: 0.6rem; } .rank { width: 2.3rem; height: 2.3rem; border-radius: 9px; font-size: 1.05rem; } .skill .scan, .two .scan { grid-column: 2; margin-top: 0.25rem; } .skill .stars, .two .stars { margin-top: 0.25rem; }
+  .view-cards { gap: 0.8rem; } .view-cards .skill { padding: 0 1rem 0.9rem; } .view-cards .skill .scan { grid-column: 1; } .view-cards .scene { width: calc(100% + 2rem); margin-inline: -1rem; aspect-ratio: 16 / 6; } .view-cards .what { padding: 0.8rem 0 0.6rem; } .topic-head { padding-top: 1.3rem; } .topic-head h2, .tool-group h2 { font-size: 1.3rem; }
+  .filters { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.7rem 0.5rem; margin-top: 1.1rem; } .filters > label { font-size: 0.88rem; } .filters select { height: 2.75rem; padding: 0 0.4rem; border-radius: 11px; } .bar, .count { margin-top: 1rem; }
+
+  .cases, .choose, .tools, .setups, .techniques, .doors { gap: 0.7rem; } .intro + .cases, .setups, .techniques, .doors { margin-top: 1.2rem; }
+  .case { flex-direction: row; align-items: stretch; border-radius: 13px; } .case .scene { flex: none; width: 5.6rem; height: auto; padding: 0.4rem; } .case > div { padding: 0.85rem 0.95rem; } .case p { margin-top: 0.2rem; } .case .meta { padding-top: 0.45rem; }
+  .doors li, .ways li { padding: 1rem 1rem 1rem 4.3rem; border-radius: 14px; } .doors svg { position: absolute; left: 1rem; top: 1rem; width: 2.5rem; margin: 0; } .doors p { margin-top: 0.2rem; } .doors h2, .doors h3 { font-size: 1.2rem; } .earn { padding-top: 0.6rem; }
+  .starts { gap: 0.6rem; } .starts li { padding: 0.85rem; border-radius: 13px; } .starts svg { width: 2.1rem; margin-bottom: 0.5rem; } .starts p { margin-top: 0.2rem; font-size: 0.95rem; } .bigpic { padding: 0.85rem 1rem; border-radius: 13px; font-size: 1rem; margin-top: 0.6rem; }
+  .tool, .choose li { padding: 0.9rem 1rem; } .tool-group { margin-top: 1.7rem; } .setup { padding: 1rem 1.1rem; } .setup h2, .techniques h2 { font-size: 1.2rem; } .setup > p, .parts, .setup details { margin-top: 0.6rem; } .techniques li { padding: 1rem; } .techniques pre { margin: 0.7rem 0; padding: 0.8rem 0.9rem; } .subnav { margin-top: 1.1rem; column-gap: 1.2rem; }
+
+  .diagram { margin-top: 1.1rem; padding: 0.9rem; border-radius: 14px; } .flow, .opened .flow { gap: 1.7rem; } .flow > li { gap: 0.5rem; } .flow > li + li::before, .opened .flow > li + li::before { left: calc(50% - 0.6rem); top: -1.45rem; width: 1.2rem; height: 1.2rem; }
+  .many, .opened .many { gap: 0.5rem; } .node, .many .node, .opened .node { gap: 0.75rem; padding: 0.7rem 0.8rem; border-radius: 11px; } .node svg, .many .node svg { width: 2rem; height: 2rem; } .node b, .ladder b, .fill .cap { font-size: 1.05rem; } .node p { margin-top: 0.1rem; }
+  .level { margin-top: 1.9rem; gap: 0.8rem; } .lesson { grid-template-columns: 2.3rem minmax(0, 1fr); padding: 0.75rem 0.9rem; } .learn-links { margin-top: 1rem; } .chips-title { margin-top: 1.2rem; } .compare > div { padding: 0.9rem 1rem; }
+
+  .crumb { margin-bottom: 0.8rem; } .skill-head { gap: 0.8rem; } .skill-head .rank { width: 2.8rem; height: 2.8rem; border-radius: 11px; font-size: 1.25rem; } .case-head { gap: 1rem; } .case-head .scene { max-width: 13rem; }
+  .detail h2 { margin-top: 1.4rem; font-size: 1.2rem; } .detail h2 + * { margin-top: 0.25rem; } .panel h2 { margin-top: 0; } .panel, .crowd { padding: 1rem 1.1rem; border-radius: 13px; } .crowd { margin-top: 1.4rem; } .prompt { margin-top: 1.4rem; } .prompt pre { padding: 0.9rem 1rem 1rem; } .prompt h2 { margin: 0; } .prose h2 { margin-top: 1.7rem; } .pager { margin-top: 1.8rem; padding-top: 1.1rem; } .steps li { padding-left: 2.5rem; } .steps li::before { width: 1.75rem; height: 1.75rem; }
+  .challenge { grid-template-columns: 3.6rem minmax(0, 1fr); gap: 0.9rem; align-items: start; padding: 1.1rem; border-radius: 14px; } .challenge > svg { width: 3.6rem; padding: 0.6rem; } .challenge :is(h2, h3) { margin-top: 0.1rem; font-size: 1.3rem; } .challenge p + p, .challenge ol + p { margin-top: 0.8rem; } .founders-band { padding: 1rem 1.1rem; border-radius: 14px; }
+  th, td:not(:last-child) { overflow-wrap: normal; } h1 + .finds { margin-top: 0.9rem; } .detail .crowd h2 { margin-top: 0; } footer .links { gap: 0 1.3rem; } footer .links a, .more, .learn-links a:not(.button) { display: inline-block; padding-block: 0.4rem; } .more { margin-block: -0.2rem; }
+  .submit svg { width: 8.5rem; } .submit .wrap > div { padding-top: 1.7rem; } .submit p { margin: 0.3rem 0 0.9rem; font-size: 1.03rem; } footer { padding-block: 1.6rem; }
+}

@@ -40,11 +40,11 @@ const doors = [['/tools/mcp/', 'plug', 'MCP servers', 'Reach email, code and dat
   </section>
   <section class="sunken"><div class="wrap block">
     <header class="head"><div><h2>Today’s finds</h2><p>{longDate(hunt.date)}. {hunt.items.length} things worth opening, with the reason for each.</p></div><a class="more" href="/hunts/">Past hunts</a></header>
-    <Finds hunt={hunt} />
+    <Finds hunt={hunt} short />
   </div></section>
   <section class="wrap block">
     <header class="head"><div><h2>Top skills</h2><p>{tested ? `${tested} tested on real work so far. The rest are ranked by documentation, upkeep and use.` : 'Ranked by documentation, upkeep and use. Hands-on tests come next.'}</p></div><a class="more" href="/skills/">All {skills.length} skills</a></header>
-    <ul class="skills two">{skills.slice(0, 10).map((row) => <SkillRow row={row} />)}</ul>
+    <ul class="skills two top-skills">{skills.slice(0, 10).map((row) => <SkillRow row={row} />)}</ul>
   </section>
   <section class="sunken"><div class="wrap block">
     <header class="head"><div><h2>Connect Claude to more</h2><p>{tools.length} picked tools, each with its maker, a source link and what to watch out for.</p></div><a class="more" href="/tools/">All tools</a></header>

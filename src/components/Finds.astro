@@ -1,7 +1,7 @@
 ---
 import { TYPE_LABEL, plural } from '../lib/data.js';
 import { KINDS } from '../lib/art.js';
-const { hunt } = Astro.props;
+const { hunt, short } = Astro.props;
 const types = [...new Set(hunt.items.map((i) => i.type))];
 const host = (u) => new URL(u).hostname.replace(/^www\./, '');
 ---
@@ -10,7 +10,7 @@ const host = (u) => new URL(u).hostname.replace(/^www\./, '');
     <button type="button" aria-pressed="true" data-show="">All {hunt.items.length}</button>
     {types.map((t) => <button type="button" aria-pressed="false" data-show={t}>{{ news: 'News', project: 'Projects', skill: 'Skills', video: 'Videos', guide: 'Guides' }[t]} {hunt.items.filter((i) => i.type === t).length}</button>)}
   </div>
-  <ol>
+  <ol class:list={{ short }}>
     {hunt.items.map((it, i) => (
       <li class:list={['find', { lead: i === 0 }]} data-type={it.type}>
         <svg class="kind" viewBox="0 0 48 48" aria-hidden="true" set:html={KINDS[it.type]} />
@@ -26,11 +26,18 @@ const host = (u) => new URL(u).hostname.replace(/^www\./, '');
       </li>
     ))}
   </ol>
+  {short && hunt.items.length > 5 && <button class="button show-all" type="button">Show all {hunt.items.length} finds</button>}
 </div>
 <script>
   for (const box of document.querySelectorAll('.finds')) {
     const buttons = [...box.querySelectorAll<HTMLButtonElement>('[data-show]')];
+    const all = () => box.querySelector('ol')!.classList.remove('short');
+    box.querySelector('.show-all')?.addEventListener('click', () => {
+      all();
+      box.querySelector<HTMLElement>('.find:nth-child(6) .cover')?.focus();
+    });
     for (const b of buttons) b.addEventListener('click', () => {
+      all();
       for (const o of buttons) o.setAttribute('aria-pressed', String(o === b));
       for (const li of box.querySelectorAll<HTMLElement>('.find')) li.hidden = !!b.dataset.show && li.dataset.type !== b.dataset.show;
     });
