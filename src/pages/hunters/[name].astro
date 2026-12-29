@@ -1,0 +1,34 @@
+---
+import Page from '../../layouts/Page.astro';
+import Icon from '../../components/Icon.astro';
+import site from '../../../site.config.mjs';
+import { longDate, people, plural } from '../../lib/data.js';
+import { KIND, LEVELS } from '../../../scripts/hunters.mjs';
+export const getStaticPaths = () => people.all.map((p) => ({ params: { name: p.name }, props: { p } }));
+const { p } = Astro.props;
+const next = LEVELS.find(([min]) => min > p.points);
+const title = p.maintainer ? 'Maintainer' : p.founder ? `Founding hunter ${p.founder}` : p.level;
+const code = `[![${p.name} on ${site.name}](${site.url}/badge/hunter/${p.name}.svg)](${site.url}/hunters/${p.name}/)`;
+const recent = p.log.slice(0, 12);
+---
+<Page title={`${p.name}, ${title.toLowerCase()}`} description={`What ${p.name} has added to ${site.name}.`} submit={false}>
+  <article class="wrap page detail">
+    <p class="crumb"><a href="/community/">Community</a></p>
+    <header class="skill-head hunter-head">
+      <img src={`https://github.com/${p.name}.png?size=200`} width="96" height="96" alt="" />
+      <div><h1>{p.name}</h1><p class="tags"><span class={`tag ${p.founder || p.maintainer ? 'winner' : ''}`}>{(p.founder || p.maintainer) && <Icon name="trophy" />}{title}</span>{!p.maintainer && <span>{plural(p.points, 'point')}, place {p.place} of {people.ranked.length}</span>}</p></div>
+      <a class="button" href={`https://github.com/${p.name}`} rel="noopener">Open on GitHub</a>
+    </header>
+    <div class="cols">
+      <div>
+        <h2>{p.log.length > recent.length ? 'Latest work' : 'Work'}</h2>
+        <ul class="log">{recent.map((x) => <li><a href={x.href} rel={x.href.startsWith('/') ? undefined : 'noopener ugc nofollow'}>{x.what}</a>{x.date && <span>{longDate(x.date)}</span>}</li>)}</ul>
+      </div>
+      <aside>
+        <section class="panel"><h2>So far</h2><dl>{Object.entries(p.counts).map(([k, n]) => <><dt>{KIND[k]}</dt><dd>{n}</dd></>)}</dl>
+          {!p.maintainer && next && <p class="small">{plural(next[0] - p.points, 'point')} to become a {next[1]}.</p>}</section>
+        <section class="panel badge-box"><h2>Your badge</h2><p><img src={`/badge/hunter/${p.name}.svg`} alt={`${site.name}: ${title}`} height="28" /></p><p>Paste this into your GitHub profile.</p><div class="copy"><pre tabindex="0">{code}</pre><button class="button" type="button" data-copy>Copy</button></div></section>
+      </aside>
+    </div>
+  </article>
+</Page>

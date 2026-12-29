@@ -1,0 +1,18 @@
+---
+import { ICONS } from '../lib/icons.js';
+import { entries, formLink, longDate } from '../lib/data.js';
+import { challenge, weekOf } from '../lib/challenges.js';
+const { H = 'h2' } = Astro.props;
+const c = challenge();
+const now = entries.filter((e) => weekOf(e.date) === c.n - 1).sort((a, b) => b.votes - a.votes);
+---
+<div class="challenge" id="challenge">
+  <svg viewBox="0 0 48 48" aria-hidden="true" set:html={ICONS[c.icon]} />
+  <div>
+    <p class="when">Challenge {c.n}, open until {longDate(c.to)}</p>
+    <H>{c.title}</H>
+    <p>{c.text} <b>Tip:</b> {c.hint}</p>
+    {now.length > 0 && <ol class="entries">{now.slice(0, 5).map((e) => <li><a href={e.url} rel="noopener ugc nofollow">{e.title}</a> by {e.by} <a href={`https://github.com/claudehunt/claudehunt.github.io/issues/${e.issue}`}>{e.votes} {e.votes === 1 ? 'vote' : 'votes'}</a></li>)}</ol>}
+    <p><a class="button light" href={formLink('6-challenge.yml', { title: `Challenge ${c.n}: ` })}>Enter the challenge</a></p>
+  </div>
+</div>

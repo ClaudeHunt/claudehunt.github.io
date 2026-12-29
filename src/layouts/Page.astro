@@ -9,8 +9,8 @@ import Icon from '../components/Icon.astro';
 const { title, description = site.tagline, submit = true } = Astro.props;
 const full = title ? `${title} | ${site.name}` : `${site.name}: ${site.tagline}`;
 const url = new URL(Astro.url.pathname, Astro.site);
-const nav = [['/', 'Today'], ['/learn/', 'Learn'], ['/skills/', 'Skills'], ['/tools/', 'Tools'], ['/use-cases/', 'Use cases']];
-const here = (h) => (h === '/' ? Astro.url.pathname === '/' : Astro.url.pathname.startsWith(h));
+const nav = [['/', 'Today'], ['/learn/', 'Learn'], ['/skills/', 'Skills'], ['/tools/', 'Tools'], ['/use-cases/', 'Use cases'], ['/community/', 'Community']];
+const here = (h) => (h === '/' ? Astro.url.pathname === '/' : Astro.url.pathname.startsWith(h) || (h === '/community/' && /^\/(hunters|setups)\//.test(Astro.url.pathname)));
 const form = `https://github.com/${site.repo}/issues/new/choose`;
 ---
 <!doctype html>
@@ -54,8 +54,8 @@ const form = `https://github.com/${site.repo}/issues/new/choose`;
     )}
     <footer><div class="wrap">
       <p class="logo"><svg viewBox="0 0 64 64" aria-hidden="true" set:html={MARK} />{site.name}</p>
-      <p class="links"><a href="/about/">How we check</a><a href="/hunts/">Past hunts</a><a href="/rss.xml">RSS feed</a><a href="/skills.json">Open data</a><a href={`https://github.com/${site.repo}`}>GitHub</a></p>
-      <p class="small">{site.disclaimer} Claude is a trademark of Anthropic, PBC.</p>
+      <p class="links"><a href="/about/">How we check</a><a href="/community/">Community</a><a href="/setups/">Setups</a><a href="/hunts/">Past hunts</a><a href="/rss.xml">RSS feed</a><a href="/skills.json">Open data</a><a href={`https://github.com/${site.repo}`}>GitHub</a></p>
+      <p class="small">{site.disclaimer} Claude is a trademark of Anthropic, PBC. Our lessons, reviews and data are <a href={`https://github.com/${site.repo}/blob/main/LICENSE-CONTENT.md`}>CC BY-NC-SA 4.0</a>.</p>
       <p class="maintainer"><a href="https://github.com/Anjan50" rel="noopener author"><img src="/maintainer.jpg" width="44" height="44" alt="" loading="lazy" /><span>Maintained by<b>Anjan50</b></span></a></p>
     </div></footer>
     <script>

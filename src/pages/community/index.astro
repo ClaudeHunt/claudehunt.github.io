@@ -1,0 +1,36 @@
+---
+import Page from '../../layouts/Page.astro';
+import Challenge from '../../components/Challenge.astro';
+import Founders from '../../components/Founders.astro';
+import { ICONS } from '../../lib/icons.js';
+import { formLink, people, plural } from '../../lib/data.js';
+import { FOUNDERS, KIND, LEVELS, POINTS } from '../../../scripts/hunters.mjs';
+const taken = people.all.filter((p) => p.founder).length;
+const ways = [
+  ['check', 'Say if a skill worked', 'Open any skill and tell us how it went. It takes 30 seconds.', '/skills/', 'Pick a skill', POINTS.report, 'jobs'],
+  ['puzzle', 'Share your setup', 'Show the skills and tools you use together, and let others copy them.', '/setups/', 'Build a setup', POINTS.setup, 'coding'],
+  ['search', 'Hunt a find', 'Send something great made with Claude. If we publish it, your name goes on it.', formLink('1-find.yml'), 'Submit a find', POINTS.find, 'writing'],
+];
+---
+<Page title="Community: hunt with us" description="Say which Claude skills really work, enter the weekly challenge, share your setup and take one of the 100 founding hunter places." submit={false}>
+  <div class="wrap page">
+    <h1>Hunt with us</h1>
+    <p class="intro">Stars can be bought. Tell people what really worked for you, and put your name on it.</p>
+    <ul class="doors ways">{ways.map(([icon, name, text, href, cta, points, tint]) => <li class={tint}><svg viewBox="0 0 48 48" aria-hidden="true" set:html={ICONS[icon]} /><h2><a class="cover" href={href}>{name}</a></h2><p>{text}</p><p class="earn"><b>{cta}</b><span>{points} points</span></p></li>)}</ul>
+    <section class="block-top"><Challenge /></section>
+    <section class="block-top" id="founders">
+      <header class="head"><div><h2>{FOUNDERS} founding hunters</h2><p>The first {FOUNDERS} people who help get a numbered place. It is yours for good. When they are gone, they are gone.</p></div></header>
+      <p class="count">{taken ? `${plural(FOUNDERS - taken, 'place')} left` : 'All places are open. Place 1 is waiting for you.'}</p>
+      <Founders />
+    </section>
+    {people.ranked.length > 0 && <section class="block-top" id="top">
+      <h2>Top hunters</h2>
+      <ol class="skills hunters">{people.ranked.slice(0, 50).map((p) => <li class="hunter"><span class="rank everyday">{p.place}</span><img src={`https://github.com/${p.name}.png?size=80`} width="44" height="44" alt="" loading="lazy" /><div class="what"><h3><a class="cover" href={`/hunters/${p.name}/`}>{p.name}</a></h3><p>{p.level}{p.founder && `, founding hunter ${p.founder}`}</p></div><b>{plural(p.points, 'point')}</b></li>)}</ol>
+    </section>}
+    <section class="block-top two-col">
+      <div><h2>Points</h2><dl class="points">{Object.entries(KIND).map(([k, name]) => <div><dt>{name}</dt><dd>{POINTS[k]}</dd></div>)}</dl></div>
+      <div><h2>Levels</h2><dl class="points">{LEVELS.map(([min, name]) => <div><dt>{name}</dt><dd>{min ? `${min} points` : 'First step'}</dd></div>)}</dl></div>
+    </section>
+    <p class="small after">You need a GitHub account that is at least 30 days old, so that fake accounts cannot vote. Makers cannot report on their own skill. Want your name removed? <a href={formLink('3-problem.yml')}>Tell us</a>. {people.team.length > 0 && <>The site is run by {people.team.map((p) => <a href={`/hunters/${p.name}/`}>{p.name}</a>)}, who does not take part in the ranking.</>}</p>
+  </div>
+</Page>

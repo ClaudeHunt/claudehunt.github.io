@@ -1,0 +1,8 @@
+---
+import { FOUNDERS } from '../../scripts/hunters.mjs';
+import { people } from '../lib/data.js';
+const by = new Map(people.all.filter((p) => p.founder).map((p) => [p.founder, p]));
+---
+<ol class="founders">{Array.from({ length: FOUNDERS }, (_, i) => by.get(i + 1)).map((p, i) => p
+  ? <li class="taken"><a href={`/hunters/${p.name}/`} title={p.name}><img src={`https://github.com/${p.name}.png?size=80`} width="40" height="40" alt={p.name} loading="lazy" /></a></li>
+  : <li aria-hidden="true">{i + 1}</li>)}</ol>
