@@ -1,0 +1,39 @@
+---
+import Page from '../../layouts/Page.astro';
+import Diagram from '../../components/Diagram.astro';
+import { LEVELS, lessons } from '../../lib/lessons.js';
+export const getStaticPaths = () => lessons.map((l, i) => ({ params: { slug: l.slug }, props: { l, i } }));
+const { l, i } = Astro.props;
+const next = lessons[i + 1], prev = lessons[i - 1];
+const out = (u) => (u.startsWith('/') ? undefined : 'noopener');
+---
+<Page title={l.title} description={l.short} submit={false}>
+  <article class="wrap page detail lesson-page">
+    <p class="crumb"><a href="/learn/">Learn</a> <span aria-hidden="true">/</span> <a href={`/learn/#${l.level}`}>{LEVELS[l.level].name}</a></p>
+    <h1>{l.title}</h1>
+    <p class="intro">{l.short}</p>
+    <Diagram d={l.diagram} title={l.title} />
+    <div class="cols">
+      <div>
+        <h2>How it works</h2>
+        {l.points.map((p) => <p>{p}</p>)}
+        <h2>Try it now</h2>
+        <p>{l.try.text}</p>
+        {l.try.prompt && <div class="copy code"><pre tabindex="0">{l.try.prompt}</pre><button class="button light" type="button" data-copy>Copy</button></div>}
+      </div>
+      <aside>
+        {l.concept && <section class="panel idea"><h2>Think of it like this</h2><p>{l.concept.like}</p></section>}
+        <section class="panel caution"><h2>Common mistake</h2><p>{l.mistake}</p></section>
+        <section class="panel"><h2>Go deeper</h2><ul class="plain">{l.links.map(([t, u]) => <li><a href={u} rel={out(u)}>{t}</a></li>)}</ul></section>
+      </aside>
+    </div>
+    <nav class="pager" aria-label="Lessons">
+      {prev ? <a class="more" href={`/learn/${prev.slug}/`}>Back to lesson {i}</a> : <a class="more" href="/learn/">All lessons</a>}
+      {next ? <a class="button" href={`/learn/${next.slug}/`} data-finish={l.slug}>Done. Next: {next.title}</a> : <a class="button" href="/learn/" data-finish={l.slug}>Done. Back to all lessons</a>}
+    </nav>
+  </article>
+  <script>
+    import { read, save } from '../../lib/progress.js';
+    document.querySelector<HTMLElement>('[data-finish]')!.addEventListener('click', (e) => save(read().add((e.currentTarget as HTMLElement).dataset.finish!)));
+  </script>
+</Page>

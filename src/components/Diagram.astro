@@ -1,0 +1,52 @@
+---
+import { ICONS } from '../lib/icons.js';
+const { d, title, play = true } = Astro.props;
+const lines = (l) => (Array.isArray(l) ? l : [null, l]);
+---
+<figure class={`diagram d-${d.type}`} data-diagram>
+  <figcaption class="sr">Diagram: {title}</figcaption>
+  {d.type === 'flow' && (
+    <ol class="flow" style={`--n:${d.cols.length}`}>
+      {d.cols.map((col) => (
+        <li class={col.length > 1 ? 'many' : undefined}>
+          {col.map(([icon, label, note, tone]) => (
+            <div class={`node ${tone ?? ''}`} data-step><svg viewBox="0 0 48 48" aria-hidden="true" set:html={ICONS[icon]} /><div><b>{label}</b><p>{note}</p></div></div>
+          ))}
+        </li>
+      ))}
+    </ol>
+  )}
+  {d.loop && <p class="again"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4a8 8 0 1 0 8 8h-3.5a4.5 4.5 0 1 1-4.5-4.5V11l6-5-6-5z" /></svg>{d.loop}</p>}
+  {d.type === 'compare' && (
+    <div class="compare">{d.sides.map((s) => (
+      <div class={s.good ? 'good' : undefined} data-step><h3><svg viewBox="0 0 48 48" aria-hidden="true" set:html={ICONS[s.good ? 'check' : 'cross']} />{s.title}</h3>
+        <ul>{s.lines.map(lines).map(([k, v]) => <li>{k && <b>{k}</b>}{v}</li>)}</ul></div>
+    ))}</div>
+  )}
+  {d.type === 'fill' && (
+    <div class="fill"><p class="cap">{d.title}</p>
+      <ul>{d.parts.map(([label, share, tone]) => <li class={tone} style={`--s:${share}`} data-step><span>{label}</span></li>)}</ul>
+      <p>{d.note}</p></div>
+  )}
+  {d.type === 'ladder' && (
+    <div class="ladder"><p class="ends"><span>{d.from}</span><span>{d.to}</span></p>
+      <ol>{d.steps.map(([label, note], i) => <li style={`--i:${i}`} data-step><b>{label}</b><p>{note}</p></li>)}</ol></div>
+  )}
+  {play && d.type === 'flow' && <button class="play" type="button" data-play hidden>Show me step by step</button>}
+</figure>
+<script>
+  // "Show me step by step" lights up one column at a time.
+  for (const b of document.querySelectorAll<HTMLButtonElement>('[data-play]')) {
+    const fig = b.closest<HTMLElement>('[data-diagram]')!, steps = [...fig.querySelectorAll('.flow > li')];
+    const label = b.textContent!; let i = -1;
+    b.hidden = false;
+    b.addEventListener('click', () => {
+      i = i + 1 > steps.length ? 0 : i + 1;
+      const over = i === steps.length;
+      fig.classList.toggle('playing', !over);
+      steps.forEach((s, n) => s.classList.toggle('on', n === i));
+      b.textContent = over ? label : i + 1 === steps.length ? 'Show everything' : `Next step (${i + 1} of ${steps.length})`;
+      if (over) i = -1;
+    });
+  }
+</script>

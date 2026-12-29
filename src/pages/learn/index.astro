@@ -1,0 +1,37 @@
+---
+import Page from '../../layouts/Page.astro';
+import Diagram from '../../components/Diagram.astro';
+import { LEVELS, lessons } from '../../lib/lessons.js';
+const first = lessons[0];
+---
+<Page title="Learn Claude in short, picture lessons" description={`${lessons.length} short lessons with diagrams, from your first question to building your own tools. Free, in plain English.`}>
+  <div class="wrap page">
+    <h1>Learn Claude, one picture at a time</h1>
+    <p class="intro">{lessons.length} short lessons in plain English. Each has a diagram, one thing to try and one mistake to avoid. Start at the top, or open the one you need.</p>
+    <p class="learn-links"><a class="button" href={`/learn/${first.slug}/`} data-continue>Start with lesson 1</a><a class="more" href="/concepts/">See how it all fits together</a><a class="more" href="/learn/techniques/">Techniques to copy</a></p>
+    <p class="progress" data-progress hidden role="status"></p>
+    <Diagram d={first.diagram} title={first.title} play={false} />
+    {Object.entries(LEVELS).map(([key, level]) => (
+      <section class="level" id={key}>
+        <header><h2>{level.name}</h2><p>{level.text}</p></header>
+        <ol class="skills lessons">{lessons.map((l, i) => l.level === key && (
+          <li class="lesson" data-lesson={l.slug}><span class={`rank l-${key}`}>{i + 1}</span><div class="what"><h3><a class="cover" href={`/learn/${l.slug}/`}>{l.title}</a></h3><p>{l.short}</p></div><span class="time"><span data-time>{l.minutes} min</span><span data-done hidden>Done</span></span></li>
+        ))}</ol>
+      </section>
+    ))}
+    <p class="small after">Everything here is written by us and checked against Anthropic’s own pages, which are linked in each lesson. For full courses with videos, go to <a href="https://academy.claude.com/" rel="noopener">Claude Academy</a>, which is free.</p>
+  </div>
+  <script>
+    import { read } from '../../lib/progress.js';
+    const done = read();
+    const rows = [...document.querySelectorAll<HTMLElement>('[data-lesson]')];
+    const finished = rows.filter((r) => done.has(r.dataset.lesson!));
+    for (const r of finished) { r.classList.add('done'); r.querySelector<HTMLElement>('[data-time]')!.hidden = true; r.querySelector<HTMLElement>('[data-done]')!.hidden = false; }
+    if (finished.length) {
+      const next = rows.find((r) => !done.has(r.dataset.lesson!));
+      const p = document.querySelector<HTMLElement>('[data-progress]')!, go = document.querySelector<HTMLAnchorElement>('[data-continue]')!;
+      p.hidden = false; p.textContent = next ? `You have finished ${finished.length} of ${rows.length} lessons.` : `You have finished all ${rows.length} lessons. Well done!`;
+      if (next) { go.href = `/learn/${next.dataset.lesson}/`; go.textContent = `Continue with lesson ${rows.indexOf(next) + 1}`; }
+    }
+  </script>
+</Page>

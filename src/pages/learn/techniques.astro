@@ -1,0 +1,14 @@
+---
+import Page from '../../layouts/Page.astro';
+import { TECHNIQUES } from '../../lib/lessons.js';
+---
+<Page title="Techniques: prompts and habits to copy" description={`${TECHNIQUES.length} habits that make Claude more useful, each with a prompt you can copy.`}>
+  <div class="wrap page">
+    <p class="crumb"><a href="/learn/">Learn</a></p>
+    <h1>Techniques worth copying</h1>
+    <p class="intro">Small habits that change the result a lot. Copy one, replace the parts in [brackets] and send it.</p>
+    <ul class="techniques">{TECHNIQUES.map(([name, why, prompt]) => (
+      <li class="copy" id={name.toLowerCase().replace(/[^a-z]+/g, '-').replace(/-$/, '')}><h2>{name}</h2><p>{why}</p><pre tabindex="0">{prompt}</pre><button class="button" type="button" data-copy>Copy prompt</button></li>
+    ))}</ul>
+  </div>
+</Page>
