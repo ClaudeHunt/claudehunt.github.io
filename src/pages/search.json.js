@@ -5,7 +5,7 @@ const PAGE = { mcp: ['MCP server', 'mcp'], agent: ['Agent', 'agents'], helper: [
 
 export const GET = () => Response.json([
   ...lessons.map((l) => ({ kind: 'Lesson', title: l.title, text: `${l.short} ${l.concept ? `${l.concept.name}: ${l.concept.like}` : ''}`.trim(), url: `/learn/${l.slug}/` })),
-  ...WORDS.map(([w, m]) => ({ kind: 'Meaning', title: w, text: m, url: '/concepts/' })),
+  ...WORDS.map(([w, m]) => ({ kind: 'Meaning', title: w, text: m, url: '/learn/#words' })),
   ...TECHNIQUES.map(([name, why]) => ({ kind: 'Technique', title: name, text: why, url: '/learn/techniques/' })),
   ...usecases.map((u) => ({ kind: `Use case, ${CATEGORIES[u.category]}`, title: u.title, text: u.summary, url: `/use-cases/${u.slug}/` })),
   ...skills.map(({ skill: s }) => ({ kind: `Skill, ${CATEGORIES[s.category]}`, title: s.name, text: `${s.bestFor}. ${s.review}`, url: `/skills/${s.slug}/` })),

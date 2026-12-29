@@ -9,7 +9,7 @@ import Icon from '../components/Icon.astro';
 const { title, description = site.tagline, submit = true } = Astro.props;
 const full = title ? `${title} | ${site.name}` : `${site.name}: ${site.tagline}`;
 const url = new URL(Astro.url.pathname, Astro.site);
-const nav = [['/', 'Today'], ['/learn/', 'Learn'], ['/concepts/', 'Concepts'], ['/skills/', 'Skills'], ['/tools/', 'Tools'], ['/use-cases/', 'Use cases']];
+const nav = [['/', 'Today'], ['/learn/', 'Learn'], ['/skills/', 'Skills'], ['/tools/', 'Tools'], ['/use-cases/', 'Use cases']];
 const here = (h) => (h === '/' ? Astro.url.pathname === '/' : Astro.url.pathname.startsWith(h));
 const form = `https://github.com/${site.repo}/issues/new/choose`;
 ---

@@ -9,8 +9,8 @@ const lines = (l) => (Array.isArray(l) ? l : [null, l]);
     <ol class="flow" style={`--n:${d.cols.length}`}>
       {d.cols.map((col) => (
         <li class={col.length > 1 ? 'many' : undefined}>
-          {col.map(([icon, label, note, tone]) => (
-            <div class={`node ${tone ?? ''}`} data-step><svg viewBox="0 0 48 48" aria-hidden="true" set:html={ICONS[icon]} /><div><b>{label}</b><p>{note}</p></div></div>
+          {col.map(([icon, label, note, tone, href]) => (
+            <div class={`node ${tone ?? ''}`} data-step><svg viewBox="0 0 48 48" aria-hidden="true" set:html={ICONS[icon]} /><div><b>{href ? <a class="cover" href={href}>{label}</a> : label}</b><p>{note}</p></div></div>
           ))}
         </li>
       ))}

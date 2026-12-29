@@ -30,7 +30,7 @@ const doors = [['/tools/mcp/', 'plug', 'MCP servers', 'Reach email, code and dat
   <section class="wrap block">
     <header class="head"><div><h2>Learn Claude in pictures</h2><p>{lessons.length} short lessons, from your first question to building your own tools.</p></div><a class="more" href="/learn/">All lessons</a></header>
     <ul class="starts">{starts.map(([slug, icon, tint]) => { const l = lessons.find((x) => x.slug === slug); return <li class={tint}><svg viewBox="0 0 48 48" aria-hidden="true" set:html={ICONS[icon]} /><h3><a class="cover" href={`/learn/${slug}/`}>{l.title}</a></h3><p>{l.minutes} minutes</p></li>; })}</ul>
-    <a class="bigpic" href="/concepts/"><span>Skills, MCP, agents, hooks: how does it all fit together?</span><b>See every concept as a diagram</b></a>
+    <a class="bigpic" href="/learn/#big-picture"><span>Skills, MCP, agents, hooks: how does it all fit together?</span><b>See the big picture</b></a>
   </section>
   <section class="sunken"><div class="wrap block">
     <header class="head"><div><h2>Today’s finds</h2><p>{longDate(hunt.date)}. {hunt.items.length} things worth opening, with the reason for each.</p></div><a class="more" href="/hunts/">Past hunts</a></header>

@@ -1,0 +1,22 @@
+---
+// The body of one lesson. Used inside the Learn page (H = h4) and on the lesson's own page (H = h2).
+import Diagram from './Diagram.astro';
+const { l, H = 'h2' } = Astro.props;
+const out = (u) => (u.startsWith('/') ? undefined : 'noopener');
+---
+<Diagram d={l.diagram} title={l.title} />
+<div class="cols lesson-body">
+  <div>
+    <H>How it works</H>
+    {l.points.map((p) => <p>{p}</p>)}
+    {l.concept && <><H>Use it when</H><p>{l.concept.when}</p></>}
+    <H>Try it now</H>
+    <p>{l.try.text}</p>
+    {l.try.prompt && <div class="copy code"><pre tabindex="0">{l.try.prompt}</pre><button class="button light" type="button" data-copy>Copy</button></div>}
+  </div>
+  <aside>
+    {l.concept && <section class="panel idea"><H>Think of it like this</H><p>{l.concept.like}</p></section>}
+    <section class="panel caution"><H>Common mistake</H><p>{l.mistake}</p></section>
+    <section class="panel"><H>Go deeper</H><ul class="plain">{l.links.map(([t, u]) => <li><a href={u} rel={out(u)}>{t}</a></li>)}</ul></section>
+  </aside>
+</div>

@@ -1,37 +1,78 @@
 ---
 import Page from '../../layouts/Page.astro';
 import Diagram from '../../components/Diagram.astro';
-import { LEVELS, lessons } from '../../lib/lessons.js';
-const first = lessons[0];
+import Lesson from '../../components/Lesson.astro';
+import { CHOOSE, LEVELS, WORDS, lessons } from '../../lib/lessons.js';
+const big = { type: 'flow', loop: 'It repeats until the job is done', cols: [
+  [['you', 'Your prompt', 'What you want.', 'you', '#ask-well'], ['doc', 'CLAUDE.md or project', 'What it should always know.', 'you', '#claude-md']],
+  [['chat', 'Claude', 'Reads all of this at once. That is its context.', 'claude', '#context']],
+  [['shield', 'Permissions and hooks', 'What it may do, and what always happens.', undefined, '#plan-and-permissions']],
+  [['puzzle', 'Skill', 'Knows how to do the job.', undefined, '#skills'], ['plug', 'Connector (MCP)', 'Reaches your apps.', undefined, '#connectors'], ['search', 'Subagent', 'Does a side job elsewhere.', undefined, '#subagents']],
+  [['check', 'Result', 'A text, file, page or finished task.', 'good']],
+] };
+for (const [, label, , , href] of big.cols.flat()) if (href && !lessons.some((l) => `#${l.slug}` === href)) throw new Error(`No lesson for ${label}`);
 ---
-<Page title="Learn Claude in short, picture lessons" description={`${lessons.length} short lessons with diagrams, from your first question to building your own tools. Free, in plain English.`}>
+<Page title="Learn Claude: every idea in one place, with diagrams" description={`${lessons.length} short lessons with diagrams on one page. Prompts, context, skills, MCP, subagents and more, in plain English.`}>
   <div class="wrap page">
     <h1>Learn Claude, one picture at a time</h1>
-    <p class="intro">{lessons.length} short lessons in plain English. Each has a diagram, one thing to try and one mistake to avoid. Start at the top, or open the one you need.</p>
-    <p class="learn-links"><a class="button" href={`/learn/${first.slug}/`} data-continue>Start with lesson 1</a><a class="more" href="/concepts/">See how it all fits together</a><a class="more" href="/learn/techniques/">Techniques to copy</a></p>
+    <p class="intro">{lessons.length} short lessons, all on this page. Open one, look at the picture, try it, then go to the next.</p>
+    <p class="learn-links"><a class="button" href={`#${lessons[0].slug}`} data-continue>Start with lesson 1</a><a class="more" href="/learn/techniques/">Techniques to copy</a></p>
     <p class="progress" data-progress hidden role="status"></p>
-    <Diagram d={first.diagram} title={first.title} play={false} />
+    <section class="block-top" id="big-picture">
+      <h2>How it all fits together</h2>
+      <p class="under">You give the goal. Claude works in a loop with the skills, connections and helpers it has, inside the limits you set. Select any box to learn it.</p>
+      <Diagram d={big} title="How the parts of Claude fit together" />
+      <h3 class="chips-title">Heard a word? Go straight to it</h3>
+      <ul class="chips words-jump">{lessons.filter((l) => l.concept).map((l) => <li><a href={`#${l.slug}`}>{l.concept.name}</a></li>)}</ul>
+    </section>
     {Object.entries(LEVELS).map(([key, level]) => (
-      <section class="level" id={key}>
+      <section class="level" id={`level-${key}`}>
         <header><h2>{level.name}</h2><p>{level.text}</p></header>
         <ol class="skills lessons">{lessons.map((l, i) => l.level === key && (
-          <li class="lesson" data-lesson={l.slug}><span class={`rank l-${key}`}>{i + 1}</span><div class="what"><h3><a class="cover" href={`/learn/${l.slug}/`}>{l.title}</a></h3><p>{l.short}</p></div><span class="time"><span data-time>{l.minutes} min</span><span data-done hidden>Done</span></span></li>
+          <li><details id={l.slug} data-lesson={l.slug}>
+            <summary class="lesson"><span class={`rank l-${key}`}>{i + 1}</span><div class="what"><h3>{l.title}</h3><p>{l.short}</p></div><span class="time"><span data-time>{l.minutes} min</span><span data-done hidden>Done</span></span></summary>
+            <div class="opened"><Lesson l={l} H="h4" />
+              <p class="learn-links"><button class="button" type="button" data-finish>{lessons[i + 1] ? `Done. Next: ${lessons[i + 1].title}` : 'Done. That was the last one'}</button><a class="more" href={`/learn/${l.slug}/`}>Link to share</a></p></div>
+          </details></li>
         ))}</ol>
       </section>
     ))}
+    <section class="block-top" id="choose"><h2>Which one do I need?</h2>
+      <ul class="choose">{CHOOSE.map(([problem, answer, slug]) => <li><span>{problem}</span><a class="cover" href={`#${slug}`}>Use {answer}</a></li>)}</ul></section>
+    <section class="block-top" id="words"><h2>Other words you will hear</h2>
+      <dl class="words">{WORDS.map(([w, m]) => <div><dt>{w}</dt><dd>{m}</dd></div>)}</dl></section>
     <p class="small after">Everything here is written by us and checked against Anthropic’s own pages, which are linked in each lesson. For full courses with videos, go to <a href="https://academy.claude.com/" rel="noopener">Claude Academy</a>, which is free.</p>
   </div>
   <script>
-    import { read } from '../../lib/progress.js';
-    const done = read();
-    const rows = [...document.querySelectorAll<HTMLElement>('[data-lesson]')];
-    const finished = rows.filter((r) => done.has(r.dataset.lesson!));
-    for (const r of finished) { r.classList.add('done'); r.querySelector<HTMLElement>('[data-time]')!.hidden = true; r.querySelector<HTMLElement>('[data-done]')!.hidden = false; }
-    if (finished.length) {
+    import { read, save } from '../../lib/progress.js';
+    const rows = [...document.querySelectorAll<HTMLDetailsElement>('[data-lesson]')];
+    const go = document.querySelector<HTMLAnchorElement>('[data-continue]')!, p = document.querySelector<HTMLElement>('[data-progress]')!;
+    const paint = () => {
+      const done = read(), n = rows.filter((r) => done.has(r.dataset.lesson!)).length;
+      for (const r of rows) {
+        const on = done.has(r.dataset.lesson!);
+        r.classList.toggle('done', on); r.querySelector<HTMLElement>('[data-time]')!.hidden = on; r.querySelector<HTMLElement>('[data-done]')!.hidden = !on;
+      }
+      if (!n) return;
       const next = rows.find((r) => !done.has(r.dataset.lesson!));
-      const p = document.querySelector<HTMLElement>('[data-progress]')!, go = document.querySelector<HTMLAnchorElement>('[data-continue]')!;
-      p.hidden = false; p.textContent = next ? `You have finished ${finished.length} of ${rows.length} lessons.` : `You have finished all ${rows.length} lessons. Well done!`;
-      if (next) { go.href = `/learn/${next.dataset.lesson}/`; go.textContent = `Continue with lesson ${rows.indexOf(next) + 1}`; }
-    }
+      p.hidden = false; p.textContent = next ? `You have finished ${n} of ${rows.length} lessons.` : `You have finished all ${rows.length} lessons. Well done!`;
+      go.hidden = !next;
+      if (next) { go.href = `#${next.id}`; go.textContent = `Continue with lesson ${rows.indexOf(next) + 1}`; }
+    };
+    // One lesson open at a time, so the page stays short.
+    const open = (d: HTMLDetailsElement) => { for (const r of rows) r.open = r === d; d.scrollIntoView(); };
+    const fromUrl = () => { const d = rows.find((r) => `#${r.id}` === location.hash); if (d) open(d); };
+    rows.forEach((r, i) => {
+      r.addEventListener('toggle', () => { if (r.open) for (const o of rows) if (o !== r) o.open = false; });
+      r.querySelector('[data-finish]')!.addEventListener('click', () => {
+        save(read().add(r.dataset.lesson!)); paint();
+        const next = rows[i + 1];
+        if (next) { history.replaceState(null, '', `#${next.id}`); open(next); next.querySelector('summary')!.focus({ preventScroll: true }); } else { r.open = false; p.scrollIntoView({ block: 'center' }); }
+      });
+    });
+    // A link to the lesson that is already in the address bar fires no hashchange, so clicks are handled too.
+    document.addEventListener('click', (e) => { const a = (e.target as HTMLElement).closest<HTMLAnchorElement>('a[href^="#"]'); if (a && a.hash === location.hash) fromUrl(); });
+    addEventListener('hashchange', fromUrl);
+    paint(); fromUrl();
   </script>
 </Page>
