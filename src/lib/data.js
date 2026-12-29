@@ -17,7 +17,7 @@ export const plural = (n, one, many = `${one}s`) => `${n.toLocaleString('en')} $
 export const TYPE_LABEL = { news: 'News', project: 'Project', skill: 'Skill', video: 'Video', guide: 'Guide' };
 export const SCAN = {
   clear: { label: 'No known issues found', help: 'The scanner found nothing it recognises as risky. That is not a promise that the skill is harmless.' },
-  caution: { label: 'Has matches to read', help: 'The scanner matched the patterns below. Many useful skills run commands or use sign-ins, so a match is a place to look and not proof of a problem.' },
+  caution: { label: 'Has matches to read', help: 'The scanner matched one or more warning patterns. Many useful skills run commands or use sign-ins, so a match is a place to look and not proof of a problem.' },
   risky: { label: 'Confirmed risk', help: 'A person checked this and found a real problem. Do not install it.' },
   unscanned: { label: 'Not scanned', help: 'We could not scan this one, so treat it as unknown.' },
 };
