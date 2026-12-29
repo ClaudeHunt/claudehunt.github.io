@@ -1,0 +1,11 @@
+{
+  "slug": "planning-with-files",
+  "name": "Planning with Files",
+  "repo": "OthmanAdi/planning-with-files",
+  "category": "coding",
+  "review": "Keeps the goal, corrections and test results in three Markdown files, so work can continue after a context reset or a crash. A simple idea that is easy to inspect.",
+  "bestFor": "Long tasks that outlast one session",
+  "install": "/plugin marketplace add OthmanAdi/planning-with-files\n/plugin install planning-with-files@planning-with-files",
+  "added": "2026-12-28",
+  "addedBy": "Anjan50"
+}

@@ -1,0 +1,12 @@
+{
+  "slug": "brag",
+  "name": "Brag",
+  "repo": "latent-spaces/brag",
+  "category": "video",
+  "review": "One command turns the project you are working in into a short launch video, with music, motion and the post text. The scope is narrow, which makes it a good first video skill.",
+  "bestFor": "Announcing something you just built",
+  "watchOut": "The authors also sell a hosted version at letsbrag.app. The skill itself is open source.",
+  "install": "/plugin marketplace add latent-spaces/brag\n/plugin install brag@brag",
+  "added": "2026-12-28",
+  "addedBy": "Anjan50"
+}

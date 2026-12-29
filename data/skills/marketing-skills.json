@@ -1,0 +1,11 @@
+{
+  "slug": "marketing-skills",
+  "name": "Marketing Skills",
+  "repo": "coreyhaines31/marketingskills",
+  "category": "business",
+  "review": "Covers copywriting, search, analytics and landing page improvements, written by a working marketer. A good fit for founders who do their own marketing.",
+  "bestFor": "Founders doing their own marketing",
+  "install": "npx skills add coreyhaines31/marketingskills",
+  "added": "2026-12-28",
+  "addedBy": "Anjan50"
+}

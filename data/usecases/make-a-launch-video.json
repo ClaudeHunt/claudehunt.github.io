@@ -1,0 +1,19 @@
+{
+  "slug": "make-a-launch-video",
+  "title": "Make a launch video for your project",
+  "category": "video",
+  "summary": "Get a 20 to 30 second film that shows what your project does, without opening a video editor.",
+  "steps": [
+    "Open Claude Code in your project's folder.",
+    "Install one of the skills below. Brag is the simplest. Cinetic Studio gives you more control.",
+    "Paste the prompt and agree on the storyboard first. Changing words is quicker than changing a finished film.",
+    "Ask for changes one at a time, such as a slower second scene."
+  ],
+  "prompt": "Read this project and make a 25 second launch video for people who have never heard of it.\n\nFirst show me a storyboard: one line per scene with its length, what we see and the exact words on screen. Show the real product within the first three seconds. Use only features that exist in this project, and no invented numbers or quotes. Wait for my approval before you build it.",
+  "skills": [
+    "brag",
+    "cinetic-studio",
+    "video-shotcraft"
+  ],
+  "addedBy": "Anjan50"
+}

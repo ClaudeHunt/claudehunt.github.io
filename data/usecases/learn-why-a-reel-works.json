@@ -1,0 +1,18 @@
+{
+  "slug": "learn-why-a-reel-works",
+  "title": "Learn why a reel works, then make your own",
+  "category": "video",
+  "summary": "Take apart a video you admire and reuse its structure with your own idea and footage.",
+  "steps": [
+    "Save a video you are allowed to download, or describe it scene by scene.",
+    "Install rea-video and paste the prompt.",
+    "Fill in your own subject, and film or make your own shots.",
+    "Credit the creator if your version is clearly inspired by theirs."
+  ],
+  "prompt": "Break this video down shot by shot. For each shot give the length, the framing, the movement, the words on screen and the job it does for the viewer.\n\nThen explain in five short points why it holds attention. Finish with an empty template that keeps the timing and structure but none of the original words, footage or branding, so that I can fill it with my own subject: [your subject].",
+  "skills": [
+    "rea-video",
+    "hyperframes"
+  ],
+  "addedBy": "Anjan50"
+}

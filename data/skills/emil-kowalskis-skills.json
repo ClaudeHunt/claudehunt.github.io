@@ -1,0 +1,11 @@
+{
+  "slug": "emil-kowalskis-skills",
+  "name": "Emil Kowalski's Skills",
+  "repo": "emilkowalski/skills",
+  "category": "design",
+  "review": "Animation and interface advice from a designer who has worked at Vercel and Linear. It is small and focused on when motion helps and when it gets in the way.",
+  "bestFor": "Better animation decisions",
+  "install": "npx skills add emilkowalski/skills",
+  "added": "2026-12-28",
+  "addedBy": "Anjan50"
+}

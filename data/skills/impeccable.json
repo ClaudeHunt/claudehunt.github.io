@@ -1,0 +1,11 @@
+{
+  "slug": "impeccable",
+  "name": "Impeccable",
+  "repo": "pbakaus/impeccable",
+  "category": "design",
+  "review": "Gives you design commands such as polish, bolder, critique and audit, so you can steer a page with words designers use. It improves existing work as well as new pages.",
+  "bestFor": "Improving a page you already have",
+  "install": "npx impeccable install",
+  "added": "2026-12-28",
+  "addedBy": "Anjan50"
+}

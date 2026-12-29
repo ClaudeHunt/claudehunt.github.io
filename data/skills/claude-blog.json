@@ -1,0 +1,12 @@
+{
+  "slug": "claude-blog",
+  "name": "Claude Blog",
+  "repo": "AgriciDaniel/claude-blog",
+  "category": "writing",
+  "review": "Researches current sources, writes a blog post and has a separate reviewer score it before delivery. Covers search optimisation and several languages.",
+  "bestFor": "Researched blog posts",
+  "watchOut": "Check every fact and link yourself before publishing.",
+  "install": "/plugin marketplace add AgriciDaniel/claude-blog\n/plugin install claude-blog@agricidaniel-blog",
+  "added": "2026-12-28",
+  "addedBy": "Anjan50"
+}

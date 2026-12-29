@@ -1,0 +1,12 @@
+{
+  "slug": "rea-video",
+  "name": "rea-video",
+  "repo": "JuneYaooo/rea-video",
+  "category": "video",
+  "review": "Breaks an existing video down shot by shot, says whether each part looks filmed, generated or coded, and writes a plan to remake it. Useful for learning why a reel works.",
+  "bestFor": "Studying a viral reel before making your own",
+  "watchOut": "Learn from other people's videos, but do not republish them as your own.",
+  "install": "npx skills add JuneYaooo/rea-video",
+  "added": "2026-12-28",
+  "addedBy": "Anjan50"
+}

@@ -1,0 +1,12 @@
+{
+  "slug": "anthropic-skills",
+  "name": "Anthropic Skills",
+  "repo": "anthropics/skills",
+  "category": "everyday",
+  "review": "Anthropic's own examples, including the document skills for Word, PDF, PowerPoint and Excel files. The best place to learn how a good skill is written.",
+  "bestFor": "Learning how skills work",
+  "watchOut": "There is no single licence for the whole repository. Check the one inside each skill folder.",
+  "install": "/plugin marketplace add anthropics/skills\n/plugin install document-skills@anthropic-agent-skills",
+  "added": "2026-12-28",
+  "addedBy": "Anjan50"
+}

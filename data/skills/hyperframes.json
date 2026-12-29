@@ -1,0 +1,12 @@
+{
+  "slug": "hyperframes",
+  "name": "HyperFrames",
+  "repo": "heygen-com/hyperframes",
+  "category": "video",
+  "review": "HeyGen's open-source video editor for agents. You describe a video or bring footage, it builds the film as HTML and renders it, and you can keep asking for small changes afterwards.",
+  "bestFor": "Editing or remaking videos by talking to Claude",
+  "watchOut": "It is a full framework rather than one small skill, so expect a longer setup.",
+  "install": "npx skills add heygen-com/hyperframes",
+  "added": "2026-12-28",
+  "addedBy": "Anjan50"
+}

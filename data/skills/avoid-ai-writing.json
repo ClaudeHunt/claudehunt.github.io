@@ -1,0 +1,11 @@
+{
+  "slug": "avoid-ai-writing",
+  "name": "Avoid AI Writing",
+  "repo": "conorbronsdon/avoid-ai-writing",
+  "category": "writing",
+  "review": "Audits text for AI patterns and can either report them or fix them in place. Voice profiles help it stay closer to how you write.",
+  "bestFor": "Checking text without rewriting it",
+  "install": "/plugin marketplace add conorbronsdon/avoid-ai-writing\n/plugin install avoid-ai-writing@conorbronsdon-skills",
+  "added": "2026-12-28",
+  "addedBy": "Anjan50"
+}

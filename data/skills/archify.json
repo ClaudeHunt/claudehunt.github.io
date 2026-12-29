@@ -1,0 +1,11 @@
+{
+  "slug": "archify",
+  "name": "Archify",
+  "repo": "tt-a1i/archify",
+  "category": "design",
+  "review": "Turns an idea, a document or a codebase into an interactive diagram that you can still edit by hand after Claude has made it.",
+  "bestFor": "Explaining how a system works",
+  "watchOut": "The project warns that paid third-party services using its name are not run by it.",
+  "added": "2026-12-28",
+  "addedBy": "Anjan50"
+}

@@ -1,0 +1,18 @@
+{
+  "slug": "make-slides-from-a-document",
+  "title": "Turn a document into slides",
+  "category": "design",
+  "summary": "Go from a long report to a short deck people can follow, with one idea on each slide.",
+  "steps": [
+    "Open a folder that contains your document and any charts.",
+    "Install Frontend Slides, or ask for a PowerPoint file if you need one.",
+    "Paste the prompt and approve the outline first.",
+    "Check every number on the slides against the document."
+  ],
+  "prompt": "Turn the attached document into a 10 minute talk for [who will listen]. They need to leave knowing [the one thing].\n\nFirst give me an outline of eight slides or fewer. Write each title as a full sentence that states the point. Wait for my approval.\n\nThen build the slides with little text and one idea on each. Put the details in speaker notes. Next to every number, note which page of the document it came from.",
+  "skills": [
+    "frontend-slides",
+    "diagram-design"
+  ],
+  "addedBy": "Anjan50"
+}

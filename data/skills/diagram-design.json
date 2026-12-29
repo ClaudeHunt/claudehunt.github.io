@@ -1,0 +1,11 @@
+{
+  "slug": "diagram-design",
+  "name": "Diagram Design",
+  "repo": "cathrynlavery/diagram-design",
+  "category": "design",
+  "review": "Draws diagrams as a single HTML and SVG file in your brand's colours. It covers 54 diagram types, and the gallery makes choosing one easy.",
+  "bestFor": "Diagrams for articles and slides",
+  "install": "npx skills add cathrynlavery/diagram-design",
+  "added": "2026-12-28",
+  "addedBy": "Anjan50"
+}

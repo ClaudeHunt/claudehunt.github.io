@@ -1,0 +1,12 @@
+{
+  "slug": "humanizer",
+  "name": "Humanizer",
+  "repo": "blader/humanizer",
+  "category": "writing",
+  "review": "Finds common signs of AI writing and rewrites them in plainer language. It is one readable file, so you can see every rule it applies.",
+  "bestFor": "Making drafts sound like you",
+  "watchOut": "Do not use it to hide AI use where a school or employer requires you to declare it.",
+  "install": "npx skills add blader/humanizer",
+  "added": "2026-12-28",
+  "addedBy": "Anjan50"
+}

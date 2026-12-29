@@ -1,0 +1,11 @@
+{
+  "slug": "addy-osmanis-agent-skills",
+  "name": "Addy Osmani's Agent Skills",
+  "repo": "addyosmani/agent-skills",
+  "category": "coding",
+  "review": "Engineering habits written as skills, following a project from definition to planning, building, testing, review and shipping. Clear and easy to adapt to a team.",
+  "bestFor": "Teams that want a steady process",
+  "install": "/plugin marketplace add addyosmani/agent-skills\n/plugin install agent-skills@addy-agent-skills",
+  "added": "2026-12-28",
+  "addedBy": "Anjan50"
+}

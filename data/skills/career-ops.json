@@ -1,0 +1,12 @@
+{
+  "slug": "career-ops",
+  "name": "Career-Ops",
+  "repo": "career-ops-hq/career-ops",
+  "category": "jobs",
+  "review": "A job search agent that finds postings, compares them with your CV and helps you prepare applications. It runs from your computer and has guides in many languages.",
+  "bestFor": "A serious, organised job search",
+  "watchOut": "Your CV goes to the AI provider you use. Read every application before you send it.",
+  "install": "npx @santifer/career-ops init",
+  "added": "2026-12-28",
+  "addedBy": "Anjan50"
+}

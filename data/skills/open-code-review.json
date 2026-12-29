@@ -1,0 +1,12 @@
+{
+  "slug": "open-code-review",
+  "name": "Open Code Review",
+  "repo": "alibaba/open-code-review",
+  "category": "coding",
+  "review": "A code review tool that started inside Alibaba. It combines fixed checks with an AI reader and can use the model provider you choose.",
+  "bestFor": "Reviewing changes before merging",
+  "watchOut": "It sends changed files to the model you set up. Check that this is allowed at your workplace.",
+  "install": "npx skills add alibaba/open-code-review",
+  "added": "2026-12-28",
+  "addedBy": "Anjan50"
+}

@@ -1,0 +1,12 @@
+{
+  "slug": "linkedin-skills",
+  "name": "LinkedIn Skills",
+  "repo": "sergebulaev/linkedin-skills",
+  "category": "writing",
+  "review": "Twelve skills for LinkedIn posts, comments and replies. The authors say nothing is published until you approve it, and no coding is needed.",
+  "bestFor": "Posting on LinkedIn regularly",
+  "watchOut": "Automated activity can break LinkedIn's rules. Use it for drafts and post them yourself.",
+  "install": "/plugin marketplace add sergebulaev/linkedin-skills\n/plugin install linkedin-skills@linkedin-skills",
+  "added": "2026-12-28",
+  "addedBy": "Anjan50"
+}

@@ -1,0 +1,17 @@
+{
+  "slug": "understand-a-new-codebase",
+  "title": "Understand a codebase in one afternoon",
+  "category": "coding",
+  "summary": "Get a guided tour of an unfamiliar project, with file names you can check yourself.",
+  "steps": [
+    "Open Claude Code in the project's folder.",
+    "Paste the prompt. Open each file it mentions while you read.",
+    "Make one tiny change and run the tests. That shows whether you understood it."
+  ],
+  "prompt": "I am new to this project. Do not change anything.\n\nExplain what it does and who uses it in three sentences. Then follow one real action from the moment a user starts it to the moment data is saved, naming each file and function in order. List the five files I should read first and why.\n\nFinish with three things that look surprising or risky, and mark anything you are guessing.",
+  "skills": [
+    "understand-anything",
+    "planning-with-files"
+  ],
+  "addedBy": "Anjan50"
+}

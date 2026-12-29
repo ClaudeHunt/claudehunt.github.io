@@ -1,0 +1,18 @@
+{
+  "slug": "turn-a-long-video-into-shorts",
+  "title": "Turn a long video into short clips",
+  "category": "video",
+  "summary": "Find the strongest moments in a recording, then cut them for Reels or Shorts with captions.",
+  "steps": [
+    "Put your video in an empty folder and open Claude Code there.",
+    "Install FFmpeg Skill, or make sure FFmpeg is already on your computer.",
+    "Paste the prompt. Read the suggested clips before you agree to any cutting.",
+    "Watch every finished clip with sound. Check that names in the captions are spelled correctly."
+  ],
+  "prompt": "Transcribe the video in this folder. Suggest five moments of 20 to 45 seconds that make sense without the rest of the video. For each one, give me the start and end time, the first sentence, and why someone would keep watching.\n\nStop there and wait for me to choose. Then cut my choices as vertical 1080x1920 files with captions placed clear of the app buttons at the bottom. Do not change or delete the original file.",
+  "skills": [
+    "ffmpeg-skill",
+    "hyperframes"
+  ],
+  "addedBy": "Anjan50"
+}

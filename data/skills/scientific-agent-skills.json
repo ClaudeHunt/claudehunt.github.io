@@ -1,0 +1,12 @@
+{
+  "slug": "scientific-agent-skills",
+  "name": "Scientific Agent Skills",
+  "repo": "K-Dense-AI/scientific-agent-skills",
+  "category": "research",
+  "review": "A big library for research work, with skills for scientific databases, analysis packages and lab topics. The project tests and scans its own skills in public.",
+  "bestFor": "Researchers and students",
+  "watchOut": "Check any scientific result against the original source.",
+  "install": "npx skills add K-Dense-AI/scientific-agent-skills",
+  "added": "2026-12-28",
+  "addedBy": "Anjan50"
+}

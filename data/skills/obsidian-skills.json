@@ -1,0 +1,12 @@
+{
+  "slug": "obsidian-skills",
+  "name": "Obsidian Skills",
+  "repo": "obsidianmd/obsidian-skills",
+  "category": "research",
+  "review": "Official skills from Obsidian that teach Claude the app's own formats, including Markdown notes, Bases and Canvas files. Small and well scoped.",
+  "bestFor": "Obsidian users",
+  "watchOut": "Back up your vault before letting any agent edit it.",
+  "install": "/plugin marketplace add obsidianmd/obsidian-skills\n/plugin install obsidian@obsidian-skills",
+  "added": "2026-12-28",
+  "addedBy": "Anjan50"
+}

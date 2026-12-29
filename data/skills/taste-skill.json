@@ -1,0 +1,11 @@
+{
+  "slug": "taste-skill",
+  "name": "Taste Skill",
+  "repo": "Leonxlnx/taste-skill",
+  "category": "design",
+  "review": "Pushes coding agents away from the usual AI look. It picks a layout, writes the copy and checks the page in a browser before calling it finished.",
+  "bestFor": "Landing pages and portfolios",
+  "install": "npx skills add Leonxlnx/taste-skill --skill design-taste-frontend",
+  "added": "2026-12-28",
+  "addedBy": "Anjan50"
+}

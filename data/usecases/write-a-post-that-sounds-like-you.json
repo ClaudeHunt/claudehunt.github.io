@@ -1,0 +1,18 @@
+{
+  "slug": "write-a-post-that-sounds-like-you",
+  "title": "Write a post that still sounds like you",
+  "category": "writing",
+  "summary": "Turn a rough voice note into a clear post, without the usual AI phrases.",
+  "steps": [
+    "Record or type what you want to say, as if you were telling a friend.",
+    "Add two or three older posts that you wrote yourself.",
+    "Paste the prompt, choose a version and change at least one sentence by hand."
+  ],
+  "prompt": "Below are my rough notes and three posts I wrote myself. First describe how I write in five short points: sentence length, favourite words, and what I never do.\n\nThen write two versions of a post from my notes, each under 150 words. Keep my opinions and my examples. Do not add facts, statistics, emojis or a motivational ending. Under each version, list any sentence that was not in my notes.",
+  "skills": [
+    "humanizer",
+    "avoid-ai-writing",
+    "linkedin-skills"
+  ],
+  "addedBy": "Anjan50"
+}

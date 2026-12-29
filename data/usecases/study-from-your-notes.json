@@ -1,0 +1,17 @@
+{
+  "slug": "study-from-your-notes",
+  "title": "Turn your notes into a study plan",
+  "category": "research",
+  "summary": "Use your own notes to build practice questions, and learn which topics need more time.",
+  "steps": [
+    "Upload your notes and the list of exam topics.",
+    "Paste the prompt and add your exam date.",
+    "Answer without looking at your notes, even when you are unsure.",
+    "Repeat the weak topics after two days, then again after a week."
+  ],
+  "prompt": "Use only the notes I uploaded. My exam is on [date].\n\nList the topics and ask me one question about each, starting with the basics. Wait for my answer every time. Do not give the answer straight away: give me one hint first.\n\nAt the end, sort the topics into solid, shaky and missing, and make a day-by-day plan that comes back to shaky topics more than once. If my notes disagree with something you know, point it out instead of quietly choosing one.",
+  "skills": [
+    "book-to-skill"
+  ],
+  "addedBy": "Anjan50"
+}

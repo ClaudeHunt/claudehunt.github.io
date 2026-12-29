@@ -1,0 +1,12 @@
+{
+  "slug": "logo-design",
+  "name": "Logo Design",
+  "repo": "kaankiziltug/logo-design-skill",
+  "category": "design",
+  "review": "Walks through a logo the way a designer would, from the first brief to clean SVG files, and shows 28 example runs so you can judge the results yourself.",
+  "bestFor": "A first logo for a small project",
+  "watchOut": "Search for similar trademarks before using any generated logo for a business.",
+  "install": "/plugin marketplace add kaankiziltug/logo-design-skill\n/plugin install logo-design@logo-design-skill",
+  "added": "2026-12-28",
+  "addedBy": "Anjan50"
+}

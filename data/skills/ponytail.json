@@ -1,0 +1,12 @@
+{
+  "slug": "ponytail",
+  "name": "Ponytail",
+  "repo": "DietrichGebert/ponytail",
+  "category": "coding",
+  "review": "Asks the agent to write the least code that solves the problem. The author publishes a benchmark of 39 tasks and says the result is about half the code.",
+  "bestFor": "Stopping over-engineered code",
+  "watchOut": "The benchmark is the author's own. We have not repeated it.",
+  "install": "/plugin marketplace add DietrichGebert/ponytail\n/plugin install ponytail@ponytail",
+  "added": "2026-12-28",
+  "addedBy": "Anjan50"
+}

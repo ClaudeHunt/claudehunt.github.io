@@ -1,0 +1,12 @@
+{
+  "slug": "book-to-skill",
+  "name": "Book to Skill",
+  "repo": "virgiliojr94/book-to-skill",
+  "category": "research",
+  "review": "Turns a technical book or a folder of documents into a skill, so Claude can use what is in it while you work.",
+  "bestFor": "Putting a reference book to work",
+  "watchOut": "Only use books you own, and do not share skills made from copyrighted text.",
+  "install": "npx skills add virgiliojr94/book-to-skill",
+  "added": "2026-12-28",
+  "addedBy": "Anjan50"
+}

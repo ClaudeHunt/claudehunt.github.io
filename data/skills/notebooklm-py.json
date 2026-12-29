@@ -1,0 +1,12 @@
+{
+  "slug": "notebooklm-py",
+  "name": "notebooklm-py",
+  "repo": "teng-lin/notebooklm-py",
+  "category": "research",
+  "review": "Lets Claude work with Google's Gemini Notebook, previously NotebookLM: add sources, ask questions and create audio overviews from the command line.",
+  "bestFor": "People who already use Gemini Notebook",
+  "watchOut": "It is unofficial and uses your Google sign-in, so it can stop working without warning.",
+  "install": "npx skills add teng-lin/notebooklm-py",
+  "added": "2026-12-28",
+  "addedBy": "Anjan50"
+}

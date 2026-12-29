@@ -1,0 +1,12 @@
+{
+  "slug": "last-30-days",
+  "name": "Last 30 Days",
+  "repo": "mvanhorn/last30days-skill",
+  "category": "research",
+  "review": "Searches Reddit, X, YouTube, Hacker News and other places for what people said about a topic in the last month, then writes a summary with sources.",
+  "bestFor": "Finding out what people think right now",
+  "watchOut": "Some sources need your own API keys or sign-in.",
+  "install": "/plugin marketplace add mvanhorn/last30days-skill\n/plugin install last30days",
+  "added": "2026-12-28",
+  "addedBy": "Anjan50"
+}

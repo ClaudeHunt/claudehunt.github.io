@@ -1,0 +1,18 @@
+{
+  "slug": "tailor-your-cv-honestly",
+  "title": "Tailor your CV to a job, honestly",
+  "category": "jobs",
+  "summary": "Match your real experience to a job posting and see the gaps before the recruiter does.",
+  "steps": [
+    "Put your full CV in a document, including work you usually leave out. Remove your address and phone number first.",
+    "Paste the prompt with the CV and the job posting.",
+    "Answer the questions truthfully. If you have not done something, say so.",
+    "Read the result aloud. Remove anything you could not explain in an interview."
+  ],
+  "prompt": "Here are my CV and a job posting. Do not write a new CV yet.\n\n1. List the posting's requirements, the most important first.\n2. Next to each one, quote the line in my CV that proves it, or write \"no evidence\".\n3. Ask me up to five questions about the gaps.\n\nAfter I answer, rewrite my CV to fit one page. Use only facts from my CV and my answers. Never invent a number, tool, title or date. List every change you made and why.",
+  "skills": [
+    "career-ops",
+    "humanizer"
+  ],
+  "addedBy": "Anjan50"
+}

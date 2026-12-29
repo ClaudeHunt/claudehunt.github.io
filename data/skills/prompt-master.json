@@ -1,0 +1,12 @@
+{
+  "slug": "prompt-master",
+  "name": "Prompt Master",
+  "repo": "nidhinjs/prompt-master",
+  "category": "everyday",
+  "review": "Turns a rough idea into a prompt shaped for the tool you name, from Claude to Midjourney. Most useful when you regularly switch between several AI tools.",
+  "bestFor": "Writing prompts for other AI tools",
+  "watchOut": "The claim of zero wasted tokens is marketing. No prompt works perfectly every time.",
+  "install": "git clone https://github.com/nidhinjs/prompt-master.git ~/.claude/skills/prompt-master",
+  "added": "2026-12-28",
+  "addedBy": "Anjan50"
+}

@@ -1,0 +1,12 @@
+{
+  "slug": "lemo-opuscar",
+  "name": "Lemo-Opuscar",
+  "repo": "lemomo-ai/lemo-opuscar",
+  "category": "video",
+  "review": "Ninety-nine film styles, each shown with a sample made entirely in code. Pick a style, bring a story, and Claude builds the film from that style's prompt.",
+  "bestFor": "Trying many visual styles quickly",
+  "watchOut": "It downloads extra guides and tools to your home folder on first use. GitHub does not recognise its licence, so read it before commercial work.",
+  "install": "claude plugin marketplace add lemomo-ai/lemo-opuscar\nclaude plugin install lemo-opuscar@lemolab",
+  "added": "2026-12-28",
+  "addedBy": "Anjan50"
+}

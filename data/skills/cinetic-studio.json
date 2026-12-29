@@ -1,0 +1,11 @@
+{
+  "slug": "cinetic-studio",
+  "name": "Cinetic Studio",
+  "repo": "Leonxlnx/cinetic",
+  "category": "video",
+  "review": "A motion design skill that writes the script, animates the artwork, cuts to music and checks the export. You keep the code, so every frame can still be changed.",
+  "bestFor": "Launch films and feature demos",
+  "install": "/plugin marketplace add Leonxlnx/cinetic\n/plugin install cinetic@cinetic",
+  "added": "2026-12-28",
+  "addedBy": "Anjan50"
+}

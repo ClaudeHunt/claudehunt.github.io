@@ -1,0 +1,11 @@
+{
+  "slug": "video-shotcraft",
+  "name": "Video Shotcraft",
+  "repo": "Vincentwei1021/video-shotcraft",
+  "category": "video",
+  "review": "A library of shot recipes for product promos made with Remotion. The public gallery shows the shots moving, so you can choose a look before you install anything.",
+  "bestFor": "Cinematic product promos",
+  "install": "npx skills add Vincentwei1021/video-shotcraft",
+  "added": "2026-12-28",
+  "addedBy": "Anjan50"
+}

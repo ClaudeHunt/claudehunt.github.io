@@ -1,0 +1,11 @@
+{
+  "slug": "ui-ux-pro-max",
+  "name": "UI UX Pro Max",
+  "repo": "nextlevelbuilder/ui-ux-pro-max-skill",
+  "category": "design",
+  "review": "A large searchable set of styles, colour palettes, font pairs and interface rules that Claude looks up while building. Works with many frameworks.",
+  "bestFor": "Choosing a style when you have no starting point",
+  "install": "/plugin marketplace add nextlevelbuilder/ui-ux-pro-max-skill\n/plugin install ui-ux-pro-max@ui-ux-pro-max-skill",
+  "added": "2026-12-28",
+  "addedBy": "Anjan50"
+}

@@ -1,0 +1,12 @@
+{
+  "slug": "full-stack-dev-skills",
+  "name": "Full-Stack Dev Skills",
+  "repo": "Jeffallan/claude-skills",
+  "category": "coding",
+  "review": "About seventy specialist skills for languages and frameworks, plus a workflow that takes a feature from specification to review.",
+  "bestFor": "Developers who switch between stacks",
+  "watchOut": "Large collections use up context. Turn off the parts you do not need.",
+  "install": "/plugin marketplace add jeffallan/claude-skills\n/plugin install fullstack-dev-skills@fullstack-dev-skills",
+  "added": "2026-12-28",
+  "addedBy": "Anjan50"
+}

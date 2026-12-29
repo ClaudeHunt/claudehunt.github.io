@@ -1,0 +1,12 @@
+{
+  "slug": "blender-skills",
+  "name": "Blender Skills",
+  "repo": "arjun988/blender-skills",
+  "category": "design",
+  "review": "Around ninety skills for Blender, covering modelling through to export, used together with a Blender MCP connection. There is a lighter pack of 19 core skills.",
+  "bestFor": "3D work in Blender",
+  "watchOut": "It needs a separate Blender MCP setup before the skills can control Blender.",
+  "install": "npx --yes github:arjun988/blender-skills -- --agent claude",
+  "added": "2026-12-28",
+  "addedBy": "Anjan50"
+}

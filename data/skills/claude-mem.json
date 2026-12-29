@@ -1,0 +1,12 @@
+{
+  "slug": "claude-mem",
+  "name": "claude-mem",
+  "repo": "thedotmack/claude-mem",
+  "category": "coding",
+  "review": "Records what happens in your sessions, compresses it and brings back the relevant parts later, so you do not have to explain the project again every time.",
+  "bestFor": "Remembering project history",
+  "watchOut": "It stores a record of your sessions. Avoid it for work with secrets, or check how to exclude them.",
+  "install": "/plugin marketplace add thedotmack/claude-mem\n/plugin install claude-mem",
+  "added": "2026-12-28",
+  "addedBy": "Anjan50"
+}

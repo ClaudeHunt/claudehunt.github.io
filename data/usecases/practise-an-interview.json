@@ -1,0 +1,16 @@
+{
+  "slug": "practise-an-interview",
+  "title": "Practise an interview with honest feedback",
+  "category": "jobs",
+  "summary": "Run a mock interview for one real job, one question at a time, and find your weakest answers.",
+  "steps": [
+    "Open a new chat and paste the prompt with the job posting and your CV.",
+    "Answer out loud first, then type or dictate what you said.",
+    "Practise your two weakest answers again the next day."
+  ],
+  "prompt": "Act as the hiring manager for the job posting below. Interview me with one question at a time, and wait for my answer before you continue. Mix questions about my experience, the role and how I handle problems. Ask a follow-up when my answer is vague.\n\nAfter eight questions, tell me my two strongest and two weakest answers, quoting what I said. For the weak ones, show what was missing. Do not invent experience for me.",
+  "skills": [
+    "career-ops"
+  ],
+  "addedBy": "Anjan50"
+}

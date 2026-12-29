@@ -1,0 +1,12 @@
+{
+  "slug": "explainer-video",
+  "name": "Explainer Video",
+  "repo": "doorlessai/explainer-video",
+  "category": "video",
+  "review": "More than 130 coded templates inspired by well-known YouTube explainer channels. You give it a script and get a finished video with voice and captions.",
+  "bestFor": "Faceless explainer videos",
+  "watchOut": "Copying a channel's style too closely can confuse viewers. Change the look enough to make it yours.",
+  "install": "npx skills add doorlessai/explainer-video",
+  "added": "2026-12-28",
+  "addedBy": "Anjan50"
+}

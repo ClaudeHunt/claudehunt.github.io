@@ -1,0 +1,12 @@
+{
+  "slug": "understand-anything",
+  "name": "Understand Anything",
+  "repo": "KnowifyLab/Understand-Anything",
+  "category": "coding",
+  "review": "Builds an interactive map of a codebase that you can search and ask questions about. Aimed at people who have just joined a project.",
+  "bestFor": "Learning an unfamiliar codebase",
+  "watchOut": "Sharing maps in the cloud is a paid extra. The local version is open source.",
+  "install": "/plugin marketplace add KnowifyLab/Understand-Anything\n/plugin install understand-anything",
+  "added": "2026-12-28",
+  "addedBy": "Anjan50"
+}

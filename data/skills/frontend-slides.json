@@ -1,0 +1,11 @@
+{
+  "slug": "frontend-slides",
+  "name": "Frontend Slides",
+  "repo": "zarazhangrui/frontend-slides",
+  "category": "design",
+  "review": "Makes slide decks as web pages, from scratch or from a PowerPoint file. There is a beginner video, and you do not need to know design words to use it.",
+  "bestFor": "Presentations without PowerPoint",
+  "install": "/plugin marketplace add https://github.com/zarazhangrui/frontend-slides\n/plugin install frontend-slides@frontend-slides",
+  "added": "2026-12-28",
+  "addedBy": "Anjan50"
+}

@@ -1,0 +1,11 @@
+{
+  "slug": "ffmpeg-skill",
+  "name": "FFmpeg Skill",
+  "repo": "kajisho5/ffmpeg-skill",
+  "category": "video",
+  "review": "Trims, joins, captions and converts video on your own computer. It needs FFmpeg but no account or API key, and the author says nothing is uploaded.",
+  "bestFor": "Everyday cuts and conversions",
+  "install": "npx ffmpeg-skill setup",
+  "added": "2026-12-28",
+  "addedBy": "Anjan50"
+}
