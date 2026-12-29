@@ -1,0 +1,46 @@
+name: Community reports and daily history
+on:
+  issues:
+    types: [opened]
+  schedule:
+    - cron: '23 2 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+  issues: write
+  actions: write
+# One at a time. A waiting run may be dropped, which is fine: every run handles all open reports.
+concurrency:
+  group: community
+jobs:
+  community:
+    if: github.event_name != 'issues' || contains(github.event.issue.labels.*.name, 'report')
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GITHUB_TOKEN: ${{ github.token }}
+      DAILY: ${{ github.event_name != 'issues' }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { ref: main }
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: node scripts/community.mjs collect
+      - if: env.DAILY == 'true'
+        run: npm run refresh && node scripts/snapshot.mjs
+      - if: env.DAILY != 'true'
+        run: node scripts/snapshot.mjs --founders
+      - run: npm run validate
+      - name: Save and publish changes
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add data
+          git diff --cached --quiet && exit 0
+          git commit -m 'Add community reports and daily history'
+          git pull --rebase
+          git push
+          gh workflow run deploy.yml
+      - run: node scripts/community.mjs reply

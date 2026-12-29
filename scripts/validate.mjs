@@ -1,9 +1,10 @@
-import { Skill, Facts, Daily, UseCase, Tool } from './schema.mjs';
+import { Skill, Facts, Daily, UseCase, Tool, Reports, History, Setup, Entries } from './schema.mjs';
+import { readFile } from 'node:fs/promises';
 import { readAll, urlKey } from './lib.mjs';
 
-export function check({ skills, facts, daily, usecases, tools = [] }) {
+export function check({ skills, facts, daily, usecases, tools = [], reports = [], history = [], setups = [] }) {
   const errors = [];
-  for (const [list, schema] of [[skills, Skill], [facts, Facts], [daily, Daily], [usecases, UseCase], [tools, Tool]]) {
+  for (const [list, schema] of [[skills, Skill], [facts, Facts], [daily, Daily], [usecases, UseCase], [tools, Tool], [reports, Reports], [history, History], [setups, Setup]]) {
     for (const { file, data } of list) {
       const r = schema.safeParse(data);
       if (!r.success) for (const i of r.error.issues) errors.push(`${file}: ${i.path.join('.') || 'file'}: ${i.message}`);
@@ -21,6 +22,12 @@ export function check({ skills, facts, daily, usecases, tools = [] }) {
   for (const { file, data } of facts) if (!slugs.has(data.slug)) errors.push(`${file}: no matching file in data/skills`);
   for (const { file, data } of usecases)
     for (const s of data.skills ?? []) if (!slugs.has(s)) errors.push(`${file}: unknown skill "${s}"`);
+  for (const { file, data } of reports) if (!slugs.has(data.slug)) errors.push(`${file}: no matching file in data/skills`);
+  const toolSlugs = new Set(tools.map((t) => t.data.slug));
+  for (const { file, data } of setups) {
+    for (const s of data.skills ?? []) if (!slugs.has(s)) errors.push(`${file}: unknown skill "${s}"`);
+    for (const t of data.tools ?? []) if (!toolSlugs.has(t)) errors.push(`${file}: unknown tool "${t}"`);
+  }
   const places = new Map();
   for (const { file, data } of tools) {
     const key = String(data.repo ?? data.url).toLowerCase();
@@ -39,8 +46,10 @@ export function check({ skills, facts, daily, usecases, tools = [] }) {
 }
 
 if (process.argv[1]?.endsWith('validate.mjs')) {
-  const [skills, facts, daily, usecases, tools] = await Promise.all(['skills', 'facts', 'daily', 'usecases', 'tools'].map(readAll));
-  const errors = check({ skills, facts, daily, usecases, tools });
+  const [skills, facts, daily, usecases, tools, reports, history, setups] = await Promise.all(['skills', 'facts', 'daily', 'usecases', 'tools', 'reports', 'history', 'setups'].map(readAll));
+  const errors = check({ skills, facts, daily, usecases, tools, reports, history, setups });
+  const entries = Entries.safeParse(JSON.parse(await readFile(new URL('../data/entries.json', import.meta.url), 'utf8')));
+  if (!entries.success) errors.push(`data/entries.json: ${entries.error.issues[0].message}`);
   if (errors.length) { console.error(errors.join('\n')); process.exit(1); }
   console.log(`OK: ${skills.length} skills, ${daily.length} daily hunts, ${usecases.length} use cases, ${tools.length} tools`);
 }

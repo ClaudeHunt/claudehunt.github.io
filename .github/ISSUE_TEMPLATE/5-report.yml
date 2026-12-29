@@ -1,0 +1,27 @@
+name: Did a skill work for you?
+description: Takes 30 seconds. Your result shows up on the site by itself.
+title: 'Report: '
+labels: [report]
+body:
+  - type: input
+    id: skill
+    attributes: { label: Skill, description: The last part of its address on ClaudeHunt., placeholder: hyperframes }
+    validations: { required: true }
+  - type: dropdown
+    id: result
+    attributes: { label: How did it go?, options: [It worked, It partly worked, It did not work] }
+    validations: { required: true }
+  - type: dropdown
+    id: place
+    attributes: { label: Where did you use it?, options: [Claude app, Claude Code, Another tool] }
+    validations: { required: true }
+  - type: textarea
+    id: notes
+    attributes: { label: What happened?, description: Optional. What you asked for and what you got. This stays in the GitHub issue and is linked from the site. }
+  - type: checkboxes
+    id: honest
+    attributes:
+      label: Before you send
+      options:
+        - { label: I used this skill myself and I did not make it, required: true }
+        - { label: I agree that my GitHub name and result are shown on ClaudeHunt, required: true }

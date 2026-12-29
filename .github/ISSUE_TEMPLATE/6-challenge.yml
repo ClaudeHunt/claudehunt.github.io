@@ -1,0 +1,24 @@
+name: Enter this week's challenge
+description: Show what you made with Claude. People vote with a thumbs up.
+title: 'Challenge: '
+labels: [challenge]
+body:
+  - type: input
+    id: name
+    attributes: { label: Name of your entry, placeholder: A one-minute history of my street }
+    validations: { required: true }
+  - type: input
+    id: link
+    attributes: { label: Link to see it, description: A public page. No shortened links., placeholder: 'https://' }
+    validations: { required: true }
+  - type: textarea
+    id: how
+    attributes: { label: How did you make it?, description: 'The prompt, the skills and what went wrong. This is what others learn from.' }
+    validations: { required: true }
+  - type: checkboxes
+    id: honest
+    attributes:
+      label: Before you send
+      options:
+        - { label: I made this and I have the right to share it, required: true }
+        - { label: I agree that my GitHub name and entry are shown on ClaudeHunt, required: true }

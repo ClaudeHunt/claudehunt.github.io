@@ -2,16 +2,16 @@
 import Page from '../../layouts/Page.astro';
 import Icon from '../../components/Icon.astro';
 import SkillRow from '../../components/SkillRow.astro';
-import { CATEGORIES, skills } from '../../lib/data.js';
+import { CATEGORIES, skills, hasRise } from '../../lib/data.js';
 ---
 <Page title="Claude skills, ranked and scanned" description={`${skills.length} Claude skills with a short review, a security scan and the install command.`}>
   <div class="wrap page">
     <h1>Claude skills, ranked</h1>
-    <p class="intro">Skills teach Claude how to do a job well. Each one has a first-look review and shows the result of its security scan. <a href="/about/">How we check</a></p>
+    <p class="intro">Skills teach Claude how to do a job well. Each one has a first-look review and shows the result of its security scan. <a href="/about/">How we check</a>. Want several that work together? <a href="/setups/">See setups</a>.</p>
     <form class="filters" role="search" onsubmit="return false">
       <div class="search"><Icon name="search" /><label class="sr" for="skill-q">Search skills</label><input id="skill-q" type="search" name="q" placeholder="Search skills" autocomplete="off" /></div>
       <label>Security scan <select name="status"><option value="">Any result</option><option value="clear">No known issues found</option><option value="caution">Has matches to read</option></select></label>
-      <label>Sort by <select name="sort"><option value="rank">Rank</option><option value="stars">GitHub stars</option><option value="pushed">Last update</option></select></label>
+      <label>Sort by <select name="sort"><option value="rank">Rank</option><option value="reports">Worked for most people</option>{hasRise && <option value="rise">Rising this week</option>}<option value="stars">GitHub stars</option><option value="pushed">Last update</option></select></label>
       <label>Special tag <select name="tag"><option value="">Any</option><option value="winner">Hackathon winner</option><option value="anthropic">Made by Anthropic</option><option value="listed">In the official plugin list</option></select></label>
       <fieldset class="chips"><legend class="sr">Category</legend>
         {[['', 'All', skills.length], ...Object.entries(CATEGORIES).map(([k, v]) => [k, v, skills.filter((r) => r.skill.category === k).length])].map(([k, v, n]) => (
@@ -47,7 +47,7 @@ import { CATEGORIES, skills } from '../../lib/data.js';
         r.hidden = !(words.every((w) => d.text!.includes(w)) && (!f.tag || d.tag!.split(' ').includes(f.tag)) && (!f.category || d.category === f.category) && (!f.status || f.status.split(' ').includes(d.status!)));
         if (!r.hidden) n++;
       }
-      const by = { rank: (a: HTMLElement, b: HTMLElement) => +a.dataset.rank! - +b.dataset.rank!, stars: (a: HTMLElement, b: HTMLElement) => +b.dataset.stars! - +a.dataset.stars!, pushed: (a: HTMLElement, b: HTMLElement) => b.dataset.pushed!.localeCompare(a.dataset.pushed!) };
+      const by = { rank: (a: HTMLElement, b: HTMLElement) => +a.dataset.rank! - +b.dataset.rank!, stars: (a: HTMLElement, b: HTMLElement) => +b.dataset.stars! - +a.dataset.stars!, reports: (a: HTMLElement, b: HTMLElement) => +b.dataset.reports! - +a.dataset.reports!, rise: (a: HTMLElement, b: HTMLElement) => +b.dataset.rise! - +a.dataset.rise!, pushed: (a: HTMLElement, b: HTMLElement) => b.dataset.pushed!.localeCompare(a.dataset.pushed!) };
       const sorted = [...rows].sort(by[f.sort as keyof typeof by] ?? by.rank);
       list.className = `skills view-${view}`; document.querySelector<HTMLElement>('[data-scroll]')!.dataset.scroll = view;
       for (const b of views) b.setAttribute('aria-pressed', String(b.dataset.view === view));

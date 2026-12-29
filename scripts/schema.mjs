@@ -17,6 +17,9 @@ export const TOOLS = {
   helper: { places: 'Use Claude where you already work', sessions: 'Run and follow several sessions', insight: 'See what Claude did and used', find: 'Places to find more', build: 'Build your own MCP server' },
   winner: { 'opus-4-7': 'Built with Opus 4.7, April 2026', 'opus-4-6': 'Built with Opus 4.6, February 2026' },
 };
+/** Answers in the report form. The wording must match .github/ISSUE_TEMPLATE/5-report.yml. */
+export const RESULTS = { worked: 'It worked', partly: 'It partly worked', failed: 'It did not work' };
+export const PLACES = { app: 'Claude app', code: 'Claude Code', other: 'Another tool' };
 export const TYPES = ['news', 'project', 'skill', 'video', 'guide'];
 
 const slug = z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/);
@@ -121,3 +124,28 @@ export const UseCase = z.strictObject({
   source: https.optional(),
   addedBy: handle,
 });
+
+/** What people say about a skill. Written by scripts/community.mjs from GitHub issues, in data/reports. */
+export const Reports = z.strictObject({
+  slug,
+  reports: z.array(z.strictObject({ by: handle, result: z.enum(Object.keys(RESULTS)), place: z.enum(Object.keys(PLACES)), date: day, issue: z.number().int().positive() })).min(1),
+});
+
+/** Accepted challenge entries, in data/entries.json. */
+export const Entries = z.array(z.strictObject({ issue: z.number().int().positive(), by: handle, title: z.string().min(3).max(90), url: https, date: day, votes: z.number().int().min(0) }));
+
+/** One file a day, in data/history: slug to [rank, stars]. */
+export const History = z.strictObject({ date: day, skills: z.record(slug, z.tuple([z.number().int().positive(), z.number().int().min(0)])) });
+
+/** Skills and tools that work well together. Written by people, in data/setups. */
+export const Setup = z.strictObject({
+  slug,
+  title: z.string().min(5).max(70),
+  forWho: z.string().min(5).max(90),
+  why: z.string().min(40).max(320),
+  skills: z.array(slug).max(6).default([]),
+  tools: z.array(slug).max(6).default([]),
+  prompt: z.string().min(40).max(1200),
+  added: day,
+  addedBy: handle,
+}).refine((s) => s.skills.length + s.tools.length >= 2, 'a setup needs at least two parts');

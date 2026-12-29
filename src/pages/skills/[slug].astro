@@ -1,9 +1,14 @@
 ---
 import Page from '../../layouts/Page.astro';
+import site from '../../../site.config.mjs';
 import Icon from '../../components/Icon.astro';
-import { CATEGORIES, compact, longDate, plural, SCAN, statusOf, skills, usecases } from '../../lib/data.js';
+import { CATEGORIES, compact, longDate, plural, PLACES, SCAN, crowd, history, reportLink, statusOf, skills, usecases } from '../../lib/data.js';
 export const getStaticPaths = () => skills.map((row) => ({ params: { slug: row.skill.slug }, props: { row } }));
-const { skill, facts, score, rank } = Astro.props.row;
+const { skill, facts, score, rank, reports } = Astro.props.row;
+const c = crowd(reports);
+const days = history.filter((h) => h.skills[skill.slug]).slice(-90);
+const line = days.map((h, i) => `${(i / Math.max(1, days.length - 1)) * 300},${6 + ((h.skills[skill.slug][0] - 1) / Math.max(1, skills.length - 1)) * 68}`).join(' ');
+const badge = `[![${skill.name} on ${site.name}](${site.url}/badge/${skill.slug}.svg)](${site.url}/skills/${skill.slug}/)`;
 const scan = facts?.scan, status = statusOf(Astro.props.row), info = SCAN[status];
 const used = usecases.filter((u) => u.skills.includes(skill.slug));
 const gh = `https://github.com/${skill.repo}`;
@@ -21,6 +26,15 @@ const gh = `https://github.com/${skill.repo}`;
         <h2>First look</h2><p>{skill.review}</p>
         <h2>Good for</h2><p>{skill.bestFor}</p>
         {skill.watchOut && <><h2>Watch out</h2><p>{skill.watchOut}</p></>}
+        <section class="crowd" id="reports">
+          <h2>{c.total ? `Worked for ${c.worked} of ${plural(c.total, 'person', 'people')}` : 'Did it work for you?'}</h2>
+          {c.total > 0
+            ? <><div class="crowd-bar" role="img" aria-label={`${c.worked} worked, ${c.partly} partly worked, ${c.failed} did not work`}>{[['worked', c.worked], ['partly', c.partly], ['failed', c.failed]].filter(([, n]) => n).map(([k, n]) => <span class={k} style={`flex:${n}`}>{n}</span>)}</div>
+              <ul class="plain">{[...reports].reverse().slice(0, 8).map((r) => <li><a href={`/hunters/${r.by}/`}>{r.by}</a>: {{ worked: 'it worked', partly: 'it partly worked', failed: 'it did not work' }[r.result]} in {PLACES[r.place]} (<a href={`https://github.com/${site.repo}/issues/${r.issue}`}>details</a>)</li>)}</ul></>
+            : <p>No one has reported on this skill yet. Yours would be the first result people see here.</p>}
+          <p><a class="button light" href={reportLink(skill)}>Tell us how it went</a></p>
+          <p class="small">Takes 30 seconds with a GitHub account, and earns you 5 points. Makers cannot report on their own skill.</p>
+        </section>
         <h2>Install</h2>
         {skill.install
           ? <><p>From the project's own instructions. Read the scan result first.</p><div class="copy code"><pre tabindex="0">{skill.install}</pre><button class="button light" type="button" data-copy>Copy</button></div></>
@@ -46,7 +60,9 @@ const gh = `https://github.com/${skill.repo}`;
             <dt>Originality</dt><dd>{skill.handsOn ? `${skill.handsOn.originality} of 10` : 'Not tested yet'}</dd>
           </dl>
           <p class="small">Rank {rank} of {skills.length}</p>
+          {days.length > 1 && <figure class="trend"><svg viewBox="0 0 300 80" role="img" aria-label={`Rank went from ${days[0].skills[skill.slug][0]} to ${days.at(-1).skills[skill.slug][0]}`}><polyline points={line} /></svg><figcaption>Rank since {longDate(days[0].date)}</figcaption></figure>}
         </section>
+        <details class="panel badge-box"><summary>Is this your project? Show its rank</summary><p><img src={`/badge/${skill.slug}.svg`} alt={`${site.name} rank ${rank}`} height="28" loading="lazy" /></p><p>Paste this into your README. The number updates by itself.</p><div class="copy"><pre tabindex="0">{badge}</pre><button class="button" type="button" data-copy>Copy</button></div></details>
         {facts && <section class="panel"><dl>
           <dt>Source</dt><dd><a href={gh} rel="noopener">{skill.repo}</a></dd>
           <dt>GitHub stars</dt><dd>{facts.stars.toLocaleString('en')}</dd>

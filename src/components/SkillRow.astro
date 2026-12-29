@@ -3,10 +3,11 @@ import { SCENES } from '../lib/art.js';
 import { CATEGORIES, SCAN, compact, longDate, statusOf } from '../lib/data.js';
 import Icon from './Icon.astro';
 const { row, full = false } = Astro.props;
-const { skill, facts, score, rank } = row;
+const { skill, facts, score, rank, reports, rise } = row;
+const worked = reports.filter((r) => r.result === 'worked').length;
 const status = statusOf(row);
 ---
-<li class="skill" data-tag={skill.tags?.map((t) => t.kind).join(' ') ?? ''} data-category={skill.category} data-status={status} data-rank={rank} data-stars={facts?.stars ?? 0} data-pushed={facts?.pushed ?? ''}
+<li class="skill" data-tag={skill.tags?.map((t) => t.kind).join(' ') ?? ''} data-category={skill.category} data-status={status} data-rank={rank} data-reports={worked * 1000 + reports.length} data-rise={rise} data-stars={facts?.stars ?? 0} data-pushed={facts?.pushed ?? ''}
   data-text={`${skill.name} ${skill.repo} ${skill.bestFor} ${skill.review} ${CATEGORIES[skill.category]} ${skill.tags?.map((t) => t.label).join(' ') ?? ''}`.toLowerCase()}>
   {full && <svg class={`scene ${skill.category}`} viewBox="0 0 320 180" aria-hidden="true" set:html={SCENES[skill.category]} />}
   <span class={`rank ${skill.category}`}><span class="sr">Rank </span>{rank}</span>
@@ -19,5 +20,6 @@ const status = statusOf(row);
   <span class={`scan ${status}`}>{SCAN[status].label}</span>
   <span class="stars" title="GitHub stars"><Icon name="star" />{compact(facts?.stars ?? 0)}<span class="sr"> GitHub stars</span></span>
   {full && <><span class="cell topic">{CATEGORIES[skill.category]}</span><span class="cell">{facts?.license ?? 'Check'}</span><span class="cell">{facts ? longDate(facts.pushed) : ''}</span></>}
+  {reports.length > 0 && <span class="tested">Worked for {worked} of {reports.length} {reports.length === 1 ? 'person' : 'people'}</span>}
   {score.total !== null && <span class="tested">Tested: {score.total} of 100</span>}
 </li>

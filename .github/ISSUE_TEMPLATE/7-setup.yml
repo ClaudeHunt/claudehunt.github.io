@@ -1,0 +1,20 @@
+name: Share your Claude setup
+description: The skills and tools you use together, and why
+title: 'Setup: '
+labels: [setup]
+body:
+  - type: input
+    id: link
+    attributes: { label: Link to your setup, description: Build it at claudehunt.github.io/setups and copy the link. }
+    validations: { required: true }
+  - type: input
+    id: who
+    attributes: { label: Who is it for?, placeholder: Teachers who make their own worksheets }
+    validations: { required: true }
+  - type: textarea
+    id: why
+    attributes: { label: Why do these work well together? }
+    validations: { required: true }
+  - type: textarea
+    id: prompt
+    attributes: { label: A first prompt to try with it }
