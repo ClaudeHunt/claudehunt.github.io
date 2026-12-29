@@ -2,10 +2,70 @@
   "slug": "superpowers",
   "refreshed": "2026-12-29",
   "description": "An agentic skills framework & software development methodology that works.",
-  "stars": 345151,
+  "stars": 345152,
   "license": "MIT",
   "pushed": "2026-12-25",
   "readmeLength": 14874,
   "readmeHasInstall": true,
-  "archived": false
+  "archived": false,
+  "scan": {
+    "tool": "SkillSpector 2.14.0",
+    "date": "2026-12-29",
+    "commit": "522986dabe61efd8bee711a6ffe30df679cf6195",
+    "skillsFound": 15,
+    "skillsScanned": 10,
+    "skillsFlagged": 8,
+    "rules": [
+      {
+        "id": "RA1",
+        "title": "Self-Modification",
+        "severity": "high",
+        "count": 9
+      },
+      {
+        "id": "RA2",
+        "title": "Session Persistence",
+        "severity": "medium",
+        "count": 7
+      },
+      {
+        "id": "AS1",
+        "title": "Agent Config Directory Access",
+        "severity": "high",
+        "count": 4
+      },
+      {
+        "id": "AS3",
+        "title": "Skill Enumeration",
+        "severity": "medium",
+        "count": 4
+      },
+      {
+        "id": "EA2",
+        "title": "Autonomous Decision Making",
+        "severity": "medium",
+        "count": 4
+      },
+      {
+        "id": "TM1",
+        "title": "Tool Parameter Abuse",
+        "severity": "high",
+        "count": 2
+      },
+      {
+        "id": "PE3",
+        "title": "Credential Access",
+        "severity": "high",
+        "count": 2
+      },
+      {
+        "id": "MP2",
+        "title": "Context Window Stuffing",
+        "severity": "medium",
+        "count": 1
+      }
+    ],
+    "status": "caution",
+    "note": "Scanned 10 of 15 skills in this collection."
+  }
 }

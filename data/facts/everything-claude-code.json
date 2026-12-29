@@ -2,10 +2,70 @@
   "slug": "everything-claude-code",
   "refreshed": "2026-12-29",
   "description": "The agent harness performance optimization system. Skills, instincts, memory, security, and research-first development for Claude Code, Codex, Opencode, Cursor and beyond.",
-  "stars": 331180,
+  "stars": 331184,
   "license": "MIT",
   "pushed": "2026-12-29",
   "readmeLength": 120620,
   "readmeHasInstall": true,
-  "archived": false
+  "archived": false,
+  "scan": {
+    "tool": "SkillSpector 2.14.0",
+    "date": "2026-12-29",
+    "commit": "b5aa19e15c8fd370319ea22f8d1104d42aa0af34",
+    "skillsFound": 332,
+    "skillsScanned": 10,
+    "skillsFlagged": 7,
+    "rules": [
+      {
+        "id": "E1",
+        "title": "External Transmission",
+        "severity": "medium",
+        "count": 9
+      },
+      {
+        "id": "RA2",
+        "title": "Session Persistence",
+        "severity": "medium",
+        "count": 3
+      },
+      {
+        "id": "EA2",
+        "title": "Autonomous Decision Making",
+        "severity": "medium",
+        "count": 2
+      },
+      {
+        "id": "PE3",
+        "title": "Credential Access",
+        "severity": "high",
+        "count": 2
+      },
+      {
+        "id": "LP1",
+        "title": "Code capability 'env' detected in scripts/ws_listener.py but not covered by decl",
+        "severity": "high",
+        "count": 2
+      },
+      {
+        "id": "MP3",
+        "title": "Memory Manipulation",
+        "severity": "high",
+        "count": 1
+      },
+      {
+        "id": "AS1",
+        "title": "Agent Config Directory Access",
+        "severity": "high",
+        "count": 1
+      },
+      {
+        "id": "RP1",
+        "title": "MCP server referenced without pinned version: 'npx remotion'.",
+        "severity": "medium",
+        "count": 1
+      }
+    ],
+    "status": "caution",
+    "note": "Scanned 10 of 332 skills in this collection."
+  }
 }
