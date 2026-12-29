@@ -9,7 +9,7 @@ permissions:
 jobs:
   refresh:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 180
     env:
       GH_TOKEN: ${{ github.token }}
     steps:
@@ -23,6 +23,7 @@ jobs:
       - run: npm run refresh -- --scan
         env:
           GITHUB_TOKEN: ${{ github.token }}
+          SCAN_PARALLEL: '4'
       - run: npm run validate
       - name: Save and publish changes
         run: |
