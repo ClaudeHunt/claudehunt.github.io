@@ -8,5 +8,12 @@
   "watchOut": "There is no single licence for the whole repository. Check the one inside each skill folder.",
   "install": "/plugin marketplace add anthropics/skills\n/plugin install document-skills@anthropic-agent-skills",
   "added": "2026-12-28",
-  "addedBy": "Anjan50"
+  "addedBy": "Anjan50",
+  "tags": [
+    {
+      "label": "Made by Anthropic",
+      "source": "https://github.com/anthropics/skills",
+      "kind": "anthropic"
+    }
+  ]
 }

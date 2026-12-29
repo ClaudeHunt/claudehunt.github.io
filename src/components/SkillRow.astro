@@ -1,18 +1,23 @@
 ---
-import { CATEGORIES, SCAN, compact, statusOf } from '../lib/data.js';
+import { SCENES } from '../lib/art.js';
+import { CATEGORIES, SCAN, compact, longDate, statusOf } from '../lib/data.js';
 import Icon from './Icon.astro';
-const { row } = Astro.props;
+const { row, full = false } = Astro.props;
 const { skill, facts, score, rank } = row;
 const status = statusOf(row);
 ---
-<li class="skill" data-category={skill.category} data-status={status} data-rank={rank} data-stars={facts?.stars ?? 0} data-pushed={facts?.pushed ?? ''}
-  data-text={`${skill.name} ${skill.repo} ${skill.bestFor} ${skill.review} ${CATEGORIES[skill.category]}`.toLowerCase()}>
+<li class="skill" data-tag={skill.tags?.map((t) => t.kind).join(' ') ?? ''} data-category={skill.category} data-status={status} data-rank={rank} data-stars={facts?.stars ?? 0} data-pushed={facts?.pushed ?? ''}
+  data-text={`${skill.name} ${skill.repo} ${skill.bestFor} ${skill.review} ${CATEGORIES[skill.category]} ${skill.tags?.map((t) => t.label).join(' ') ?? ''}`.toLowerCase()}>
+  {full && <svg class={`scene ${skill.category}`} viewBox="0 0 320 180" aria-hidden="true" set:html={SCENES[skill.category]} />}
   <span class={`rank ${skill.category}`}><span class="sr">Rank </span>{rank}</span>
   <div class="what">
     <h3><a class="cover" href={`/skills/${skill.slug}/`}>{skill.name}</a></h3>
     <p>{skill.bestFor}</p>
+    {full && <p class="review">{skill.review}</p>}
+    {skill.tags && <p class="tags">{skill.tags.map((t) => <span class={`tag ${t.kind}`}>{t.kind === 'winner' && <Icon name="trophy" />}{t.label}</span>)}</p>}
   </div>
   <span class={`scan ${status}`}>{SCAN[status].label}</span>
   <span class="stars" title="GitHub stars"><Icon name="star" />{compact(facts?.stars ?? 0)}<span class="sr"> GitHub stars</span></span>
+  {full && <><span class="cell topic">{CATEGORIES[skill.category]}</span><span class="cell">{facts?.license ?? 'Check'}</span><span class="cell">{facts ? longDate(facts.pushed) : ''}</span></>}
   {score.total !== null && <span class="tested">Tested: {score.total} of 100</span>}
 </li>

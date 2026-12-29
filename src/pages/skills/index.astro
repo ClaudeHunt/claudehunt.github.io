@@ -12,14 +12,19 @@ import { CATEGORIES, skills } from '../../lib/data.js';
       <div class="search"><Icon name="search" /><label class="sr" for="skill-q">Search skills</label><input id="skill-q" type="search" name="q" placeholder="Search skills" autocomplete="off" /></div>
       <label>Security scan <select name="status"><option value="">Any result</option><option value="clear">No known issues found</option><option value="caution">Has matches to read</option></select></label>
       <label>Sort by <select name="sort"><option value="rank">Rank</option><option value="stars">GitHub stars</option><option value="pushed">Last update</option></select></label>
+      <label>Special tag <select name="tag"><option value="">Any</option><option value="winner">Hackathon winner</option><option value="anthropic">Made by Anthropic</option><option value="listed">In the official plugin list</option></select></label>
       <fieldset class="chips"><legend class="sr">Category</legend>
         {[['', 'All', skills.length], ...Object.entries(CATEGORIES).map(([k, v]) => [k, v, skills.filter((r) => r.skill.category === k).length])].map(([k, v, n]) => (
           <label><input class="sr" type="radio" name="category" value={k} checked={k === ''} /><span>{v} {n}</span></label>
         ))}
       </fieldset>
     </form>
-    <p class="count" role="status" data-count>{skills.length} skills</p>
-    <ul class="skills" data-list>{skills.map((row) => <SkillRow row={row} />)}</ul>
+    <div class="bar"><p class="count" role="status" data-count>{skills.length} skills</p>
+      <fieldset class="views"><legend class="sr">View</legend>{[['list', 'List'], ['cards', 'Cards'], ['table', 'Table'], ['topics', 'By topic']].map(([v, name]) => <button type="button" data-view={v} aria-pressed={String(v === 'list')}><Icon name={v} />{name}</button>)}</fieldset></div>
+    <div class="scroll" data-scroll>
+    <div class="columns" aria-hidden="true"><span>Rank</span><span>Skill</span><span>Security scan</span><span>Stars</span><span>Topic</span><span>Licence</span><span>Last update</span></div>
+    <ul class="skills" data-list>{skills.map((row) => <SkillRow row={row} full />)}</ul>
+    </div>
     <p class="empty" hidden>No skill matches. Try a shorter word, or choose “All”.</p>
   </div>
   <script>
@@ -28,22 +33,36 @@ import { CATEGORIES, skills } from '../../lib/data.js';
     const rows = [...list.querySelectorAll<HTMLElement>('.skill')];
     const params = new URLSearchParams(location.search);
     for (const [k, v] of params) { const el = form.elements.namedItem(k) as any; if (el) el.value = v; } // also works for the radio group
+    const views = [...document.querySelectorAll<HTMLButtonElement>('[data-view]')];
+    const remember = (v?: string) => { try { if (v) localStorage.setItem('skills-view', v); return localStorage.getItem('skills-view'); } catch { return null; } };
+    const known = (v: string | null) => (views.some((b) => b.dataset.view === v) ? v! : null);
+    let view = known(params.get('view')) ?? known(remember()) ?? 'list';
+    const titles = Object.fromEntries([...document.querySelectorAll<HTMLInputElement>('[name=category]')].filter((i) => i.value).map((i) => [i.value, i.nextElementSibling!.textContent!.replace(/ \d+$/, '')]));
     const apply = () => {
       const f = Object.fromEntries(new FormData(form)) as Record<string, string>;
       const words = f.q.toLowerCase().split(/\s+/).filter(Boolean);
       let n = 0;
       for (const r of rows) {
         const d = r.dataset;
-        r.hidden = !(words.every((w) => d.text!.includes(w)) && (!f.category || d.category === f.category) && (!f.status || f.status.split(' ').includes(d.status!)));
+        r.hidden = !(words.every((w) => d.text!.includes(w)) && (!f.tag || d.tag!.split(' ').includes(f.tag)) && (!f.category || d.category === f.category) && (!f.status || f.status.split(' ').includes(d.status!)));
         if (!r.hidden) n++;
       }
       const by = { rank: (a: HTMLElement, b: HTMLElement) => +a.dataset.rank! - +b.dataset.rank!, stars: (a: HTMLElement, b: HTMLElement) => +b.dataset.stars! - +a.dataset.stars!, pushed: (a: HTMLElement, b: HTMLElement) => b.dataset.pushed!.localeCompare(a.dataset.pushed!) };
-      list.append(...[...rows].sort(by[f.sort as keyof typeof by] ?? by.rank));
+      const sorted = [...rows].sort(by[f.sort as keyof typeof by] ?? by.rank);
+      list.className = `skills view-${view}`; document.querySelector<HTMLElement>('[data-scroll]')!.dataset.scroll = view;
+      for (const b of views) b.setAttribute('aria-pressed', String(b.dataset.view === view));
+      list.replaceChildren(...(view !== 'topics' ? sorted : Object.entries(titles).flatMap(([key, name]) => {
+        const group = sorted.filter((r) => r.dataset.category === key && !r.hidden);
+        if (!group.length) return [];
+        const head = document.createElement('li'); head.className = 'topic-head'; const h = document.createElement('h2'); h.textContent = name; head.append(h);
+        return [head, ...group];
+      })));
       document.querySelector('[data-count]')!.textContent = `${n} ${n === 1 ? 'skill' : 'skills'}`;
       document.querySelector<HTMLElement>('.empty')!.hidden = n > 0;
-      const q = new URLSearchParams(Object.entries(f).filter(([k, v]) => v && !(k === 'sort' && v === 'rank')));
+      const q = new URLSearchParams([...Object.entries(f), ['view', view === 'list' ? '' : view]].filter(([k, v]) => v && !(k === 'sort' && v === 'rank')));
       history.replaceState(null, '', q.size ? `?${q}` : location.pathname);
     };
+    for (const b of views) b.addEventListener('click', () => { view = b.dataset.view!; remember(view); apply(); });
     form.addEventListener('input', apply);
     apply();
   </script>

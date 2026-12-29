@@ -8,5 +8,12 @@
   "watchOut": "It is a full framework rather than one small skill, so expect a longer setup.",
   "install": "npx skills add heygen-com/hyperframes",
   "added": "2026-12-28",
-  "addedBy": "Anjan50"
+  "addedBy": "Anjan50",
+  "tags": [
+    {
+      "label": "In Anthropic’s official plugin list",
+      "source": "https://github.com/anthropics/claude-plugins-official/blob/main/.claude-plugin/marketplace.json",
+      "kind": "listed"
+    }
+  ]
 }

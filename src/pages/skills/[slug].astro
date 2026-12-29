@@ -13,7 +13,7 @@ const gh = `https://github.com/${skill.repo}`;
     <p class="crumb"><a href="/skills/">Skills</a> <span aria-hidden="true">/</span> <a href={`/skills/?category=${skill.category}`}>{CATEGORIES[skill.category]}</a></p>
     <header class="skill-head">
       <span class={`rank ${skill.category}`}><span class="sr">Rank </span>{rank}</span>
-      <div><h1>{skill.name}</h1><p class="meta"><span class={`scan ${status}`}>{info.label}</span>{facts && <span class="stars"><Icon name="star" />{compact(facts.stars)}<span class="sr"> GitHub stars</span></span>}</p></div>
+      <div><h1>{skill.name}</h1><p class="meta"><span class={`scan ${status}`}>{info.label}</span>{facts && <span class="stars"><Icon name="star" />{compact(facts.stars)}<span class="sr"> GitHub stars</span></span>}</p>{skill.tags && <p class="tags">{skill.tags.map((t) => <a class={`tag ${t.kind}`} href={t.source} rel="noopener">{t.kind === 'winner' && <Icon name="trophy" />}{t.label}</a>)}</p>}</div>
       <a class="button" href={gh} rel="noopener">Open on GitHub</a>
     </header>
     <div class="cols">

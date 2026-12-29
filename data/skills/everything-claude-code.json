@@ -1,0 +1,19 @@
+{
+  "slug": "everything-claude-code",
+  "name": "Everything Claude Code (ECC)",
+  "repo": "affaan-m/ECC",
+  "category": "coding",
+  "review": "A very large collection of skills, subagents, hooks and rules for Claude Code and other coding tools. Best used as a library: read how it is done and take the parts that fit your project.",
+  "bestFor": "Learning from a complete Claude Code setup",
+  "watchOut": "Installing all of it adds a lot for Claude to read. Pick single parts. The prize was for another project, zenith.chat, and is reported by the maker.",
+  "install": "npx ecc-universal@2.2.3 setup",
+  "tags": [
+    {
+      "label": "Maker won an Anthropic hackathon",
+      "source": "https://github.com/affaan-m/ECC#readme",
+      "kind": "winner"
+    }
+  ],
+  "added": "2026-12-28",
+  "addedBy": "Anjan50"
+}
