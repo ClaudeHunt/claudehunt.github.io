@@ -10,7 +10,7 @@ The best things people make with Claude, hunted daily: 10 to 15 finds a day, plu
 
 | Part | Where |
 |---|---|
-| Daily finds | `data/daily`, chosen by people from an automatic shortlist |
+| Daily finds | `data/daily`, chosen with Claude’s help from an automatic shortlist |
 | Skills and reviews | `data/skills` |
 | Stars, licences and scan results | `data/facts`, written by scripts every week |
 | Use cases | `data/usecases` |
@@ -30,7 +30,11 @@ npm install
 npm run dev
 ```
 
-To rename the project or change its address, edit `site.config.mjs`, this file and `public/favicon.svg`.
+To rename the project or change its address, edit `site.config.mjs` and this file, then run `npm run brand` to remake the logo files and share image.
+
+## Design
+
+The logo and illustrations were drawn for this project (`src/lib/logo.js` and `src/lib/art.js`). The fonts are Source Serif 4 and Hanken Grotesk, both under the SIL Open Font License. No artwork, fonts or logos from Anthropic are used.
 
 ## Licence
 
