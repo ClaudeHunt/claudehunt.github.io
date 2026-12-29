@@ -1,0 +1,99 @@
+{
+  "date": "2026-12-29",
+  "items": [
+    {
+      "title": "How to give Opus 5.6 bigger jobs without endless checking",
+      "url": "https://claude.dev/blog/getting-the-most-out-of-opus-5-6/",
+      "type": "guide",
+      "source": "claude.dev",
+      "why": "Addy Osmani of Anthropic shows the same prompts on Opus 5.5 and 5.6, then gives simple habits: hand over the whole problem, attach the drawing, and say how much testing you want. The results are Anthropic's own tests."
+    },
+    {
+      "title": "Did the hidden device check run on your computer?",
+      "url": "https://github.com/LayoutXML/Umber-Finch-check",
+      "type": "project",
+      "source": "GitHub",
+      "why": "A small script that looks through Claude Desktop's own logs for signs of the fraud test Anthropic has now removed. The author says it only reads files and stays offline, and that finding nothing is not proof. Read the code before you run it.",
+      "discussion": "https://news.ycombinator.com/item?id=51093851"
+    },
+    {
+      "title": "Building on the API? JSON output is no longer guaranteed",
+      "url": "https://claude.com/changelog/structured-outputs-v2",
+      "type": "news",
+      "source": "Claude changelog",
+      "why": "On Opus 5.6 and Sonnet 5.6, a reply may not match the schema you asked for. Anthropic calls it a breaking change and adds a new stop reason to watch for, so update your app before you switch models."
+    },
+    {
+      "title": "Research your Brazilian family history by talking to Claude",
+      "url": "https://github.com/jotage0410/genealogia-brasil",
+      "type": "project",
+      "source": "GitHub",
+      "why": "Send Claude the link and it starts by asking about your grandparents. Behind it are more than 130 ways to search, lists of archives and guides to old handwriting. It is in Portuguese, and the guides also work without AI."
+    },
+    {
+      "title": "Find out why your game feels off",
+      "url": "https://github.com/ndragun92/gamedev-craft",
+      "type": "skill",
+      "source": "GitHub",
+      "why": "Twenty skills on things like missed jumps, unreadable attacks and stutters, written by someone who learned them while building their own games. Start with the audit: it lists what blocks players first and can leave your project unchanged."
+    },
+    {
+      "title": "Check a repository before you open it",
+      "url": "https://github.com/abdelrahmanwesamgad/agentaudit",
+      "type": "project",
+      "source": "GitHub",
+      "why": "A downloaded project can bring hidden tasks, hooks and agent permissions with it. This tool reads those files and explains what they would do. The author says it never runs anything and never goes online."
+    },
+    {
+      "title": "What Claude 3D Builds really gives you",
+      "url": "https://compilecad.com/claude-3d-builds",
+      "type": "guide",
+      "source": "CompileCAD",
+      "why": "A careful look at the files, exports and limits of Claude's new design tool. The main lesson is that its stress test is a rough estimate, not engineering proof. CompileCAD makes its own CAD tool, so keep that in mind.",
+      "discussion": "https://news.ycombinator.com/item?id=51023248"
+    },
+    {
+      "title": "Describe an object, then 3D print it",
+      "url": "https://github.com/afterlight-engineering/open-maker",
+      "type": "project",
+      "source": "GitHub",
+      "why": "An open source alternative to Claude's 3D Builds that runs on your own computer with Claude Code and other agents. Important sizes stay as sliders you can change. It is a beta, and the desktop app is not signed yet."
+    },
+    {
+      "title": "Simon Willison tries Claude 5.6 and questions its limits",
+      "url": "https://simonwillison.net/2026/Dec/21/claude-5-6/",
+      "type": "news",
+      "source": "simonwillison.net",
+      "why": "He turns an airport into a walking robot, draws pelicans at every effort level and shares the results. He also criticises Anthropic's new block on some AI research, so you get the fun and the doubts in one post.",
+      "discussion": "https://news.ycombinator.com/item?id=50999634"
+    },
+    {
+      "title": "Turn phone videos of your face into a moving 3D head",
+      "url": "https://github.com/f/face-3d-skill",
+      "type": "skill",
+      "source": "GitHub",
+      "why": "Two clips are enough to start, and it lists the parts it had to guess. There is a live example to turn and play with. A 3D head is as private as a photo, so only make your own or that of someone who agreed."
+    },
+    {
+      "title": "Your Claude projects can now message each other",
+      "url": "https://claude.com/changelog/projects-can-message-each-other",
+      "type": "news",
+      "source": "Claude changelog",
+      "why": "Useful if you keep related work in separate projects. Claude asks before the first message, and you can turn it off for any project. It is in beta on Pro, Max and Ultra plans."
+    },
+    {
+      "title": "Websites that let visitors walk into your shop",
+      "url": "https://github.com/Motionsites-AI/walk-in-skill",
+      "type": "skill",
+      "source": "GitHub",
+      "why": "Scroll and you move through a bakery, a gym or a barbershop. You can copy one of seven finished sites or have Claude build one for your place. It is free and open source, and also promotes MotionSites' library of prompts and templates."
+    },
+    {
+      "title": "A tiny Clawd that acts out what Claude is doing",
+      "url": "https://github.com/samyin999/busy-clawd",
+      "type": "project",
+      "source": "GitHub",
+      "why": "It stands on Claude Code's message box, shows edits and commands on a little screen, and falls asleep when nothing happens. Mostly for fun, but it also shows at a glance when helpers are running. Fan-made, not from Anthropic."
+    }
+  ]
+}
