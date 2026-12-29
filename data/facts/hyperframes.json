@@ -1,0 +1,71 @@
+{
+  "slug": "hyperframes",
+  "refreshed": "2026-12-29",
+  "description": "Open-source AI video editor: edit your footage, create and remake any video with Claude Code, Codex or HyperFrames Studio app. Write HTML, render MP4. By HeyGen.",
+  "stars": 115755,
+  "license": "Apache-2.0",
+  "pushed": "2026-12-29",
+  "readmeLength": 39072,
+  "readmeHasInstall": true,
+  "archived": false,
+  "scan": {
+    "tool": "SkillSpector 2.14.0",
+    "date": "2026-12-29",
+    "commit": "ffe5b0575bdb924da8acb0cea7967397909d2119",
+    "skillsFound": 23,
+    "skillsScanned": 7,
+    "skillsFlagged": 7,
+    "rules": [
+      {
+        "id": "RP1",
+        "title": "MCP server referenced without pinned version: 'npx hyperframes'.",
+        "severity": "medium",
+        "count": 274
+      },
+      {
+        "id": "PE3",
+        "title": "Credential Access",
+        "severity": "high",
+        "count": 3
+      },
+      {
+        "id": "AST4",
+        "title": "subprocess module call",
+        "severity": "medium",
+        "count": 3
+      },
+      {
+        "id": "RA2",
+        "title": "Session Persistence",
+        "severity": "medium",
+        "count": 2
+      },
+      {
+        "id": "P6",
+        "title": "Direct Prompt Extraction",
+        "severity": "high",
+        "count": 1
+      },
+      {
+        "id": "TM1",
+        "title": "Tool Parameter Abuse",
+        "severity": "high",
+        "count": 1
+      },
+      {
+        "id": "EA2",
+        "title": "Autonomous Decision Making",
+        "severity": "medium",
+        "count": 1
+      },
+      {
+        "id": "AR2",
+        "title": "Anti-Refusal Statement",
+        "severity": "high",
+        "count": 1
+      }
+    ],
+    "status": "caution",
+    "note": "Scanned 7 of 23 skills in this collection."
+  }
+}

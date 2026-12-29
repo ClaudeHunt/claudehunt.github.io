@@ -1,0 +1,21 @@
+{
+  "slug": "career-ops",
+  "refreshed": "2026-12-29",
+  "description": "Open-source AI job search agent and job finder with a shared map of who's hiring: millions of job postings from tens of thousands of companies. Scores each job 1-5 against your CV, tailors an ATS-friendly resume and cover letter, preps interviews and tracks applications. You press Submit. Runs locally in Claude Code, Codex and other AI CLIs.",
+  "stars": 91385,
+  "license": "MIT",
+  "pushed": "2026-12-28",
+  "readmeLength": 54056,
+  "readmeHasInstall": true,
+  "archived": false,
+  "scan": {
+    "tool": "SkillSpector 2.14.0",
+    "date": "2026-12-29",
+    "commit": "5570847d9199c67d0a92a4885189b4a288b4b348",
+    "skillsFound": 1,
+    "skillsScanned": 1,
+    "skillsFlagged": 0,
+    "rules": [],
+    "status": "clear"
+  }
+}

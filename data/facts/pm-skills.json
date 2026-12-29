@@ -1,0 +1,29 @@
+{
+  "slug": "pm-skills",
+  "refreshed": "2026-12-29",
+  "description": "PM Skills Marketplace: 100+ agentic skills, commands, and plugins — from discovery to strategy, execution, launch, and growth.",
+  "stars": 29090,
+  "license": "MIT",
+  "pushed": "2026-11-08",
+  "readmeLength": 25918,
+  "readmeHasInstall": true,
+  "archived": false,
+  "scan": {
+    "tool": "SkillSpector 2.14.0",
+    "date": "2026-12-29",
+    "commit": "9af7bfd0bc47fdad43c2eaa7a43cd13918e7aaef",
+    "skillsFound": 72,
+    "skillsScanned": 10,
+    "skillsFlagged": 2,
+    "rules": [
+      {
+        "id": "RP1",
+        "title": "MCP server referenced without pinned version: 'npx skills'.",
+        "severity": "medium",
+        "count": 2
+      }
+    ],
+    "status": "caution",
+    "note": "Scanned 10 of 72 skills in this collection."
+  }
+}

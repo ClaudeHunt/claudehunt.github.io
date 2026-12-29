@@ -1,0 +1,70 @@
+{
+  "slug": "planning-with-files",
+  "refreshed": "2026-12-29",
+  "description": "Planning with Files (PWF) is a Markdown planning skill for AI coding agents. Resume work after a context reset, keep parallel tasks separate and record what was tested. Works with Claude Code, Codex, Cursor, OpenCode, GitHub Copilot, Hermes Agent and Pi.",
+  "stars": 28856,
+  "license": "MIT",
+  "pushed": "2026-12-28",
+  "readmeLength": 128122,
+  "readmeHasInstall": true,
+  "archived": false,
+  "scan": {
+    "tool": "SkillSpector 2.14.0",
+    "date": "2026-12-29",
+    "commit": "649f84280672737ae82a93fbf9228352f22524cf",
+    "skillsFound": 7,
+    "skillsScanned": 7,
+    "skillsFlagged": 6,
+    "rules": [
+      {
+        "id": "P2",
+        "title": "Hidden Instructions",
+        "severity": "high",
+        "count": 24
+      },
+      {
+        "id": "LP1",
+        "title": "Code capability 'env' detected in scripts/gate-stop.sh but not covered by declar",
+        "severity": "high",
+        "count": 12
+      },
+      {
+        "id": "AST4",
+        "title": "subprocess module call",
+        "severity": "medium",
+        "count": 12
+      },
+      {
+        "id": "AST3",
+        "title": "Dynamic import via __import__()",
+        "severity": "medium",
+        "count": 12
+      },
+      {
+        "id": "TM1",
+        "title": "Tool Parameter Abuse",
+        "severity": "high",
+        "count": 7
+      },
+      {
+        "id": "TT5",
+        "title": "Tainted flow: 'sh' from sys.stdin.read (line 1601, user input) → subprocess.run ",
+        "severity": "critical",
+        "count": 6
+      },
+      {
+        "id": "TM2",
+        "title": "Chaining Abuse",
+        "severity": "high",
+        "count": 6
+      },
+      {
+        "id": "E4",
+        "title": "Context Leakage",
+        "severity": "high",
+        "count": 6
+      }
+    ],
+    "status": "caution"
+  }
+}

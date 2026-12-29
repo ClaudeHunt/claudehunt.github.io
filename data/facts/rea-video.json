@@ -1,0 +1,40 @@
+{
+  "slug": "rea-video",
+  "refreshed": "2026-12-29",
+  "description": "Reverse-engineer any video, shot by shot: filmed, AI-generated or coded, and how to remake it. Breakdowns in the open VIDEO.md format. 逆向一切视频，逐个镜头看是拍的、AI 生成的还是代码做的，再告诉你怎么复刻；拆解结果按 VIDEO.md 格式输出。",
+  "stars": 22612,
+  "license": "Apache-2.0",
+  "pushed": "2026-12-28",
+  "readmeLength": 20250,
+  "readmeHasInstall": true,
+  "archived": false,
+  "scan": {
+    "tool": "SkillSpector 2.14.0",
+    "date": "2026-12-29",
+    "commit": "fc2879f92e7392311aa312bbba2fe5c1a7c30362",
+    "skillsFound": 1,
+    "skillsScanned": 1,
+    "skillsFlagged": 1,
+    "rules": [
+      {
+        "id": "SC2",
+        "title": "External Script Fetching",
+        "severity": "high",
+        "count": 2
+      },
+      {
+        "id": "RP1",
+        "title": "MCP server referenced without pinned version: 'npx hyperframes'.",
+        "severity": "medium",
+        "count": 2
+      },
+      {
+        "id": "PE3",
+        "title": "Credential Access",
+        "severity": "high",
+        "count": 1
+      }
+    ],
+    "status": "caution"
+  }
+}

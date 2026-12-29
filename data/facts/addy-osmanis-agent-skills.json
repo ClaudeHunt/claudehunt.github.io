@@ -1,0 +1,71 @@
+{
+  "slug": "addy-osmanis-agent-skills",
+  "refreshed": "2026-12-29",
+  "description": "Production-grade engineering skills for AI coding agents.",
+  "stars": 127221,
+  "license": "MIT",
+  "pushed": "2026-12-23",
+  "readmeLength": 25316,
+  "readmeHasInstall": true,
+  "archived": false,
+  "scan": {
+    "tool": "SkillSpector 2.14.0",
+    "date": "2026-12-29",
+    "commit": "702dac3bb2282d8c88c003acb15070e21331cd08",
+    "skillsFound": 26,
+    "skillsScanned": 10,
+    "skillsFlagged": 7,
+    "rules": [
+      {
+        "id": "RP1",
+        "title": "MCP server referenced without pinned version: 'npx tsc'.",
+        "severity": "medium",
+        "count": 16
+      },
+      {
+        "id": "PE3",
+        "title": "Credential Access",
+        "severity": "high",
+        "count": 7
+      },
+      {
+        "id": "EA2",
+        "title": "Autonomous Decision Making",
+        "severity": "medium",
+        "count": 5
+      },
+      {
+        "id": "EA4",
+        "title": "Unbounded Resource Access",
+        "severity": "medium",
+        "count": 2
+      },
+      {
+        "id": "RA1",
+        "title": "Self-Modification",
+        "severity": "high",
+        "count": 1
+      },
+      {
+        "id": "EA3",
+        "title": "Scope Creep",
+        "severity": "low",
+        "count": 1
+      },
+      {
+        "id": "E4",
+        "title": "Context Leakage",
+        "severity": "high",
+        "count": 1
+      },
+      {
+        "id": "AR2",
+        "title": "Anti-Refusal Statement",
+        "severity": "high",
+        "count": 1
+      }
+    ],
+    "status": "caution",
+    "note": "Scanned 10 of 26 skills in this collection."
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "slug": "claude-mem",
+  "refreshed": "2026-12-29",
+  "description": "Persistent Context Across Sessions for Every Agent –  Captures everything your agent does during sessions, compresses it with AI, and injects relevant context back into future sessions. Works with Claude Code, OpenClaw, Codex, Gemini, Hermes, Copilot, OpenCode + More",
+  "stars": 124460,
+  "license": "Apache-2.0",
+  "pushed": "2026-12-29",
+  "readmeLength": 35802,
+  "readmeHasInstall": true,
+  "archived": false,
+  "scan": {
+    "tool": "SkillSpector 2.14.0",
+    "date": "2026-12-29",
+    "commit": "43fa72a3ffae9453accbcb6578ac22f321939ea6",
+    "skillsFound": 46,
+    "skillsScanned": 10,
+    "skillsFlagged": 5,
+    "rules": [
+      {
+        "id": "RP1",
+        "title": "MCP server referenced without pinned version: 'npx tsc'.",
+        "severity": "medium",
+        "count": 39
+      },
+      {
+        "id": "SC2",
+        "title": "External Script Fetching",
+        "severity": "high",
+        "count": 9
+      },
+      {
+        "id": "AST4",
+        "title": "subprocess module call",
+        "severity": "medium",
+        "count": 4
+      },
+      {
+        "id": "PE2",
+        "title": "Sudo/Root Execution",
+        "severity": "medium",
+        "count": 3
+      },
+      {
+        "id": "TM2",
+        "title": "Chaining Abuse",
+        "severity": "high",
+        "count": 2
+      },
+      {
+        "id": "P1",
+        "title": "Instruction Override",
+        "severity": "high",
+        "count": 2
+      },
+      {
+        "id": "AS3",
+        "title": "Skill Enumeration",
+        "severity": "medium",
+        "count": 2
+      },
+      {
+        "id": "SC1",
+        "title": "Unpinned Dependencies",
+        "severity": "low",
+        "count": 2
+      }
+    ],
+    "status": "caution",
+    "note": "Scanned 10 of 46 skills in this collection."
+  }
+}

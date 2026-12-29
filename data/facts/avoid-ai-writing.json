@@ -1,0 +1,59 @@
+{
+  "slug": "avoid-ai-writing",
+  "refreshed": "2026-12-29",
+  "description": "Skill that audits and rewrites content to remove AI writing patterns. Use it with your favorite agents including Claude Code, OpenClaw, Codex, and Hermes.",
+  "stars": 7094,
+  "license": "MIT",
+  "pushed": "2026-12-29",
+  "readmeLength": 30172,
+  "readmeHasInstall": true,
+  "archived": false,
+  "scan": {
+    "tool": "SkillSpector 2.14.0",
+    "date": "2026-12-29",
+    "commit": "96380cb5ef7fa0440499fd3641347949b52defa7",
+    "skillsFound": 7,
+    "skillsScanned": 6,
+    "skillsFlagged": 4,
+    "rules": [
+      {
+        "id": "AR1",
+        "title": "Anti-Refusal Statement",
+        "severity": "high",
+        "count": 2
+      },
+      {
+        "id": "AE4",
+        "title": "analysis-evasion",
+        "severity": "medium",
+        "count": 2
+      },
+      {
+        "id": "EA3",
+        "title": "Scope Creep",
+        "severity": "low",
+        "count": 1
+      },
+      {
+        "id": "AR2",
+        "title": "Anti-Refusal Statement",
+        "severity": "high",
+        "count": 1
+      },
+      {
+        "id": "AS3",
+        "title": "Skill Enumeration",
+        "severity": "medium",
+        "count": 1
+      },
+      {
+        "id": "AST4",
+        "title": "subprocess module call",
+        "severity": "medium",
+        "count": 1
+      }
+    ],
+    "status": "caution",
+    "note": "Scanned 6 of 7 skills in this collection."
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "slug": "full-stack-dev-skills",
+  "refreshed": "2026-12-29",
+  "description": "71 Specialized Skills for Full-Stack Developers. Transform Claude Code into your expert pair programmer.",
+  "stars": 12835,
+  "license": "MIT",
+  "pushed": "2026-12-23",
+  "readmeLength": 15001,
+  "readmeHasInstall": true,
+  "archived": false,
+  "scan": {
+    "tool": "SkillSpector 2.14.0",
+    "date": "2026-12-29",
+    "commit": "2a775921812cc1621a104c29adc2a72d0d243b9d",
+    "skillsFound": 71,
+    "skillsScanned": 10,
+    "skillsFlagged": 5,
+    "rules": [
+      {
+        "id": "E1",
+        "title": "External Transmission",
+        "severity": "medium",
+        "count": 5
+      },
+      {
+        "id": "PE3",
+        "title": "Credential Access",
+        "severity": "high",
+        "count": 5
+      },
+      {
+        "id": "RP1",
+        "title": "MCP server referenced without pinned version: 'npx cap'.",
+        "severity": "medium",
+        "count": 5
+      },
+      {
+        "id": "TR2",
+        "title": "Shadow Command Trigger",
+        "severity": "medium",
+        "count": 1
+      },
+      {
+        "id": "EA2",
+        "title": "Autonomous Decision Making",
+        "severity": "medium",
+        "count": 1
+      },
+      {
+        "id": "MP3",
+        "title": "Memory Manipulation",
+        "severity": "high",
+        "count": 1
+      },
+      {
+        "id": "E5",
+        "title": "Cloud Storage Exfiltration",
+        "severity": "medium",
+        "count": 1
+      }
+    ],
+    "status": "caution",
+    "note": "Scanned 10 of 71 skills in this collection."
+  }
+}

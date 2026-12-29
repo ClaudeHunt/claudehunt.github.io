@@ -1,0 +1,34 @@
+{
+  "slug": "brag",
+  "refreshed": "2026-12-29",
+  "description": "You built it. Now brag. Turn the project you just created into a short, shareable launch video with one command.",
+  "stars": 25062,
+  "license": "MIT",
+  "pushed": "2026-12-21",
+  "readmeLength": 6802,
+  "readmeHasInstall": true,
+  "archived": false,
+  "scan": {
+    "tool": "SkillSpector 2.14.0",
+    "date": "2026-12-29",
+    "commit": "51a7c5adb8d8dbd766882b12aa35dd167dfa358f",
+    "skillsFound": 2,
+    "skillsScanned": 2,
+    "skillsFlagged": 2,
+    "rules": [
+      {
+        "id": "RP1",
+        "title": "MCP server referenced without pinned version: 'npx hyperframes'.",
+        "severity": "medium",
+        "count": 14
+      },
+      {
+        "id": "SC2",
+        "title": "External Script Fetching",
+        "severity": "high",
+        "count": 2
+      }
+    ],
+    "status": "caution"
+  }
+}

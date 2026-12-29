@@ -1,0 +1,22 @@
+{
+  "slug": "notebooklm-py",
+  "refreshed": "2026-12-29",
+  "description": "Unofficial Python API and agentic skill for Google Gemini Notebook. Full programmatic access to Gemini Notebook's features—including capabilities the web UI doesn't expose—via Python, CLI, and AI agents like Claude Code, Codex, and OpenClaw.",
+  "stars": 20676,
+  "license": "MIT",
+  "pushed": "2026-12-27",
+  "readmeLength": 25042,
+  "readmeHasInstall": true,
+  "archived": false,
+  "scan": {
+    "tool": "SkillSpector",
+    "date": "2026-12-29",
+    "commit": "7ea1676d4baea254de4d1c7d985ce2dd1e99b631",
+    "skillsFound": 1,
+    "skillsScanned": 0,
+    "skillsFlagged": 0,
+    "rules": [],
+    "status": "unscanned",
+    "note": "The scanner could not read this repository."
+  }
+}

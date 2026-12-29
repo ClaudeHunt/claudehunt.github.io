@@ -7,7 +7,7 @@ import { CATEGORIES, skills } from '../../lib/data.js';
 <Page title="Claude skills, ranked and scanned" description={`${skills.length} Claude skills with a short review, a security scan and the install command.`}>
   <div class="wrap page">
     <h1>Claude skills, ranked</h1>
-    <p class="intro">Skills teach Claude how to do a job well. Each one here has a first-look review and a security scan. <a href="/about/">How we check</a></p>
+    <p class="intro">Skills teach Claude how to do a job well. Each one has a first-look review and shows the result of its security scan. <a href="/about/">How we check</a></p>
     <form class="filters" role="search" onsubmit="return false">
       <div class="search"><Icon name="search" /><label class="sr" for="skill-q">Search skills</label><input id="skill-q" type="search" name="q" placeholder="Search skills" autocomplete="off" /></div>
       <label>Security scan <select name="status"><option value="">Any result</option><option value="clear">No known issues found</option><option value="caution">Has matches to read</option></select></label>

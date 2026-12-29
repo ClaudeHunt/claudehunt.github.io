@@ -1,0 +1,22 @@
+{
+  "slug": "taste-skill",
+  "refreshed": "2026-12-29",
+  "description": "Agent skills that give coding agents taste: art direction, reference images and a browser check instead of generic AI pages",
+  "stars": 134676,
+  "license": "MIT",
+  "pushed": "2026-12-28",
+  "readmeLength": 73191,
+  "readmeHasInstall": true,
+  "archived": false,
+  "scan": {
+    "tool": "",
+    "date": "2026-12-29",
+    "commit": "033b4aa63209158a6a8dd90c8a20bc2e782efbca",
+    "skillsFound": 17,
+    "skillsScanned": 0,
+    "skillsFlagged": 0,
+    "rules": [],
+    "status": "unscanned",
+    "note": "The scan did not finish."
+  }
+}

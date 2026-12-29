@@ -1,0 +1,22 @@
+{
+  "slug": "diagram-design",
+  "refreshed": "2026-12-29",
+  "description": "Editorial diagram design for Claude Code, Codex, GitHub Copilot, Cursor, Factory Droid, Qoder, and Pi. 54 diagram types. Self-contained HTML + SVG. No shadows. No Mermaid slop.",
+  "stars": 84563,
+  "license": "MIT",
+  "pushed": "2026-12-28",
+  "readmeLength": 68576,
+  "readmeHasInstall": true,
+  "archived": false,
+  "scan": {
+    "tool": "SkillSpector",
+    "date": "2026-12-29",
+    "commit": "917cb1c9ad547d7a30fa8be2cfbc2e94ec5c49cb",
+    "skillsFound": 1,
+    "skillsScanned": 0,
+    "skillsFlagged": 0,
+    "rules": [],
+    "status": "unscanned",
+    "note": "The scanner could not read this repository."
+  }
+}

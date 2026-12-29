@@ -1,0 +1,71 @@
+{
+  "slug": "anthropic-skills",
+  "refreshed": "2026-12-29",
+  "description": "Public repository for Agent Skills",
+  "stars": 213223,
+  "license": null,
+  "pushed": "2026-12-22",
+  "readmeLength": 5547,
+  "readmeHasInstall": true,
+  "archived": false,
+  "scan": {
+    "tool": "SkillSpector 2.14.0",
+    "date": "2026-12-29",
+    "commit": "719bc4d770751e89b8937629f83a2f87bcdef070",
+    "skillsFound": 20,
+    "skillsScanned": 9,
+    "skillsFlagged": 5,
+    "rules": [
+      {
+        "id": "AST4",
+        "title": "subprocess module call",
+        "severity": "medium",
+        "count": 14
+      },
+      {
+        "id": "RP1",
+        "title": "MCP server referenced without pinned version: 'npx @modelcontextprotocol/codemod",
+        "severity": "medium",
+        "count": 6
+      },
+      {
+        "id": "E2",
+        "title": "Env Variable Harvesting",
+        "severity": "high",
+        "count": 5
+      },
+      {
+        "id": "E1",
+        "title": "External Transmission",
+        "severity": "medium",
+        "count": 3
+      },
+      {
+        "id": "TM1",
+        "title": "Tool Parameter Abuse",
+        "severity": "high",
+        "count": 2
+      },
+      {
+        "id": "TM2",
+        "title": "Chaining Abuse",
+        "severity": "high",
+        "count": 2
+      },
+      {
+        "id": "SC1",
+        "title": "Unpinned Dependencies",
+        "severity": "low",
+        "count": 2
+      },
+      {
+        "id": "SC4",
+        "title": "Unverifiable Dependency: anthropic has 4 known advisory(ies) (CVE-2026-34450 (Cl",
+        "severity": "low",
+        "count": 2
+      }
+    ],
+    "status": "caution",
+    "note": "Scanned 9 of 20 skills in this collection."
+  }
+}

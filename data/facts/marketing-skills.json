@@ -1,0 +1,71 @@
+{
+  "slug": "marketing-skills",
+  "refreshed": "2026-12-29",
+  "description": "Marketing skills for Claude Code and AI agents. CRO, copywriting, SEO, analytics, and growth engineering.",
+  "stars": 69133,
+  "license": "MIT",
+  "pushed": "2026-12-25",
+  "readmeLength": 27818,
+  "readmeHasInstall": true,
+  "archived": false,
+  "scan": {
+    "tool": "SkillSpector 2.14.0",
+    "date": "2026-12-29",
+    "commit": "52e78c716af775e50b80f72025413872aa0b09b5",
+    "skillsFound": 53,
+    "skillsScanned": 10,
+    "skillsFlagged": 6,
+    "rules": [
+      {
+        "id": "RP1",
+        "title": "MCP server referenced without pinned version: 'npx hyperframes'.",
+        "severity": "medium",
+        "count": 8
+      },
+      {
+        "id": "MP3",
+        "title": "Memory Manipulation",
+        "severity": "high",
+        "count": 3
+      },
+      {
+        "id": "EA2",
+        "title": "Autonomous Decision Making",
+        "severity": "medium",
+        "count": 3
+      },
+      {
+        "id": "AR2",
+        "title": "Anti-Refusal Statement",
+        "severity": "high",
+        "count": 2
+      },
+      {
+        "id": "E4",
+        "title": "Context Leakage",
+        "severity": "high",
+        "count": 2
+      },
+      {
+        "id": "AR1",
+        "title": "Anti-Refusal Statement",
+        "severity": "high",
+        "count": 1
+      },
+      {
+        "id": "EA3",
+        "title": "Scope Creep",
+        "severity": "low",
+        "count": 1
+      },
+      {
+        "id": "AS3",
+        "title": "Skill Enumeration",
+        "severity": "medium",
+        "count": 1
+      }
+    ],
+    "status": "caution",
+    "note": "Scanned 10 of 53 skills in this collection."
+  }
+}

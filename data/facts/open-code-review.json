@@ -1,0 +1,46 @@
+{
+  "slug": "open-code-review",
+  "refreshed": "2026-12-29",
+  "description": "Secure, fast, efficient, battle-tested at Alibaba's scale. Hybrid architecture code review tool: deterministic pipelines + LLM Agent, precise line-level comments, built-in multi-language ruleset (NPE, thread-safety, XSS, SQL injection), OpenAI & Anthropic compatible.",
+  "stars": 62279,
+  "license": "Apache-2.0",
+  "pushed": "2026-12-29",
+  "readmeLength": 18087,
+  "readmeHasInstall": true,
+  "archived": false,
+  "scan": {
+    "tool": "SkillSpector 2.14.0",
+    "date": "2026-12-29",
+    "commit": "fcc59d0f86d7ea7249d9678eb3efa71327c42576",
+    "skillsFound": 2,
+    "skillsScanned": 2,
+    "skillsFlagged": 1,
+    "rules": [
+      {
+        "id": "AST4",
+        "title": "subprocess module call",
+        "severity": "medium",
+        "count": 3
+      },
+      {
+        "id": "E2",
+        "title": "Env Variable Harvesting",
+        "severity": "high",
+        "count": 2
+      },
+      {
+        "id": "RP1",
+        "title": "MCP server referenced without pinned version: 'npx skills'.",
+        "severity": "medium",
+        "count": 1
+      },
+      {
+        "id": "E1",
+        "title": "External Transmission",
+        "severity": "medium",
+        "count": 1
+      }
+    ],
+    "status": "caution"
+  }
+}

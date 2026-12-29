@@ -1,0 +1,22 @@
+{
+  "slug": "logo-design",
+  "refreshed": "2026-12-29",
+  "description": "A comprehensive logo-design skill for Claude, Gemini CLI, Codex and other AI agents: principles, process, SVG craft, testing tools and a 1,400+ logo reference library.",
+  "stars": 10221,
+  "license": "MIT",
+  "pushed": "2026-12-07",
+  "readmeLength": 32667,
+  "readmeHasInstall": true,
+  "archived": false,
+  "scan": {
+    "tool": "SkillSpector",
+    "date": "2026-12-29",
+    "commit": "9e92d677c1c4b971c13f492d62d81a3de7d27442",
+    "skillsFound": 1,
+    "skillsScanned": 0,
+    "skillsFlagged": 0,
+    "rules": [],
+    "status": "unscanned",
+    "note": "The scanner could not read this repository."
+  }
+}

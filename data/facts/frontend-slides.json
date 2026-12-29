@@ -1,0 +1,22 @@
+{
+  "slug": "frontend-slides",
+  "refreshed": "2026-12-29",
+  "description": "Create beautiful slides on the web using a coding agent's frontend skills",
+  "stars": 35247,
+  "license": "MIT",
+  "pushed": "2026-06-23",
+  "readmeLength": 35285,
+  "readmeHasInstall": true,
+  "archived": false,
+  "scan": {
+    "tool": "SkillSpector",
+    "date": "2026-12-29",
+    "commit": "9906a34d640d2111f724544cbc50f7f130569ae1",
+    "skillsFound": 1,
+    "skillsScanned": 0,
+    "skillsFlagged": 0,
+    "rules": [],
+    "status": "unscanned",
+    "note": "The scanner could not read this repository."
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "slug": "archify",
+  "refreshed": "2026-12-29",
+  "description": "Turn any idea, plan, or codebase into an interactive diagram or one-page answer: 10 diagram types, Architecture Diagnosis, Story video and PR walkthroughs. An Agent Skill for Claude Code, Codex, Cursor and more.",
+  "stars": 115069,
+  "license": "Apache-2.0",
+  "pushed": "2026-12-29",
+  "readmeLength": 47111,
+  "readmeHasInstall": true,
+  "archived": false,
+  "scan": {
+    "tool": "SkillSpector 2.14.0",
+    "date": "2026-12-29",
+    "commit": "4e9bcf344738873b4ae4601aee8be5a47262ddfa",
+    "skillsFound": 6,
+    "skillsScanned": 5,
+    "skillsFlagged": 1,
+    "rules": [
+      {
+        "id": "RP1",
+        "title": "MCP server referenced without pinned version: 'npx -y skills'.",
+        "severity": "medium",
+        "count": 4
+      },
+      {
+        "id": "EA2",
+        "title": "Autonomous Decision Making",
+        "severity": "medium",
+        "count": 2
+      }
+    ],
+    "status": "caution",
+    "note": "Scanned 5 of 6 skills in this collection."
+  }
+}

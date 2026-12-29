@@ -1,0 +1,28 @@
+{
+  "slug": "lemo-opuscar",
+  "refreshed": "2026-12-29",
+  "description": "A toolbox of film styles made in code for Claude Code: 99 ready to use, and your own. Each style is a style prompt plus a demo film made entirely in code by Claude Opus 5.5, with no video model. By Lemomo. · 一套用代码做片的风格工具箱：99 种现成风格，也能做出你自己的",
+  "stars": 34209,
+  "license": null,
+  "pushed": "2026-11-26",
+  "readmeLength": 99798,
+  "readmeHasInstall": true,
+  "archived": false,
+  "scan": {
+    "tool": "SkillSpector 2.14.0",
+    "date": "2026-12-29",
+    "commit": "439b98af08b04400f8fd8a8dd19cd773c0c96532",
+    "skillsFound": 2,
+    "skillsScanned": 2,
+    "skillsFlagged": 2,
+    "rules": [
+      {
+        "id": "TM2",
+        "title": "Chaining Abuse",
+        "severity": "high",
+        "count": 2
+      }
+    ],
+    "status": "caution"
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "slug": "claude-blog",
+  "refreshed": "2026-12-29",
+  "description": "Free, open source blog writer for Claude Code. Researches current sources, writes answer-first posts for Google and AI answers, has an independent reviewer score each one out of 100 and ships only after five delivery gates. 32 skills, 30 /blog commands, 5 agents. Active development at AI-Marketing-Hub/claude-blog; public releases ship here.",
+  "stars": 3253,
+  "license": "MIT",
+  "pushed": "2026-12-15",
+  "readmeLength": 24724,
+  "readmeHasInstall": true,
+  "archived": false,
+  "scan": {
+    "tool": "SkillSpector 2.14.0",
+    "date": "2026-12-29",
+    "commit": "c513e548d083446c50807536ca6bdf907c127ce1",
+    "skillsFound": 33,
+    "skillsScanned": 8,
+    "skillsFlagged": 4,
+    "rules": [
+      {
+        "id": "AST4",
+        "title": "subprocess module call",
+        "severity": "medium",
+        "count": 3
+      },
+      {
+        "id": "EA2",
+        "title": "Autonomous Decision Making",
+        "severity": "medium",
+        "count": 2
+      },
+      {
+        "id": "AST3",
+        "title": "Dynamic import via __import__()",
+        "severity": "medium",
+        "count": 2
+      },
+      {
+        "id": "PE3",
+        "title": "Credential Access",
+        "severity": "high",
+        "count": 1
+      },
+      {
+        "id": "MP1",
+        "title": "Persistent Context Injection",
+        "severity": "medium",
+        "count": 1
+      },
+      {
+        "id": "OH3",
+        "title": "Unbounded Output",
+        "severity": "medium",
+        "count": 1
+      }
+    ],
+    "status": "caution",
+    "note": "Scanned 8 of 33 skills in this collection."
+  }
+}

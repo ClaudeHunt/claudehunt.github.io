@@ -1,0 +1,28 @@
+{
+  "slug": "ffmpeg-skill",
+  "refreshed": "2026-12-29",
+  "description": "Video editing for AI agents: say what should change, one call makes it with FFmpeg on your machine and checks the file. Captions, vertical, pauses out, loudness. For Claude Code, Cursor and Codex. No cloud, no API keys.",
+  "stars": 19044,
+  "license": "MIT",
+  "pushed": "2026-12-28",
+  "readmeLength": 18236,
+  "readmeHasInstall": true,
+  "archived": false,
+  "scan": {
+    "tool": "SkillSpector 2.14.0",
+    "date": "2026-12-29",
+    "commit": "460e629b2ea5d05c994832a38bfd47029c813697",
+    "skillsFound": 1,
+    "skillsScanned": 1,
+    "skillsFlagged": 1,
+    "rules": [
+      {
+        "id": "RP1",
+        "title": "MCP server referenced without pinned version: 'npx -y ffmpeg-skill'.",
+        "severity": "medium",
+        "count": 1
+      }
+    ],
+    "status": "caution"
+  }
+}

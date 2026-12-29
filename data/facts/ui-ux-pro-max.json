@@ -1,0 +1,71 @@
+{
+  "slug": "ui-ux-pro-max",
+  "refreshed": "2026-12-29",
+  "description": "An AI skill that provides design intelligence for building professional UI/UX across multiple platforms.",
+  "stars": 174965,
+  "license": "MIT",
+  "pushed": "2026-12-27",
+  "readmeLength": 45260,
+  "readmeHasInstall": true,
+  "archived": false,
+  "scan": {
+    "tool": "SkillSpector 2.14.0",
+    "date": "2026-12-29",
+    "commit": "336a501bafa5d34c3d91f39b45d35636d410252b",
+    "skillsFound": 7,
+    "skillsScanned": 6,
+    "skillsFlagged": 4,
+    "rules": [
+      {
+        "id": "AST4",
+        "title": "subprocess module call",
+        "severity": "medium",
+        "count": 25
+      },
+      {
+        "id": "RP1",
+        "title": "MCP server referenced without pinned version: 'npx shadcn'.",
+        "severity": "medium",
+        "count": 22
+      },
+      {
+        "id": "PE3",
+        "title": "Credential Access",
+        "severity": "high",
+        "count": 20
+      },
+      {
+        "id": "AST3",
+        "title": "Dynamic import via __import__()",
+        "severity": "medium",
+        "count": 18
+      },
+      {
+        "id": "E1",
+        "title": "External Transmission",
+        "severity": "medium",
+        "count": 16
+      },
+      {
+        "id": "SC1",
+        "title": "Unpinned Dependencies",
+        "severity": "low",
+        "count": 6
+      },
+      {
+        "id": "E2",
+        "title": "Environment Pass-Through to Child Process",
+        "severity": "low",
+        "count": 5
+      },
+      {
+        "id": "TT2",
+        "title": "Tainted flow: 'output_path' from os.environ.get (line 590, credential/environmen",
+        "severity": "medium",
+        "count": 4
+      }
+    ],
+    "status": "caution",
+    "note": "Scanned 6 of 7 skills in this collection."
+  }
+}

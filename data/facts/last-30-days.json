@@ -1,0 +1,22 @@
+{
+  "slug": "last-30-days",
+  "refreshed": "2026-12-29",
+  "description": "The #1 agentic social search engine. AI agent skill that researches any topic across Reddit, X, YouTube, TikTok, HN, Polymarket & 15+ sources.",
+  "stars": 88517,
+  "license": "MIT",
+  "pushed": "2026-12-28",
+  "readmeLength": 40702,
+  "readmeHasInstall": true,
+  "archived": false,
+  "scan": {
+    "tool": "SkillSpector",
+    "date": "2026-12-29",
+    "commit": "d95277f2d684b4004383158cd71772e82dfd5cdb",
+    "skillsFound": 1,
+    "skillsScanned": 0,
+    "skillsFlagged": 0,
+    "rules": [],
+    "status": "unscanned",
+    "note": "The scanner could not read this repository."
+  }
+}

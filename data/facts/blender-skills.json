@@ -1,0 +1,22 @@
+{
+  "slug": "blender-skills",
+  "refreshed": "2026-12-29",
+  "description": "94 specialist Blender skills for Cursor, Claude Code, Kiro & Codex -> MCP-powered production pipeline from blockout to engine export.",
+  "stars": 10135,
+  "license": "MIT",
+  "pushed": "2026-12-28",
+  "readmeLength": 12028,
+  "readmeHasInstall": true,
+  "archived": false,
+  "scan": {
+    "tool": "SkillSpector 2.14.0",
+    "date": "2026-12-29",
+    "commit": "7738b6a02d974a4c6c40ae071ac9e5976b104f26",
+    "skillsFound": 95,
+    "skillsScanned": 10,
+    "skillsFlagged": 0,
+    "rules": [],
+    "status": "clear",
+    "note": "Scanned 10 of 95 skills in this collection."
+  }
+}

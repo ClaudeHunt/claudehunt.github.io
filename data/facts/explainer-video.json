@@ -1,0 +1,34 @@
+{
+  "slug": "explainer-video",
+  "refreshed": "2026-12-29",
+  "description": "Recreate the visual styles of 100+ viral YouTube 3D & animation channels (Vox, Kurzgesagt, Fern, 3Blue1Brown & more) in pure Three.js & Canvas code — $0 AI video cost. Skill for Claude Code, Codex, Antigravity & Cursor.",
+  "stars": 7520,
+  "license": "MIT",
+  "pushed": "2026-12-29",
+  "readmeLength": 95792,
+  "readmeHasInstall": true,
+  "archived": false,
+  "scan": {
+    "tool": "SkillSpector 2.14.0",
+    "date": "2026-12-29",
+    "commit": "be559f988bb6f46134d199ba865d2df65f42a708",
+    "skillsFound": 1,
+    "skillsScanned": 1,
+    "skillsFlagged": 1,
+    "rules": [
+      {
+        "id": "RP1",
+        "title": "MCP server referenced without pinned version: 'npx skills'.",
+        "severity": "medium",
+        "count": 3
+      },
+      {
+        "id": "PE3",
+        "title": "Credential Access",
+        "severity": "high",
+        "count": 1
+      }
+    ],
+    "status": "caution"
+  }
+}

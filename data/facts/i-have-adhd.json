@@ -1,0 +1,21 @@
+{
+  "slug": "i-have-adhd",
+  "refreshed": "2026-12-29",
+  "description": "A skill to stop your coding agent from burying the answer. ADHD-friendly output.",
+  "stars": 68077,
+  "license": "MIT",
+  "pushed": "2026-12-10",
+  "readmeLength": 4518,
+  "readmeHasInstall": true,
+  "archived": false,
+  "scan": {
+    "tool": "SkillSpector 2.14.0",
+    "date": "2026-12-29",
+    "commit": "658a9d0ff51e087300d864d8fa3569426337f997",
+    "skillsFound": 1,
+    "skillsScanned": 1,
+    "skillsFlagged": 0,
+    "rules": [],
+    "status": "clear"
+  }
+}

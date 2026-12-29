@@ -1,0 +1,34 @@
+{
+  "slug": "prompt-master",
+  "refreshed": "2026-12-29",
+  "description": "A Claude skill that writes the accurate prompts for any AI tool. Zero tokens or credits wasted. Full context and memory retention",
+  "stars": 17542,
+  "license": "MIT",
+  "pushed": "2026-12-11",
+  "readmeLength": 22421,
+  "readmeHasInstall": true,
+  "archived": false,
+  "scan": {
+    "tool": "SkillSpector 2.14.0",
+    "date": "2026-12-29",
+    "commit": "b9f82f6173b93bc6a2663c131262aa49150ca045",
+    "skillsFound": 1,
+    "skillsScanned": 1,
+    "skillsFlagged": 1,
+    "rules": [
+      {
+        "id": "EA2",
+        "title": "Autonomous Decision Making",
+        "severity": "medium",
+        "count": 2
+      },
+      {
+        "id": "RA2",
+        "title": "Session Persistence",
+        "severity": "medium",
+        "count": 1
+      }
+    ],
+    "status": "caution"
+  }
+}
