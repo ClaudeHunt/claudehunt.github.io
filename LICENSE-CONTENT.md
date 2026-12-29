@@ -2,7 +2,7 @@
 
 The code in this repository is under the [MIT licence](LICENSE). The content is not.
 
-**What counts as content:** the lessons and other text on the site (including `src/lib/lessons.js` and `src/lib/challenges.js`), the reviews, setups, use cases, reports and history in `data`, the video in `public/video`, and the illustrations and icons in `src/lib/art.js` and `src/lib/icons.js`.
+**What counts as content:** the lessons and other text on the site (including `src/lib/lessons.js` and `src/lib/challenges.js`), the reviews, setups, use cases, reports and history in `data`, the videos in `public/video`, and the illustrations and icons in `src/lib/art.js` and `src/lib/icons.js`.
 
 Content is under [Creative Commons Attribution-NonCommercial-ShareAlike 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). You may share and change it if you:
 

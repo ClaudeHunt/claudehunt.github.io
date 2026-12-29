@@ -1,6 +1,7 @@
 ---
 import Page from '../../layouts/Page.astro';
 import Challenge from '../../components/Challenge.astro';
+import Film from '../../components/Film.astro';
 import Founders from '../../components/Founders.astro';
 import { ICONS } from '../../lib/icons.js';
 import { formLink, people, plural } from '../../lib/data.js';
@@ -17,6 +18,10 @@ const ways = [
     <h1>Hunt with us</h1>
     <p class="intro">Stars can be bought. Tell people what really worked for you, and put your name on it.</p>
     <ul class="doors ways">{ways.map(([icon, name, text, href, cta, points, tint]) => <li class={tint}><svg viewBox="0 0 48 48" aria-hidden="true" set:html={ICONS[icon]} /><h2><a class="cover" href={href}>{name}</a></h2><p>{text}</p><p class="earn"><b>{cta}</b><span>{points} points</span></p></li>)}</ul>
+    <section class="block-top film" id="watch">
+      <header class="head"><div><h2>See how it works</h2><p>The whole site in five minutes, with one real find sent from start to finish.</p></div><a class="more" href="/video/walkthrough.mp4#t=196" data-at="196">Skip to the GitHub example</a></header>
+      <Film src="walkthrough" poster="walkthrough" label="ClaudeHunt walkthrough, 5 minutes" />
+    </section>
     <section class="block-top"><Challenge /></section>
     <section class="block-top" id="founders">
       <header class="head"><div><h2>{FOUNDERS} founding hunters</h2><p>The first {FOUNDERS} people who help get a numbered place. It is yours for good. When they are gone, they are gone.</p></div></header>

@@ -2,6 +2,7 @@
 import Page from '../layouts/Page.astro';
 import Challenge from '../components/Challenge.astro';
 import CaseCard from '../components/CaseCard.astro';
+import Film from '../components/Film.astro';
 import Finds from '../components/Finds.astro';
 import Search from '../components/Search.astro';
 import SkillRow from '../components/SkillRow.astro';
@@ -30,13 +31,7 @@ const doors = [['/tools/mcp/', 'plug', 'MCP servers', 'Reach email, code and dat
   </div></section>
   <section class="wrap block film">
     <header class="head"><div><h2>Look before you install</h2><p>Why ClaudeHunt exists, in 34 seconds.</p></div><a class="more" href="/skills/">See the scan results</a></header>
-    <div class="screen">
-      <video controls playsinline preload="none" width="1920" height="1080" poster="/video/poster.webp" aria-label="ClaudeHunt in 34 seconds">
-        <source src="/video/claudehunt.mp4" type="video/mp4" />
-        <track kind="captions" src="/video/claudehunt.vtt" srclang="en" label="English" />
-      </video>
-      <button type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z" fill="currentColor" /></svg><span>Watch<i> with sound</i></span></button>
-    </div>
+    <Film src="claudehunt" poster="poster" label="ClaudeHunt in 34 seconds" />
   </section>
   <section class="wrap block">
     <header class="head"><div><h2>Learn Claude in pictures</h2><p>{lessons.length} short lessons, from your first question to building your own tools.</p></div><a class="more" href="/learn/">All lessons</a></header>
@@ -65,10 +60,3 @@ const doors = [['/tools/mcp/', 'plug', 'MCP servers', 'Reach email, code and dat
     <ul class="cases">{cases.map((u) => <CaseCard u={u} />)}</ul>
   </div></section>
 </Page>
-<script>
-  const film = document.querySelector<HTMLVideoElement>('.film video')!, play = document.querySelector<HTMLButtonElement>('.film button')!;
-  play.hidden = false;
-  film.controls = false;
-  play.addEventListener('click', () => { film.play(); film.focus(); });
-  film.addEventListener('play', () => { play.hidden = true; film.controls = true; });
-</script>
