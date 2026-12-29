@@ -1,0 +1,24 @@
+{
+  "name": "claudehunt",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "validate": "node scripts/validate.mjs",
+    "collect": "node scripts/collect.mjs",
+    "refresh": "node scripts/refresh-skills.mjs",
+    "test": "node --test tests/*.test.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/overpass": "^6.0.1",
+    "astro": "^7.3.8",
+    "zod": "^4.6.7"
+  }
+}
