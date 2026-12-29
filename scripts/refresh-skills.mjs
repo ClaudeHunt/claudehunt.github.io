@@ -48,7 +48,7 @@ async function runScanner(path, recursive, timeout) {
 async function scanFolders(stage) {
   try { return await runScanner(stage, true, 90_000); } catch { /* fall through */ }
   const done = [];
-  for (const d of await readdir(stage)) done.push(...await runScanner(join(stage, d), false, 45_000).catch(() => []));
+  for (const d of await readdir(stage)) done.push(...await runScanner(join(stage, d), false, 180_000).catch(() => []));
   return done;
 }
 
