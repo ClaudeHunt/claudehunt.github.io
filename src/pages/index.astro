@@ -5,30 +5,44 @@ import Finds from '../components/Finds.astro';
 import Search from '../components/Search.astro';
 import SkillRow from '../components/SkillRow.astro';
 import { HERO } from '../lib/art.js';
-import { hunts, longDate, skills, usecases } from '../lib/data.js';
+import { ICONS } from '../lib/icons.js';
+import { hunts, longDate, skills, tools, usecases } from '../lib/data.js';
+import { lessons } from '../lib/lessons.js';
 const [hunt] = hunts;
 const tested = skills.filter((s) => s.skill.handsOn).length;
 const picks = ['turn-a-long-video-into-shorts', 'tailor-your-cv-honestly', 'write-a-post-that-sounds-like-you', 'make-slides-from-a-document', 'understand-a-new-codebase', 'check-a-skill-before-installing'];
 const cases = picks.map((s) => usecases.find((u) => u.slug === s)).filter(Boolean);
 const goals = [['video', 'Make videos'], ['jobs', 'Find a job'], ['writing', 'Write better'], ['design', 'Design'], ['coding', 'Ship code']];
+const starts = [['what-claude-is', 'chat', 'writing'], ['ask-well', 'pencil', 'video'], ['connectors', 'plug', 'coding'], ['skills', 'puzzle', 'jobs']];
+const doors = [['/tools/mcp/', 'plug', 'MCP servers', 'Reach email, code and databases'], ['/tools/agents/', 'gear', 'Agents', 'Do a whole job in steps'], ['/tools/integrations/', 'box', 'Integrations', 'In your browser, editor and Excel'], ['/tools/winners/', 'trophy', 'Hackathon winners', 'What people built in a week']];
 ---
 <Page>
   <section class="hero"><div class="wrap">
     <div>
       <h1>The best of Claude, without the noise</h1>
-      <p>Daily finds, skills checked for warning signs, and prompts you can copy.</p>
+      <p>Learn it in pictures, find skills and tools that work, and see what is new each day.</p>
       <Search />
+      <p class="cta"><a class="button light" href="/learn/">New to Claude? Start here</a></p>
       <ul class="goals">{goals.map(([c, t]) => <li><a href={`/skills/?category=${c}`}>{t}</a></li>)}</ul>
     </div>
     <svg viewBox="0 -78 470 468" aria-hidden="true" set:html={HERO} />
   </div></section>
   <section class="wrap block">
-    <header class="head"><div><h2>Today’s finds</h2><p>{longDate(hunt.date)}. {hunt.items.length} things worth opening, with the reason for each.</p></div><a class="more" href="/hunts/">Past hunts</a></header>
-    <Finds hunt={hunt} />
+    <header class="head"><div><h2>Learn Claude in pictures</h2><p>{lessons.length} short lessons, from your first question to building your own tools.</p></div><a class="more" href="/learn/">All lessons</a></header>
+    <ul class="starts">{starts.map(([slug, icon, tint]) => { const l = lessons.find((x) => x.slug === slug); return <li class={tint}><svg viewBox="0 0 48 48" aria-hidden="true" set:html={ICONS[icon]} /><h3><a class="cover" href={`/learn/${slug}/`}>{l.title}</a></h3><p>{l.minutes} minutes</p></li>; })}</ul>
+    <a class="bigpic" href="/concepts/"><span>Skills, MCP, agents, hooks: how does it all fit together?</span><b>See every concept as a diagram</b></a>
   </section>
   <section class="sunken"><div class="wrap block">
+    <header class="head"><div><h2>Today’s finds</h2><p>{longDate(hunt.date)}. {hunt.items.length} things worth opening, with the reason for each.</p></div><a class="more" href="/hunts/">Past hunts</a></header>
+    <Finds hunt={hunt} />
+  </div></section>
+  <section class="wrap block">
     <header class="head"><div><h2>Top skills</h2><p>{tested ? `${tested} tested on real work so far. The rest are ranked by documentation, upkeep and use.` : 'Ranked by documentation, upkeep and use. Hands-on tests come next.'}</p></div><a class="more" href="/skills/">All {skills.length} skills</a></header>
     <ul class="skills two">{skills.slice(0, 10).map((row) => <SkillRow row={row} />)}</ul>
+  </section>
+  <section class="sunken"><div class="wrap block">
+    <header class="head"><div><h2>Connect Claude to more</h2><p>{tools.length} picked tools, each with its maker, a source link and what to watch out for.</p></div><a class="more" href="/tools/">All tools</a></header>
+    <ul class="starts">{doors.map(([href, icon, name, text]) => <li class="plain-card"><svg viewBox="0 0 48 48" aria-hidden="true" set:html={ICONS[icon]} /><h3><a class="cover" href={href}>{name}</a></h3><p>{text}</p></li>)}</ul>
   </div></section>
   <section class="wrap block">
     <header class="head"><div><h2>Put Claude to work</h2><p>Short steps and a prompt for each job.</p></div><a class="more" href="/use-cases/">All {usecases.length} use cases</a></header>
