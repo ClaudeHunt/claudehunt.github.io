@@ -1,0 +1,62 @@
+---
+import Page from '../layouts/Page.astro';
+import Diagram from '../components/Diagram.astro';
+import { CHOOSE, WORDS, lessons } from '../lib/lessons.js';
+const big = { type: 'flow', loop: 'It repeats until the job is done', cols: [
+  [['you', 'Your prompt', 'What you want.', 'you'], ['doc', 'CLAUDE.md or project', 'What it should always know.', 'you']],
+  [['chat', 'Claude', 'A model that reads all of this at once. That is its context.', 'claude']],
+  [['shield', 'Permissions and hooks', 'What it may do, and what always happens.']],
+  [['puzzle', 'Skill', 'Knows how to do the job.'], ['plug', 'Connector (MCP)', 'Reaches your apps.'], ['search', 'Subagent', 'Does a side job elsewhere.']],
+  [['check', 'Result', 'A text, file, page or finished task.', 'good']],
+] };
+const tabs = lessons.filter((l) => l.concept);
+---
+<Page title="How Claude works: every concept with a diagram" description="Prompts, context, skills, MCP, subagents, hooks and more. One tab for each idea, with a diagram and a plain explanation.">
+  <div class="wrap page">
+    <h1>How it all fits together</h1>
+    <p class="intro">Skills, MCP, agents, hooks: pick a word you have heard and see how it works.</p>
+    <div class="tabs" data-tabs>
+      <div class="tablist" role="tablist" aria-label="Concepts" aria-orientation="vertical" hidden>
+        <button role="tab" id="tab-big-picture" aria-controls="big-picture" type="button">The big picture</button>
+        {tabs.map((l) => <button role="tab" id={`tab-${l.slug}`} aria-controls={l.slug} type="button">{l.concept.name}</button>)}
+      </div>
+      <div class="panels">
+        <section id="big-picture"><h2>The big picture</h2><p>You give the goal and the background. Claude works in a loop with the skills, connections and helpers it has, inside the limits you set.</p><Diagram d={big} title="How the parts of Claude fit together" /></section>
+        {tabs.map((l) => (
+          <section id={l.slug}>
+            <h2>{l.concept.name}</h2><p>{l.short}</p>
+            <Diagram d={l.diagram} title={l.title} />
+            <dl class="two-up"><div><dt>Think of it like</dt><dd>{l.concept.like}</dd></div><div><dt>Use it when</dt><dd>{l.concept.when}</dd></div></dl>
+            <p><a class="more" href={`/learn/${l.slug}/`}>Read the {l.minutes}-minute lesson</a></p>
+          </section>
+        ))}
+      </div>
+    </div>
+    <section class="block-top"><h2>Which one do I need?</h2>
+      <ul class="choose">{CHOOSE.map(([problem, answer, slug]) => <li><span>{problem}</span><a class="cover" href={`#${slug}`}>Use {answer}</a></li>)}</ul></section>
+    <section class="block-top"><h2>Other words you will hear</h2>
+      <dl class="words">{WORDS.map(([w, m]) => <div><dt>{w}</dt><dd>{m}</dd></div>)}</dl></section>
+  </div>
+  <script>
+    const list = document.querySelector<HTMLElement>('[role=tablist]')!;
+    const tabs = [...list.querySelectorAll<HTMLButtonElement>('[role=tab]')];
+    const panel = (t: HTMLElement) => document.getElementById(t.getAttribute('aria-controls')!)!;
+    const show = (t: HTMLButtonElement) => {
+      for (const x of tabs) { const on = x === t; x.setAttribute('aria-selected', String(on)); x.tabIndex = on ? 0 : -1; panel(x).hidden = !on; }
+      list.scrollTo({ left: t.offsetLeft - list.clientWidth / 2 + t.clientWidth / 2 });
+    };
+    const fromUrl = () => tabs.find((t) => t.getAttribute('aria-controls') === location.hash.slice(1)) ?? tabs[0];
+    for (const t of tabs) { panel(t).setAttribute('role', 'tabpanel'); panel(t).setAttribute('aria-labelledby', t.id); }
+    list.hidden = false;
+    show(fromUrl());
+    list.addEventListener('click', (e) => { const t = (e.target as HTMLElement).closest<HTMLButtonElement>('[role=tab]'); if (t) { show(t); history.replaceState(null, '', `#${t.getAttribute('aria-controls')}`); } });
+    list.addEventListener('keydown', (e) => {
+      const i = tabs.indexOf(document.activeElement as HTMLButtonElement);
+      const to = { ArrowDown: i + 1, ArrowRight: i + 1, ArrowUp: i - 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1 }[e.key];
+      if (to === undefined || i < 0) return;
+      e.preventDefault(); const t = tabs[(to + tabs.length) % tabs.length]; show(t); t.focus();
+      history.replaceState(null, '', `#${t.getAttribute('aria-controls')}`);
+    });
+    addEventListener('hashchange', () => { const t = fromUrl(); show(t); document.querySelector('[data-tabs]')!.scrollIntoView(); });
+  </script>
+</Page>
