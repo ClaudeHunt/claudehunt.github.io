@@ -38,6 +38,14 @@ You cannot test your own skill, or one made by someone who pays you.
 
 Account or API key resellers, tools for getting around limits or bans, copies of other projects, stolen videos, and anything that hides what it does.
 
+## Share a setup
+
+Build it on the [setups page](https://claudehunt.github.io/setups/) and publish it from there, or copy a file in `data/setups`.
+
 ## Work on the site
 
 `npm run dev` starts it on your computer. `npm test` runs the tests. Keep each pull request to one change.
+
+## Licence of what you add
+
+Code you add is under the [MIT licence](LICENSE). Text, data and pictures are under the [content licence](LICENSE-CONTENT.md). Only add things you made or may share.

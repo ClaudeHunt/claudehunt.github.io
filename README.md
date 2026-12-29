@@ -12,6 +12,11 @@ The best things people make with Claude, hunted daily: short lessons with diagra
 |---|---|
 | Lessons, concepts and techniques | `src/lib/lessons.js`, checked against Anthropic’s own pages |
 | MCP servers, agents, integrations and winners | `data/tools`, with stars and dates in `data/tool-facts.json` |
+| Reports from people, challenge entries | `data/reports` and `data/entries.json`, written by `scripts/community.mjs` from GitHub issues |
+| Rank history | `data/history`, one file a day |
+| Hunters, points and founding places | worked out by `scripts/hunters.mjs`; places are in `data/founders.json` |
+| Setups | `data/setups` |
+| Weekly challenges | `src/lib/challenges.js` |
 | Daily finds | `data/daily`, chosen with Claude’s help from an automatic shortlist |
 | Skills and reviews | `data/skills` |
 | Stars, licences and scan results | `data/facts`, written by scripts every week |
@@ -22,6 +27,12 @@ The best things people make with Claude, hunted daily: short lessons with diagra
 Skills are scanned with NVIDIA's [SkillSpector](https://github.com/NVIDIA/SkillSpector). We never run them, and we never call one safe.
 
 The full skill list is open data at `/skills.json`.
+
+## How reports work
+
+Someone fills in the report form. The community workflow checks the skill name, the fixed answers and the age of the account, saves the result, publishes the site and closes the issue with a thank you. Text that people write stays in the issue and is never copied to the site.
+
+To accept a challenge entry, open its link, check it, and add the `accepted` label. To remove a report, delete it from `data/reports` and close its issue. The workflow uses the labels `report`, `challenge`, `accepted`, `setup` and `tool`, so they must exist.
 
 ## Run it yourself
 
@@ -44,4 +55,4 @@ The logo and illustrations were drawn for this project (`src/lib/logo.js`, `src/
 
 ## Licence
 
-The code is [MIT](LICENSE). Linked projects belong to their makers and have their own licences.
+The code is [MIT](LICENSE). The lessons, reviews, collected data and illustrations are [CC BY-NC-SA 4.0](LICENSE-CONTENT.md), and the name and logo are not licensed. Linked projects belong to their makers and have their own licences.

@@ -22,6 +22,8 @@ import { SCAN } from '../lib/data.js';
       </tbody>
     </table>
     <p>Until someone tests a skill, it shows points out of 55. Tested skills rank above untested ones, and skills with a confirmed risk go to the bottom. Nobody can pay for a better place.</p>
+    <h2>Reports from people</h2>
+    <p>“Worked for 3 of 4 people” comes from people who used the skill and told us with their GitHub account. Each person counts once for each skill, new accounts are turned down, and makers cannot report on their own project. We check these rules automatically, but we cannot prove that someone used a skill. Reports do not change the points or the rank.</p>
     <h2>Security scan</h2>
     <p>We use <a href="https://github.com/NVIDIA/SkillSpector">SkillSpector</a>, a free scanner from NVIDIA. It reads the files and looks for known warning signs. We never run the skill, and we scan at most 10 skills from each collection.</p>
     <dl class="labels">{Object.entries(SCAN).map(([k, s]) => <><dt><span class={`scan ${k}`}>{s.label}</span></dt><dd>{s.help}</dd></>)}</dl>
