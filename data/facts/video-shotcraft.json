@@ -1,11 +1,11 @@
 {
   "slug": "video-shotcraft",
-  "refreshed": "2026-12-29",
+  "refreshed": "2026-12-30",
   "description": "AI video skill for Claude Code & Codex — cinematic, editable product promos with Remotion: 124 shot recipe cards, 150 motion previews, beat sync, sound design, Motion Workbench & JianYing (CapCut CN) export.",
-  "stars": 29673,
+  "stars": 29911,
   "license": "Apache-2.0",
-  "pushed": "2026-12-24",
-  "readmeLength": 19806,
+  "pushed": "2026-12-29",
+  "readmeLength": 21971,
   "readmeHasInstall": true,
   "archived": false,
   "scan": {

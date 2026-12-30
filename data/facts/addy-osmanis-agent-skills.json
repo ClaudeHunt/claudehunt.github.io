@@ -1,11 +1,11 @@
 {
   "slug": "addy-osmanis-agent-skills",
-  "refreshed": "2026-12-29",
+  "refreshed": "2026-12-30",
   "description": "Production-grade engineering skills for AI coding agents.",
-  "stars": 127231,
+  "stars": 127498,
   "license": "MIT",
-  "pushed": "2026-12-23",
-  "readmeLength": 25316,
+  "pushed": "2026-12-30",
+  "readmeLength": 25318,
   "readmeHasInstall": true,
   "archived": false,
   "scan": {

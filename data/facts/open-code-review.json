@@ -1,10 +1,10 @@
 {
   "slug": "open-code-review",
-  "refreshed": "2026-12-29",
+  "refreshed": "2026-12-30",
   "description": "Secure, fast, efficient, battle-tested at Alibaba's scale. Hybrid architecture code review tool: deterministic pipelines + LLM Agent, precise line-level comments, built-in multi-language ruleset (NPE, thread-safety, XSS, SQL injection), OpenAI & Anthropic compatible.",
-  "stars": 62281,
+  "stars": 62359,
   "license": "Apache-2.0",
-  "pushed": "2026-12-29",
+  "pushed": "2026-12-30",
   "readmeLength": 18087,
   "readmeHasInstall": true,
   "archived": false,

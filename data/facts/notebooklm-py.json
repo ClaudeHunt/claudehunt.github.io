@@ -1,8 +1,8 @@
 {
   "slug": "notebooklm-py",
-  "refreshed": "2026-12-29",
+  "refreshed": "2026-12-30",
   "description": "Unofficial Python API and agentic skill for Google Gemini Notebook. Full programmatic access to Gemini Notebook's features—including capabilities the web UI doesn't expose—via Python, CLI, and AI agents like Claude Code, Codex, and OpenClaw.",
-  "stars": 20676,
+  "stars": 20687,
   "license": "MIT",
   "pushed": "2026-12-27",
   "readmeLength": 25042,

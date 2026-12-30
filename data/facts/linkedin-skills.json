@@ -1,10 +1,10 @@
 {
   "slug": "linkedin-skills",
-  "refreshed": "2026-12-29",
+  "refreshed": "2026-12-30",
   "description": "Claude skills for LinkedIn. 12 Claude Code and Codex skills that write human-sounding LinkedIn posts, craft comments that get noticed, analyze your feed, and build a publishing cadence, all from your terminal. Content engineering by Creative Content Crafts. MIT.",
-  "stars": 9051,
+  "stars": 9490,
   "license": "MIT",
-  "pushed": "2026-12-23",
+  "pushed": "2026-12-29",
   "readmeLength": 33073,
   "readmeHasInstall": true,
   "archived": false,
