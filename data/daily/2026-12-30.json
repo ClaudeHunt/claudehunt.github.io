@@ -1,0 +1,99 @@
+{
+  "date": "2026-12-30",
+  "items": [
+    {
+      "title": "Why Claude Code may lose the thread in long sessions",
+      "url": "https://www.dbreunig.com/2026/12/29/can-you-master-a-tool-you-can-t-understand.html",
+      "type": "guide",
+      "source": "dbreunig.com",
+      "why": "Drew Breunig studied his own logs and found that Opus 5.6 now keeps shorter file notes when it summarises a long chat, then rereads many files. He cannot prove this causes the odd behaviour, but his advice helps: keep your project tidy.",
+      "discussion": "https://news.ycombinator.com/item?id=51110228"
+    },
+    {
+      "title": "Ask data brokers to remove your personal details",
+      "url": "https://github.com/ghostayame/data-broker-opt-out-skill",
+      "type": "skill",
+      "source": "GitHub",
+      "why": "Claude looks for sites that show your information, writes the removal requests and sends the ones you approve. The page is honest about limits: a company may refuse, and data can come back. Form filling needs Claude in Chrome on a paid plan."
+    },
+    {
+      "title": "Using auto mode? Update before February 16",
+      "url": "https://claude.com/changelog/auto-mode-changes-february-16",
+      "type": "news",
+      "source": "Claude changelog",
+      "why": "Anthropic is moving auto mode's safety checks to its servers. Older versions of Claude Code may lose auto mode, and scripts may fail without a clear error. The page lists the versions you need."
+    },
+    {
+      "title": "Mathematicians say the new Claude blocks their work",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1061986/claude-is-refusing-to-do-a-ton-of-math-now",
+      "type": "news",
+      "source": "The Verge",
+      "why": "Researchers tell The Verge that Opus 5.6 refuses many harmless questions because of new code-breaking safeguards. Anthropic says it chose to start too strict and will narrow the rules, and that Opus 5.5 keeps its old ones.",
+      "discussion": "https://news.ycombinator.com/item?id=51117896"
+    },
+    {
+      "title": "Check that the cases in a court brief are real",
+      "url": "https://github.com/djmoore-projects/briefgate",
+      "type": "project",
+      "source": "GitHub",
+      "why": "Several Claude agents check each citation, and the partner cannot sign until every doubt is settled. The demo uses the famous filing with invented cases, and you can replay it without an API key. It is new, so treat it as a demo."
+    },
+    {
+      "title": "How a pirate ship storm film was made with Claude",
+      "url": "https://www.youtube.com/watch?v=kpFBYwBBWuc",
+      "type": "video",
+      "source": "YouTube",
+      "why": "A 14 minute story of making a 28 second film with Opus 5.6 and Blender, including the idea that was thrown away. One habit to borrow: ask Claude to list the three things that look most fake, then fix only the worst. The skill is free."
+    },
+    {
+      "title": "Turn data into clear scientific figures",
+      "url": "https://github.com/JLSteenwyk/iris",
+      "type": "skill",
+      "source": "GitHub",
+      "why": "Seventeen open source skills for plots, scientific drawings and graphical abstracts, with worked examples to learn from. It can also remember your style choices, so the next figure matches the last one."
+    },
+    {
+      "title": "Let Claude sign in to websites for you",
+      "url": "https://claude.com/changelog/saved-logins-for-browser-tasks",
+      "type": "news",
+      "source": "Claude changelog",
+      "why": "Save a login once and Claude's cloud browser can use it later. Anthropic says Claude cannot see the password field. Read the part on \"Always allow\" first, because Anthropic can open those passwords. In beta on paid personal plans in the US."
+    },
+    {
+      "title": "A desktop window for Claude Code",
+      "url": "https://github.com/HHAKOBIAN/claudus",
+      "type": "project",
+      "source": "GitHub",
+      "why": "A free, open source app for people who do not enjoy the terminal. It shows each step, lets you check changes and turns Claude's questions into buttons. It is an early version, not from Anthropic, and the Windows installer is not signed yet."
+    },
+    {
+      "title": "Clean up a messy building plan",
+      "url": "https://github.com/hamzaabduljabbar/cad-cleanup",
+      "type": "skill",
+      "source": "GitHub",
+      "why": "Give Claude a crowded CAD drawing and it keeps what your trade needs, hides the rest and asks about unclear parts. The author shares the mistakes too: 90% of its decisions were right on six plans, so a drafter must still check."
+    },
+    {
+      "title": "3D objects that look like crisp pixel art",
+      "url": "https://github.com/aimrdy/dotta-experiments",
+      "type": "skill",
+      "source": "GitHub",
+      "why": "Ask for an object and Claude builds a real 3D model drawn in pixels, which you can turn in the browser. It comes with a sword, a pistol and a fighter jet to start from. You need Chrome or Edge with WebGPU."
+    },
+    {
+      "title": "A small helper that lives in your Mac's notch",
+      "url": "https://github.com/Souravdey777/notchling",
+      "type": "project",
+      "source": "GitHub",
+      "why": "Bob watches your Claude Code sessions, types what you say and can do tasks on your Mac, asking before anything important. It is open source and works with a Claude or Gemini key, or with a model on your own Mac."
+    },
+    {
+      "title": "Make animated Shorts with code",
+      "url": "https://github.com/nocodehack/animation-engine",
+      "type": "skill",
+      "source": "GitHub",
+      "why": "Claude plans the story, times the pictures to the voice and shows you one test shot before going on. The skill is free, but the voice comes from ElevenLabs, a separate service, unless you bring your own recording with word times.",
+      "submittedBy": "Anjan50"
+    }
+  ]
+}
