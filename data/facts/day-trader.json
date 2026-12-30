@@ -1,0 +1,41 @@
+{
+  "slug": "day-trader",
+  "refreshed": "2026-12-30",
+  "description": "11 Claude skills for day trading: scan thousands of charts, track breaking news, time every entry and exit, and replay every outcome before you risk a dollar.",
+  "stars": 13794,
+  "license": "MIT",
+  "pushed": "2026-10-20",
+  "readmeLength": 11216,
+  "readmeHasInstall": true,
+  "archived": false,
+  "scan": {
+    "tool": "SkillSpector 2.14.0",
+    "date": "2026-12-30",
+    "commit": "3d0f4ef6986f4984b7c6bd46f7ff4f87744c3abd",
+    "skillsFound": 11,
+    "skillsScanned": 10,
+    "skillsFlagged": 4,
+    "rules": [
+      {
+        "id": "E1",
+        "title": "External Transmission",
+        "severity": "medium",
+        "count": 6
+      },
+      {
+        "id": "TT3",
+        "title": "Tainted flow: 'req' from os.environ.get (line 181, credential/environment) → url",
+        "severity": "critical",
+        "count": 2
+      },
+      {
+        "id": "AST4",
+        "title": "subprocess module call",
+        "severity": "medium",
+        "count": 1
+      }
+    ],
+    "status": "caution",
+    "note": "Scanned 10 of 11 skills in this collection."
+  }
+}

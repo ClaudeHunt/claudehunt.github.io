@@ -1,0 +1,12 @@
+{
+  "slug": "day-trader",
+  "name": "Day Trader",
+  "repo": "Jakeschincariol/day-trader-skill",
+  "category": "business",
+  "review": "Eleven skills that cover a day trade from start to finish: find a chart setup, read the news, plan the stop and target, size the position and check it against your limits. One replays the trade 10,000 times and shows the odds, even when they are close to a coin flip.",
+  "bestFor": "Learning how day trading works with pretend money",
+  "watchOut": "Not financial advice, and most day traders lose money. It can send real orders if you connect a live broker account, so stay on paper trading and never set order tools to Always allow. Prices are free and can lag.",
+  "install": "/plugin marketplace add Jakeschincariol/day-trader-skill\n/plugin install day-trader-skill@day-trader-skill",
+  "added": "2026-12-29",
+  "addedBy": "Anjan50"
+}
