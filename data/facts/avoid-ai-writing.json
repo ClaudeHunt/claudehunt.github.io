@@ -1,11 +1,11 @@
 {
   "slug": "avoid-ai-writing",
-  "refreshed": "2026-12-30",
+  "refreshed": "2026-12-31",
   "description": "Skill that audits and rewrites content to remove AI writing patterns. Use it with your favorite agents including Claude Code, OpenClaw, Codex, and Hermes.",
-  "stars": 7113,
+  "stars": 7126,
   "license": "MIT",
-  "pushed": "2026-12-30",
-  "readmeLength": 30172,
+  "pushed": "2026-12-31",
+  "readmeLength": 30384,
   "readmeHasInstall": true,
   "archived": false,
   "scan": {

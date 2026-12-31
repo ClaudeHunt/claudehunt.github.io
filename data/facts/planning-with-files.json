@@ -1,8 +1,8 @@
 {
   "slug": "planning-with-files",
-  "refreshed": "2026-12-30",
+  "refreshed": "2026-12-31",
   "description": "Planning with Files (PWF) is a Markdown planning skill for AI coding agents. Resume work after a context reset, keep parallel tasks separate and record what was tested. Works with Claude Code, Codex, Cursor, OpenCode, GitHub Copilot, Hermes Agent and Pi.",
-  "stars": 28872,
+  "stars": 28896,
   "license": "MIT",
   "pushed": "2026-12-29",
   "readmeLength": 129159,

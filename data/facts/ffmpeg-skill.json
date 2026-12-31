@@ -1,11 +1,11 @@
 {
   "slug": "ffmpeg-skill",
-  "refreshed": "2026-12-30",
+  "refreshed": "2026-12-31",
   "description": "Video editing for AI agents: say what should change, one call makes it with FFmpeg on your machine and checks the file. Captions, vertical, pauses out, loudness. For Claude Code, Cursor and Codex. No cloud, no API keys.",
-  "stars": 19221,
+  "stars": 19481,
   "license": null,
-  "pushed": "2026-12-30",
-  "readmeLength": 20113,
+  "pushed": "2026-12-31",
+  "readmeLength": 21393,
   "readmeHasInstall": true,
   "archived": false,
   "scan": {

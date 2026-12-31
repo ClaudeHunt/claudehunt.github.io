@@ -1,10 +1,10 @@
 {
   "slug": "rea-video",
-  "refreshed": "2026-12-30",
+  "refreshed": "2026-12-31",
   "description": "Reverse-engineer any video, shot by shot: filmed, AI-generated or coded, and how to remake it. Breakdowns in the open VIDEO.md format. 逆向一切视频，逐个镜头看是拍的、AI 生成的还是代码做的，再告诉你怎么复刻；拆解结果按 VIDEO.md 格式输出。",
-  "stars": 22933,
+  "stars": 23182,
   "license": "Apache-2.0",
-  "pushed": "2026-12-28",
+  "pushed": "2026-12-30",
   "readmeLength": 20250,
   "readmeHasInstall": true,
   "archived": false,

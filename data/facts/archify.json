@@ -1,8 +1,8 @@
 {
   "slug": "archify",
-  "refreshed": "2026-12-30",
+  "refreshed": "2026-12-31",
   "description": "Turn any idea, plan, or codebase into an interactive diagram or one-page answer: 10 diagram types, Architecture Diagnosis, Story video and PR walkthroughs. An Agent Skill for Claude Code, Codex, Cursor and more.",
-  "stars": 115638,
+  "stars": 116106,
   "license": "Apache-2.0",
   "pushed": "2026-12-30",
   "readmeLength": 47111,

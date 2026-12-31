@@ -1,11 +1,11 @@
 {
   "slug": "last-30-days",
-  "refreshed": "2026-12-30",
+  "refreshed": "2026-12-31",
   "description": "The #1 agentic social search engine. AI agent skill that researches any topic across Reddit, X, YouTube, TikTok, HN, Polymarket & 15+ sources.",
-  "stars": 88891,
+  "stars": 89094,
   "license": "MIT",
-  "pushed": "2026-12-30",
-  "readmeLength": 41357,
+  "pushed": "2026-12-31",
+  "readmeLength": 42157,
   "readmeHasInstall": true,
   "archived": false,
   "scan": {

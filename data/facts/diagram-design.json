@@ -1,11 +1,11 @@
 {
   "slug": "diagram-design",
-  "refreshed": "2026-12-30",
+  "refreshed": "2026-12-31",
   "description": "Editorial diagram design for Claude Code, Codex, GitHub Copilot, Cursor, Factory Droid, Qoder, and Pi. 54 diagram types. Self-contained HTML + SVG. No shadows. No Mermaid slop.",
-  "stars": 84793,
+  "stars": 84939,
   "license": "MIT",
   "pushed": "2026-12-30",
-  "readmeLength": 68576,
+  "readmeLength": 68605,
   "readmeHasInstall": true,
   "archived": false,
   "scan": {
