@@ -1,0 +1,99 @@
+{
+  "date": "2026-12-31",
+  "items": [
+    {
+      "title": "Your Claude chat titles may reach a fraud checking company",
+      "url": "https://news.sulat.com/2026/12/31/claude-chat-titles-sift",
+      "type": "news",
+      "source": "Sulat",
+      "why": "A researcher published a request from their own Mac that carried a private chat title to Sift, but not the messages. Sulat checked the file and found no public reply from Anthropic about it. One easy step from the article: give sensitive chats a dull name.",
+      "discussion": "https://news.ycombinator.com/item?id=51130170"
+    },
+    {
+      "title": "Two short phrases for better graphics from Claude",
+      "url": "https://www.youtube.com/watch?v=4VukpIsu4zw",
+      "type": "video",
+      "source": "YouTube",
+      "why": "Andy Diep compared Claude models without seeing their names. Adding \"Make visuals look better\" won 9 of 10 picks but used about twice the tokens, and \"Don't change anything else\" keeps fixes small. It is one person's taste, and the maker also offers calls about editing setups."
+    },
+    {
+      "title": "Which Claude Code settings really make a difference?",
+      "url": "https://vidyal.ai/blog/coding-agent-playbook",
+      "type": "guide",
+      "source": "VidyalAI",
+      "why": "The author measured it on real bug fixes. A short CLAUDE.md made Haiku 5.5 work faster but did not clearly fix more bugs, while a stronger model did much better on the hard ones. The tests are small and only use Python, and the page says so."
+    },
+    {
+      "title": "Send files from Claude straight to your other apps",
+      "url": "https://claude.com/changelog/files-now-work-with-connectors",
+      "type": "news",
+      "source": "Claude changelog",
+      "why": "Claude can now put a file it made into a connected app, such as your cloud storage, or save one from there. It asks before the first file goes to each app. It only works with connectors that support files, and company plans must turn it on."
+    },
+    {
+      "title": "Turn an idea into a short 2D cartoon",
+      "url": "https://github.com/sanskarprajapati/claude-2D-animation",
+      "type": "skill",
+      "source": "GitHub",
+      "why": "Your image tool draws the pictures and Claude writes the code that moves them, as a funny talking clip or a quiet night film. The page is open about the cost: plan 30 to 45 pictures for a first 15 second version."
+    },
+    {
+      "title": "Make an AI-built dashboard look designed",
+      "url": "https://github.com/yasirnoori/unslop-dashboard",
+      "type": "skill",
+      "source": "GitHub",
+      "why": "A designer turned the rules behind their own dashboard into a free skill. Claude fixes space, colour, icons, text and charts in that order, then checks that your names and numbers stayed the same. The designer also takes on client projects."
+    },
+    {
+      "title": "SpaceX used Claude to train Grok, report says",
+      "url": "https://www.straitstimes.com/world/united-states/spacex-covertly-used-anthropic-ai-to-train-grok-new-york-times-reports",
+      "type": "news",
+      "source": "The Straits Times",
+      "why": "This Reuters story covers a New York Times report that SpaceX did this for more than a year. Elon Musk calls the number of Claude examples \"microscopic\" and says access came back within days. Anthropic did not reply to Reuters.",
+      "discussion": "https://news.ycombinator.com/item?id=51121955"
+    },
+    {
+      "title": "What happens if you say \"make it better\" 50 times?",
+      "url": "https://www.youtube.com/watch?v=0lcEEWETIcw",
+      "type": "video",
+      "source": "YouTube",
+      "why": "Opus 5.6 kept changing a simple survival game for 11 hours, at a cost of $181 in API prices. The maker says it got strange after about round 20 and became a pile of mini games. A fun lesson in giving clear goals. The video description has partner links."
+    },
+    {
+      "title": "See which notes your Claude agents read",
+      "url": "https://github.com/justbiar/clue",
+      "type": "project",
+      "source": "GitHub",
+      "why": "A free map of the Markdown files in your project. It shows which ones Claude always loads, which it opens only when needed and which no rule mentions, with a token estimate. Drag a file to change that. Works on Mac, Windows and Linux."
+    },
+    {
+      "title": "Investigate a break-in with Claude's help",
+      "url": "https://github.com/kkmookhey/outpace",
+      "type": "skill",
+      "source": "GitHub",
+      "why": "Three skills and an offline log scanner for security teams, built from Network Intelligence's own investigations. They help you search logs for known attacker signs, follow the evidence and write the report. The scanner prints counts and times, never your log lines."
+    },
+    {
+      "title": "The \"No Claude\" licence no longer names Claude's maker",
+      "url": "https://thenewstack.io/no-claude-license-mitnc/",
+      "type": "news",
+      "source": "The New Stack",
+      "why": "A developer wrote a licence meant to stop Anthropic from using people's code, in protest at its limits on AI research. The new version judges any AI lab by what it does. Read this before you use it: an Open Source Definition co-author says it does not count as open source.",
+      "discussion": "https://news.ycombinator.com/item?id=51122781"
+    },
+    {
+      "title": "Add filament settings to Bambu Studio by asking",
+      "url": "https://github.com/OMGitsLone/bambu-filament-preset",
+      "type": "skill",
+      "source": "GitHub",
+      "why": "For people with a Bambu Lab 3D printer. Tell Claude which filament you bought and it writes the preset for your printer and nozzle, using data for 16 brands and more than 120 colours. Free and open source."
+    },
+    {
+      "title": "Claude Code's advisor turns off on January 5",
+      "url": "https://claude.com/changelog/claude-code-advisor-turns-off-by-default",
+      "type": "news",
+      "source": "Claude changelog",
+      "why": "If you use the experimental advisor for a second opinion, plan for the change now. Anthropic says most tasks no longer need it. You can ask for a subagent with a stronger model instead, or turn the advisor back on with an environment variable for now."
+    }
+  ]
+}
