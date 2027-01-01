@@ -1,0 +1,96 @@
+{
+  "date": "2027-01-01",
+  "items": [
+    {
+      "title": "Anthropic confirms it sent chat titles to a fraud checking company",
+      "url": "https://support.claude.com/en/articles/19350237-chat-titles-and-location-data-erroneously-shared-with-our-fraud-prevention-provider",
+      "type": "news",
+      "source": "Claude Help Center",
+      "why": "Yesterday's story now has an official answer. Anthropic says titles went to Sift by mistake from June 2024 to December 2026, and phone location in limited cases, but not full chats. The page lists which apps were affected and what to update or restart."
+    },
+    {
+      "title": "Your Claude limits go twice as far until January 3",
+      "url": "https://support.claude.com/en/articles/19096155",
+      "type": "news",
+      "source": "Claude Help Center",
+      "why": "A good weekend for that big project. Until 4pm Pacific time on January 3, use counts half as much toward your limits on most paid plans, with nothing to switch on. Personal accounts must be from before December 21, and free plans and the API are not included."
+    },
+    {
+      "title": "Build your own daily language lesson",
+      "url": "https://aiparabellum.com/learn-language-with-claude-code",
+      "type": "guide",
+      "source": "AI Parabellum",
+      "why": "A New Year's goal you can set up with a few small text files. Claude Code teaches five phrases, marks your answers and brings back the words you missed. The authors tried only a few Spanish lessons, and they say to check doubtful phrases with a native speaker."
+    },
+    {
+      "title": "Make pixel art that reacts to light and weather",
+      "url": "https://github.com/DeadInternetStudios/wet-pixels",
+      "type": "skill",
+      "source": "GitHub",
+      "why": "For people who make 2D games. Claude helps you draw or fix sprites and export them for any engine. In Godot, lamps, rain and snow can also change the scene while it runs. It is free and still an early alpha version."
+    },
+    {
+      "title": "A walk through Mumbai from a two-sentence prompt",
+      "url": "https://www.youtube.com/watch?v=gF45PrUdxpg",
+      "type": "video",
+      "source": "YouTube",
+      "why": "A 29 second look at a rainy 3D street that Opus 5.6 coded in about 17 minutes. The maker says the rain and the Marathi shop signs were Claude's own idea. The full prompt is in the description, so you can swap in your own city."
+    },
+    {
+      "title": "Turn product photos into a 3D commercial",
+      "url": "https://github.com/izlabs/tvckit",
+      "type": "skill",
+      "source": "GitHub",
+      "why": "Claude builds your product as a real 3D model in Blender, then lights it, moves it and adds music and text. You approve pictures at each step before the full render starts. No AI video model is used. Liquids, steam and sparkling gems are not in this version yet."
+    },
+    {
+      "title": "What does ten hours of work add to a game?",
+      "url": "https://www.youtube.com/watch?v=RryyXFiZT_s",
+      "type": "video",
+      "source": "YouTube",
+      "why": "See the same desert game after 30 minutes, 3 hours and 10 hours of Opus 5.6, while a second Claude criticises the pictures. The maker puts the cost at about $108 in API prices and says openly where they had to step in."
+    },
+    {
+      "title": "Research your family tree without inventing ancestors",
+      "url": "https://github.com/starl3xx/ethical-genealogy-agent-kit",
+      "type": "project",
+      "source": "GitHub",
+      "why": "A free kit for Claude Code and other agents. It prepares searches for 63 archives, leaves the sites that do not allow programs to you, and checks that the names of living relatives stay private. The maker is also preparing a genealogy app built on it."
+    },
+    {
+      "title": "Type PINs and API keys into a form, not the chat",
+      "url": "https://claude.com/changelog/secure-form-pins-and-api-keys",
+      "type": "news",
+      "source": "Claude changelog",
+      "why": "When a website asks for a PIN or key during a browser task, you can now enter it in a secure form and the browser fills it in. It is rolling out on Pro, Max and Ultra, and on eligible Team and Enterprise plans."
+    },
+    {
+      "title": "See what your Claude agents are doing right now",
+      "url": "https://github.com/kromminga15-prog/Claude-Live-Status",
+      "type": "project",
+      "source": "GitHub",
+      "why": "A side panel for the Claude desktop app on Windows and Mac. It shows your usage limits, each agent's job, an estimate of the time left and the newest picture in your project. A short sound tells you when Claude needs you. In English and German."
+    },
+    {
+      "title": "Remove the habits that make writing sound like AI",
+      "url": "https://github.com/farrashaykar/not-just-x",
+      "type": "skill",
+      "source": "GitHub",
+      "why": "It finds tired patterns such as \"it's not just X, it's Y\", explains them and rewrites the text. If a fact is missing, it leaves a marked gap instead of making one up. Works in English, Indonesian and Mandarin, with three more languages in beta."
+    },
+    {
+      "title": "Opus 5.6 and GPT-6.3 Astra make the same 13 animations",
+      "url": "https://www.youtube.com/watch?v=ZbtS9dXLnSM",
+      "type": "video",
+      "source": "YouTube",
+      "why": "Lukas Margerie shows the results side by side, from logos to app screens. One useful point about cost: Opus is half the price per token but used more output tokens in every test. It is one person's view, and some links in the description are affiliate links."
+    },
+    {
+      "title": "Turn a real neighbourhood into a pixel city",
+      "url": "https://github.com/DanisFabric/pixel-city-atlas",
+      "type": "skill",
+      "source": "GitHub",
+      "why": "Name a place and Claude can build a small isometric city that opens in your browser, where you follow a commuter or ride a ferry. There is a live demo to look at first, and the skill is free with an MIT licence."
+    }
+  ]
+}
