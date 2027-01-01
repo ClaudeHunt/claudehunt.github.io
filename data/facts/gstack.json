@@ -1,10 +1,10 @@
 {
   "slug": "gstack",
-  "refreshed": "2026-12-31",
+  "refreshed": "2027-01-01",
   "description": "Ship agent-written code you can trust: review, QA, a destructive-command guard and PRs that carry their own evidence, for Claude Code and other coding agents.",
-  "stars": 146633,
+  "stars": 146738,
   "license": "MIT",
-  "pushed": "2026-12-31",
+  "pushed": "2027-01-01",
   "readmeLength": 11022,
   "readmeHasInstall": true,
   "archived": false,

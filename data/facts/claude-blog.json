@@ -1,10 +1,10 @@
 {
   "slug": "claude-blog",
-  "refreshed": "2026-12-31",
+  "refreshed": "2027-01-01",
   "description": "Free, open source blog writer for Claude Code. Researches current sources, writes answer-first posts for Google and AI answers, has an independent reviewer score each one out of 100 and ships only after five delivery gates. 32 skills, 30 /blog commands, 5 agents. Active development at AI-Marketing-Hub/claude-blog; public releases ship here.",
-  "stars": 3268,
+  "stars": 3272,
   "license": "MIT",
-  "pushed": "2026-12-15",
+  "pushed": "2027-01-01",
   "readmeLength": 24724,
   "readmeHasInstall": true,
   "archived": false,
