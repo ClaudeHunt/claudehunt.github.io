@@ -2,7 +2,7 @@
   "slug": "claude-seo",
   "refreshed": "2027-01-02",
   "description": "Universal SEO skill for Claude Code. 30 sub-skills + 20 sub-agents covering technical SEO, E-E-A-T, schema, GEO/AEO, agent readiness (Lighthouse Agentic Browsing, WebMCP, llms.txt), backlinks, local SEO, e-commerce, international SEO, Google APIs, and PDF/HTML/Excel reporting. 8 optional extensions for live SEO data.",
-  "stars": 37493,
+  "stars": 37513,
   "license": "MIT",
   "pushed": "2027-01-01",
   "readmeLength": 28384,

@@ -1,10 +1,10 @@
 {
   "slug": "claude-mem",
-  "refreshed": "2027-01-01",
+  "refreshed": "2027-01-02",
   "description": "Persistent Context Across Sessions for Every Agent –  Captures everything your agent does during sessions, compresses it with AI, and injects relevant context back into future sessions. Works with Claude Code, OpenClaw, Codex, Gemini, Hermes, Copilot, OpenCode + More",
-  "stars": 124827,
+  "stars": 124929,
   "license": "Apache-2.0",
-  "pushed": "2027-01-01",
+  "pushed": "2027-01-02",
   "readmeLength": 37130,
   "readmeHasInstall": true,
   "archived": false,

@@ -1,8 +1,8 @@
 {
   "slug": "humanizer",
-  "refreshed": "2027-01-01",
+  "refreshed": "2027-01-02",
   "description": "Agent skill that removes signs of AI-generated writing from text",
-  "stars": 86389,
+  "stars": 86633,
   "license": "MIT",
   "pushed": "2026-12-30",
   "readmeLength": 13665,
