@@ -1,0 +1,71 @@
+{
+  "slug": "stitch-skills",
+  "refreshed": "2027-01-02",
+  "description": "A library of Agent Skills designed to work with the Stitch MCP server. Each skill follows the Agent Skills open standard, for compatibility with coding agents such as Antigravity, Gemini CLI, Claude Code, Cursor.",
+  "stars": 19296,
+  "license": "Apache-2.0",
+  "pushed": "2026-12-22",
+  "readmeLength": 17412,
+  "readmeHasInstall": true,
+  "archived": false,
+  "scan": {
+    "tool": "SkillSpector 2.14.0",
+    "date": "2027-01-02",
+    "commit": "5f0a59a4b58fd4e1eac60b95447bfb8005412902",
+    "skillsFound": 16,
+    "skillsScanned": 10,
+    "skillsFlagged": 7,
+    "rules": [
+      {
+        "id": "RP1",
+        "title": "MCP server referenced without pinned version: 'npx skills'.",
+        "severity": "medium",
+        "count": 118
+      },
+      {
+        "id": "AS3",
+        "title": "Skill Enumeration",
+        "severity": "medium",
+        "count": 4
+      },
+      {
+        "id": "AR2",
+        "title": "Anti-Refusal Statement",
+        "severity": "high",
+        "count": 3
+      },
+      {
+        "id": "SC1",
+        "title": "Unpinned Dependencies",
+        "severity": "low",
+        "count": 2
+      },
+      {
+        "id": "PE3",
+        "title": "Credential Access",
+        "severity": "high",
+        "count": 2
+      },
+      {
+        "id": "AS2",
+        "title": "MCP Config Access",
+        "severity": "high",
+        "count": 1
+      },
+      {
+        "id": "P6",
+        "title": "Direct Prompt Extraction",
+        "severity": "high",
+        "count": 1
+      },
+      {
+        "id": "LP1",
+        "title": "Code capability 'env' detected in tests/fetch-stitch.test.mjs but not covered by",
+        "severity": "high",
+        "count": 1
+      }
+    ],
+    "status": "caution",
+    "note": "Scanned 10 of 16 skills in this collection."
+  }
+}

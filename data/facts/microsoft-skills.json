@@ -1,0 +1,71 @@
+{
+  "slug": "microsoft-skills",
+  "refreshed": "2027-01-02",
+  "description": "Skills, MCP servers, Custom Agents, Agents.md for SDKs to ground Coding Agents",
+  "stars": 3401,
+  "license": "MIT",
+  "pushed": "2027-01-01",
+  "readmeLength": 43820,
+  "readmeHasInstall": true,
+  "archived": false,
+  "scan": {
+    "tool": "SkillSpector 2.14.0",
+    "date": "2027-01-02",
+    "commit": "a50fc3f32c922763fef923d8ce4623fd5badbf73",
+    "skillsFound": 214,
+    "skillsScanned": 10,
+    "skillsFlagged": 5,
+    "rules": [
+      {
+        "id": "E1",
+        "title": "External Transmission",
+        "severity": "medium",
+        "count": 12
+      },
+      {
+        "id": "RP1",
+        "title": "MCP server referenced without pinned version: 'npx @modelcontextprotocol/inspect",
+        "severity": "medium",
+        "count": 8
+      },
+      {
+        "id": "EA1",
+        "title": "Unrestricted Tool Access",
+        "severity": "medium",
+        "count": 6
+      },
+      {
+        "id": "RA1",
+        "title": "Self-Modification",
+        "severity": "high",
+        "count": 5
+      },
+      {
+        "id": "EA2",
+        "title": "Autonomous Decision Making",
+        "severity": "medium",
+        "count": 2
+      },
+      {
+        "id": "SC1",
+        "title": "Unpinned Dependencies",
+        "severity": "low",
+        "count": 2
+      },
+      {
+        "id": "SC4",
+        "title": "Unverifiable Dependency: anthropic has 4 known advisory(ies) (CVE-2026-34450 (Cl",
+        "severity": "low",
+        "count": 2
+      },
+      {
+        "id": "MP2",
+        "title": "Context Window Stuffing",
+        "severity": "medium",
+        "count": 1
+      }
+    ],
+    "status": "caution",
+    "note": "Scanned 10 of 214 skills in this collection."
+  }
+}

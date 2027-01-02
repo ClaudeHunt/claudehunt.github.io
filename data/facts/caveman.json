@@ -1,0 +1,41 @@
+{
+  "slug": "caveman",
+  "refreshed": "2027-01-02",
+  "description": "why use many token when few token do trick. Skill + local proxy for coding agents: shorter answers, smaller tool output, every original recoverable.",
+  "stars": 129919,
+  "license": "Apache-2.0",
+  "pushed": "2026-12-29",
+  "readmeLength": 28163,
+  "readmeHasInstall": true,
+  "archived": false,
+  "scan": {
+    "tool": "SkillSpector 2.14.0",
+    "date": "2027-01-02",
+    "commit": "95227c7c981aa64e97c2398cb3d704e2612fe4b7",
+    "skillsFound": 22,
+    "skillsScanned": 10,
+    "skillsFlagged": 3,
+    "rules": [
+      {
+        "id": "RA2",
+        "title": "Session Persistence",
+        "severity": "medium",
+        "count": 1
+      },
+      {
+        "id": "MP3",
+        "title": "Memory Manipulation",
+        "severity": "high",
+        "count": 1
+      },
+      {
+        "id": "E1",
+        "title": "External Transmission",
+        "severity": "medium",
+        "count": 1
+      }
+    ],
+    "status": "caution",
+    "note": "Scanned 10 of 22 skills in this collection."
+  }
+}

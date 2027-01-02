@@ -1,0 +1,47 @@
+{
+  "slug": "remotion-skills",
+  "refreshed": "2027-01-02",
+  "description": "Agent Skills",
+  "stars": 10762,
+  "license": null,
+  "pushed": "2026-12-30",
+  "readmeLength": 5106,
+  "readmeHasInstall": true,
+  "archived": false,
+  "scan": {
+    "tool": "SkillSpector 2.14.0",
+    "date": "2027-01-02",
+    "commit": "82b4a2d87e24bab5384976b91a8aa2ed3da4162a",
+    "skillsFound": 14,
+    "skillsScanned": 10,
+    "skillsFlagged": 8,
+    "rules": [
+      {
+        "id": "RP1",
+        "title": "MCP server referenced without pinned version: 'npx remotion'.",
+        "severity": "medium",
+        "count": 47
+      },
+      {
+        "id": "PE3",
+        "title": "Credential Access",
+        "severity": "high",
+        "count": 6
+      },
+      {
+        "id": "E1",
+        "title": "External Transmission",
+        "severity": "medium",
+        "count": 6
+      },
+      {
+        "id": "EA4",
+        "title": "Unbounded Resource Access",
+        "severity": "medium",
+        "count": 1
+      }
+    ],
+    "status": "caution",
+    "note": "Scanned 10 of 14 skills in this collection."
+  }
+}

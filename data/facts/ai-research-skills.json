@@ -1,0 +1,71 @@
+{
+  "slug": "ai-research-skills",
+  "refreshed": "2027-01-02",
+  "description": "Comprehensive open-source library of AI research and engineering skills for any AI model. Package the skills and your claude code/codex/gemini agent will be an AI research agent with full horsepower. Maintained by Orchestra Research.",
+  "stars": 15580,
+  "license": "MIT",
+  "pushed": "2026-10-11",
+  "readmeLength": 45956,
+  "readmeHasInstall": true,
+  "archived": false,
+  "scan": {
+    "tool": "SkillSpector 2.14.0",
+    "date": "2027-01-02",
+    "commit": "773a52944ba4747a18bd4ae9ade53fff041adcbc",
+    "skillsFound": 98,
+    "skillsScanned": 10,
+    "skillsFlagged": 6,
+    "rules": [
+      {
+        "id": "PE3",
+        "title": "Credential Access",
+        "severity": "high",
+        "count": 6
+      },
+      {
+        "id": "E1",
+        "title": "External Transmission",
+        "severity": "medium",
+        "count": 5
+      },
+      {
+        "id": "RP1",
+        "title": "Docker image referenced without tag or digest: 'docker run qdrant/qdrant'.",
+        "severity": "medium",
+        "count": 4
+      },
+      {
+        "id": "PE2",
+        "title": "Sudo/Root Execution",
+        "severity": "medium",
+        "count": 3
+      },
+      {
+        "id": "AS3",
+        "title": "Skill Enumeration",
+        "severity": "medium",
+        "count": 3
+      },
+      {
+        "id": "SSRF2",
+        "title": "Internal Network Request",
+        "severity": "medium",
+        "count": 2
+      },
+      {
+        "id": "OH1",
+        "title": "Unvalidated Output Injection",
+        "severity": "high",
+        "count": 1
+      },
+      {
+        "id": "EA2",
+        "title": "Autonomous Decision Making",
+        "severity": "medium",
+        "count": 1
+      }
+    ],
+    "status": "caution",
+    "note": "Scanned 10 of 98 skills in this collection."
+  }
+}

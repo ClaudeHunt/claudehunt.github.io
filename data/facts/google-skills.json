@@ -1,0 +1,71 @@
+{
+  "slug": "google-skills",
+  "refreshed": "2027-01-02",
+  "description": "Agent Skills for Google products and technologies",
+  "stars": 28082,
+  "license": "Apache-2.0",
+  "pushed": "2026-12-31",
+  "readmeLength": 26132,
+  "readmeHasInstall": true,
+  "archived": false,
+  "scan": {
+    "tool": "SkillSpector 2.14.0",
+    "date": "2027-01-02",
+    "commit": "6b178b3d204f26def0ba36df99090e288b3ed469",
+    "skillsFound": 245,
+    "skillsScanned": 10,
+    "skillsFlagged": 6,
+    "rules": [
+      {
+        "id": "PE3",
+        "title": "Credential Access",
+        "severity": "high",
+        "count": 7
+      },
+      {
+        "id": "YR1",
+        "title": "YARA rule 'c2_framework_indicators': Command-and-control framework indicators (C",
+        "severity": "critical",
+        "count": 5
+      },
+      {
+        "id": "P9",
+        "title": "Whitespace Padding",
+        "severity": "medium",
+        "count": 4
+      },
+      {
+        "id": "EA1",
+        "title": "Unrestricted Tool Access",
+        "severity": "medium",
+        "count": 2
+      },
+      {
+        "id": "YR4",
+        "title": "YARA rule 'agent_skill_mcp_tool_poisoning_metadata': MCP/tool metadata poisoning",
+        "severity": "high",
+        "count": 2
+      },
+      {
+        "id": "MP2",
+        "title": "Context Window Stuffing",
+        "severity": "medium",
+        "count": 1
+      },
+      {
+        "id": "EA2",
+        "title": "Autonomous Decision Making",
+        "severity": "medium",
+        "count": 1
+      },
+      {
+        "id": "PE1",
+        "title": "Excessive Permissions",
+        "severity": "low",
+        "count": 1
+      }
+    ],
+    "status": "caution",
+    "note": "Scanned 10 of 245 skills in this collection."
+  }
+}

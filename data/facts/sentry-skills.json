@@ -1,0 +1,53 @@
+{
+  "slug": "sentry-skills",
+  "refreshed": "2027-01-02",
+  "description": "Agent Skills used by the Sentry team for development.",
+  "stars": 1285,
+  "license": "Apache-2.0",
+  "pushed": "2026-12-22",
+  "readmeLength": 13283,
+  "readmeHasInstall": true,
+  "archived": false,
+  "scan": {
+    "tool": "SkillSpector 2.14.0",
+    "date": "2027-01-02",
+    "commit": "6bc9c0e69772c3511c424a063e78f396566927dd",
+    "skillsFound": 33,
+    "skillsScanned": 10,
+    "skillsFlagged": 4,
+    "rules": [
+      {
+        "id": "RP1",
+        "title": "MCP server referenced without pinned version: 'npx @netlify/axis'.",
+        "severity": "medium",
+        "count": 14
+      },
+      {
+        "id": "AS3",
+        "title": "Skill Enumeration",
+        "severity": "medium",
+        "count": 7
+      },
+      {
+        "id": "AST4",
+        "title": "subprocess module call",
+        "severity": "medium",
+        "count": 7
+      },
+      {
+        "id": "RA1",
+        "title": "Self-Modification",
+        "severity": "high",
+        "count": 3
+      },
+      {
+        "id": "E4",
+        "title": "Context Leakage",
+        "severity": "high",
+        "count": 1
+      }
+    ],
+    "status": "caution",
+    "note": "Scanned 10 of 33 skills in this collection."
+  }
+}

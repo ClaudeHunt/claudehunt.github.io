@@ -1,0 +1,12 @@
+{
+  "slug": "hugging-face-skills",
+  "name": "Hugging Face Skills",
+  "repo": "huggingface/skills",
+  "category": "research",
+  "review": "Official skills for Hugging Face, the home of open AI models. Claude can find models and data, prepare a dataset, train a model and check how good it is.",
+  "bestFor": "Trying, training and comparing open AI models",
+  "watchOut": "Training on rented computers costs money. Check the price before you let it start.",
+  "install": "/plugin marketplace add huggingface/skills\n/plugin install hf-cli@huggingface-skills",
+  "added": "2027-01-01",
+  "addedBy": "Anjan50"
+}

@@ -1,0 +1,46 @@
+{
+  "slug": "playwright-skill",
+  "refreshed": "2027-01-02",
+  "description": "General-purpose Playwright automation for coding agents",
+  "stars": 3394,
+  "license": "MIT",
+  "pushed": "2026-12-01",
+  "readmeLength": 9033,
+  "readmeHasInstall": true,
+  "archived": false,
+  "scan": {
+    "tool": "SkillSpector 2.14.0",
+    "date": "2027-01-02",
+    "commit": "dd47a6a023e249eb1b36e9e943eab89d0900865d",
+    "skillsFound": 1,
+    "skillsScanned": 1,
+    "skillsFlagged": 1,
+    "rules": [
+      {
+        "id": "RP1",
+        "title": "MCP server referenced without pinned version: 'npx playwright'.",
+        "severity": "medium",
+        "count": 12
+      },
+      {
+        "id": "LP1",
+        "title": "Code capability 'env' detected in lib/helpers.js but not covered by declared per",
+        "severity": "high",
+        "count": 1
+      },
+      {
+        "id": "EA2",
+        "title": "Autonomous Decision Making",
+        "severity": "medium",
+        "count": 1
+      },
+      {
+        "id": "SC1",
+        "title": "Unpinned Dependencies",
+        "severity": "low",
+        "count": 1
+      }
+    ],
+    "status": "caution"
+  }
+}

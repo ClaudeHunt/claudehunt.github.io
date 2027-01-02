@@ -1,0 +1,12 @@
+{
+  "slug": "playwright-skill",
+  "name": "Playwright Skill",
+  "repo": "lackeyjb/playwright-skill",
+  "category": "coding",
+  "review": "Claude writes a small browser test for what you ask, runs it and shows you the result. The browser opens where you can see it, so you can watch what happens.",
+  "bestFor": "Checking that a web page really works",
+  "watchOut": "It runs code it has just written on your computer. Point it at your own test site first.",
+  "install": "/plugin marketplace add lackeyjb/playwright-skill\n/plugin install playwright-skill@playwright-skill",
+  "added": "2027-01-01",
+  "addedBy": "Anjan50"
+}

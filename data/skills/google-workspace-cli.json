@@ -1,0 +1,12 @@
+{
+  "slug": "google-workspace-cli",
+  "name": "Google Workspace CLI",
+  "repo": "googleworkspace/cli",
+  "category": "everyday",
+  "review": "One command line tool for Gmail, Drive, Calendar and the other Google apps, with more than 40 skills that show Claude how to use it. Good when the normal connectors cannot do what you need.",
+  "bestFor": "Doing the same Google task on many files or emails",
+  "watchOut": "A community project. Its own page now points to an official Google tool. It can change real mail and files, so start with a test account.",
+  "install": "npx skills add https://github.com/googleworkspace/cli",
+  "added": "2027-01-01",
+  "addedBy": "Anjan50"
+}

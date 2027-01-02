@@ -1,0 +1,12 @@
+{
+  "slug": "supabase-agent-skills",
+  "name": "Supabase Agent Skills",
+  "repo": "supabase/agent-skills",
+  "category": "coding",
+  "review": "Official help for building on Supabase, the database and sign-in service. One skill covers the whole product and another teaches good habits for Postgres, the database underneath.",
+  "bestFor": "Apps that use Supabase or Postgres",
+  "watchOut": "Try changes on a test project. A wrong access rule can show private data to everyone.",
+  "install": "npx skills add supabase/agent-skills",
+  "added": "2027-01-01",
+  "addedBy": "Anjan50"
+}

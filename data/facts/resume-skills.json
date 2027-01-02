@@ -1,0 +1,29 @@
+{
+  "slug": "resume-skills",
+  "refreshed": "2027-01-02",
+  "description": "A collection of AI agent skills focused on resume optimization, job applications, and career development. Built for job seekers, career changers, and professionals who want Claude Code to help with resume writing, ATS optimization, interview prep, and strategic job search.",
+  "stars": 3836,
+  "license": "MIT",
+  "pushed": "2026-06-19",
+  "readmeLength": 8621,
+  "readmeHasInstall": true,
+  "archived": false,
+  "scan": {
+    "tool": "SkillSpector 2.14.0",
+    "date": "2027-01-02",
+    "commit": "74ae19e7c62b0516d1c298328e5544976c12da5d",
+    "skillsFound": 22,
+    "skillsScanned": 10,
+    "skillsFlagged": 2,
+    "rules": [
+      {
+        "id": "AR2",
+        "title": "Anti-Refusal Statement",
+        "severity": "high",
+        "count": 2
+      }
+    ],
+    "status": "caution",
+    "note": "Scanned 10 of 22 skills in this collection."
+  }
+}

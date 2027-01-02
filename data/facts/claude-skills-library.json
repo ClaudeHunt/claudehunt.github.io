@@ -1,0 +1,71 @@
+{
+  "slug": "claude-skills-library",
+  "refreshed": "2027-01-02",
+  "description": "410 Claude Code skills & agent skills & plugins (120+ Agents, custom commands, 410+ skills, customizable references, scripts)for Claude Code, Codex, Gemini CLI, Cursor, and 8 more coding agents — engineering, marketing, product, compliance, C-level advisory, research, business operations, commercial & finance, and your daily productivity skills.",
+  "stars": 31855,
+  "license": "MIT",
+  "pushed": "2026-12-31",
+  "readmeLength": 32679,
+  "readmeHasInstall": true,
+  "archived": false,
+  "scan": {
+    "tool": "SkillSpector 2.14.0",
+    "date": "2027-01-02",
+    "commit": "7c0ac67af0f9f4043685519f9913c84b31fc658e",
+    "skillsFound": 481,
+    "skillsScanned": 10,
+    "skillsFlagged": 6,
+    "rules": [
+      {
+        "id": "TT2",
+        "title": "Tainted flow: 'command' from os.environ.get (line 176, credential/environment) →",
+        "severity": "medium",
+        "count": 4
+      },
+      {
+        "id": "AS3",
+        "title": "Skill Enumeration",
+        "severity": "medium",
+        "count": 4
+      },
+      {
+        "id": "AST4",
+        "title": "subprocess module call",
+        "severity": "medium",
+        "count": 3
+      },
+      {
+        "id": "RP1",
+        "title": "MCP server referenced without pinned version: 'npx skills'.",
+        "severity": "medium",
+        "count": 1
+      },
+      {
+        "id": "AR2",
+        "title": "Anti-Refusal Statement",
+        "severity": "high",
+        "count": 1
+      },
+      {
+        "id": "EA4",
+        "title": "Unbounded Resource Access",
+        "severity": "medium",
+        "count": 1
+      },
+      {
+        "id": "EA3",
+        "title": "Scope Creep",
+        "severity": "low",
+        "count": 1
+      },
+      {
+        "id": "EA2",
+        "title": "Autonomous Decision Making",
+        "severity": "medium",
+        "count": 1
+      }
+    ],
+    "status": "caution",
+    "note": "Scanned 10 of 481 skills in this collection."
+  }
+}

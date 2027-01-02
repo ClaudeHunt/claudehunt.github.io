@@ -1,0 +1,12 @@
+{
+  "slug": "trail-of-bits-skills",
+  "name": "Trail of Bits Skills",
+  "repo": "trailofbits/skills",
+  "category": "coding",
+  "review": "Made by a well-known security company. The skills help Claude look for weak spots in code, check risky changes and write better tests, using methods that auditors use.",
+  "bestFor": "Checking your own code for security problems",
+  "watchOut": "It finds leads, not proof, and does not replace an audit. Only test systems you own or may test.",
+  "install": "/plugin marketplace add trailofbits/skills",
+  "added": "2027-01-01",
+  "addedBy": "Anjan50"
+}

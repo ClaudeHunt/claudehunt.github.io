@@ -1,0 +1,12 @@
+{
+  "slug": "claude-skills-library",
+  "name": "Claude Skills Library",
+  "repo": "alirezarezvani/claude-skills",
+  "category": "business",
+  "review": "A very large set that goes far beyond code: product work, marketing, compliance, finance and advice for company leaders. You install it in parts, for example only the engineering skills.",
+  "bestFor": "Trying a skill for almost any office job",
+  "watchOut": "Hundreds of skills, so quality varies. Add one group at a time and check any legal or money advice with a person.",
+  "install": "/plugin marketplace add alirezarezvani/claude-skills\n/plugin install engineering-skills@claude-code-skills",
+  "added": "2027-01-01",
+  "addedBy": "Anjan50"
+}

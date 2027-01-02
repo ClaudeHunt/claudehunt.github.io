@@ -1,0 +1,12 @@
+{
+  "slug": "google-skills",
+  "name": "Google Skills",
+  "repo": "google/skills",
+  "category": "coding",
+  "review": "Skills from Google for its own products, mostly Google Cloud. Claude learns the current way to do a job instead of guessing from old examples.",
+  "bestFor": "Work on Google Cloud",
+  "watchOut": "A large set. Choose only the skills you need, and remember that cloud services can cost money.",
+  "install": "npx skills add google/skills",
+  "added": "2027-01-01",
+  "addedBy": "Anjan50"
+}

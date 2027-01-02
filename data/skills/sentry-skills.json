@@ -1,0 +1,12 @@
+{
+  "slug": "sentry-skills",
+  "name": "Sentry Skills",
+  "repo": "getsentry/skills",
+  "category": "coding",
+  "review": "The skills Sentry’s own developers use every day, shared in public. They cover finding bugs, reviewing code, writing commits and removing text that sounds like AI.",
+  "bestFor": "Seeing how a real company works with Claude",
+  "watchOut": "Made for Sentry’s own habits, so change them to fit your team.",
+  "install": "claude plugin marketplace add getsentry/skills\nclaude plugin install sentry-skills@sentry-skills",
+  "added": "2027-01-01",
+  "addedBy": "Anjan50"
+}

@@ -1,0 +1,12 @@
+{
+  "slug": "expo-skills",
+  "name": "Expo Skills",
+  "repo": "expo/skills",
+  "category": "coding",
+  "review": "Official skills from the Expo team for building phone apps. They help with making screens, upgrading, finding bugs and sending an app to the stores.",
+  "bestFor": "Making an iPhone and Android app with Expo",
+  "watchOut": "Only useful for Expo and React Native. Store accounts and some build services cost money.",
+  "install": "/plugin install expo@claude-plugins-official",
+  "added": "2027-01-01",
+  "addedBy": "Anjan50"
+}

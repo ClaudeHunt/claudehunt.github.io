@@ -1,0 +1,12 @@
+{
+  "slug": "resume-skills",
+  "name": "Resume Skills",
+  "repo": "Paramchoudhary/ResumeSkills",
+  "category": "jobs",
+  "review": "A set of small skills for a job search. They read a job advert, match it with your CV, rewrite weak bullet points, draft cover letters, prepare interview stories and help you get ready to talk about pay.",
+  "bestFor": "Improving a CV and getting ready for interviews",
+  "watchOut": "It can make your work sound bigger than it was. Check every line, because you have to defend it in the interview.",
+  "install": "npx skills add Paramchoudhary/ResumeSkills -g -y",
+  "added": "2027-01-01",
+  "addedBy": "Anjan50"
+}

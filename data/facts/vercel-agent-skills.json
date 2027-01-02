@@ -1,0 +1,70 @@
+{
+  "slug": "vercel-agent-skills",
+  "refreshed": "2027-01-02",
+  "description": "Vercel's official collection of agent skills",
+  "stars": 36637,
+  "license": null,
+  "pushed": "2026-12-28",
+  "readmeLength": 7273,
+  "readmeHasInstall": true,
+  "archived": false,
+  "scan": {
+    "tool": "SkillSpector 2.14.0",
+    "date": "2027-01-02",
+    "commit": "18e8440f8e9eebe072fe1617bf19af957e942a97",
+    "skillsFound": 9,
+    "skillsScanned": 9,
+    "skillsFlagged": 7,
+    "rules": [
+      {
+        "id": "PE3",
+        "title": "Credential Access",
+        "severity": "high",
+        "count": 10
+      },
+      {
+        "id": "RP1",
+        "title": "MCP server referenced without pinned version: 'npx skills'.",
+        "severity": "medium",
+        "count": 8
+      },
+      {
+        "id": "EA2",
+        "title": "Autonomous Decision Making",
+        "severity": "medium",
+        "count": 3
+      },
+      {
+        "id": "P4",
+        "title": "Behavior Manipulation",
+        "severity": "medium",
+        "count": 2
+      },
+      {
+        "id": "OH1",
+        "title": "Unvalidated Output Injection",
+        "severity": "high",
+        "count": 2
+      },
+      {
+        "id": "P6",
+        "title": "Direct Prompt Extraction",
+        "severity": "high",
+        "count": 1
+      },
+      {
+        "id": "AS3",
+        "title": "Skill Enumeration",
+        "severity": "medium",
+        "count": 1
+      },
+      {
+        "id": "MP3",
+        "title": "Memory Manipulation",
+        "severity": "high",
+        "count": 1
+      }
+    ],
+    "status": "caution"
+  }
+}

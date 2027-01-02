@@ -1,0 +1,12 @@
+{
+  "slug": "cloudflare-skills",
+  "name": "Cloudflare Skills",
+  "repo": "cloudflare/skills",
+  "category": "coding",
+  "review": "Official skills for building on Cloudflare, from small web programs to storage and agents. The plugin version also connects Claude to your Cloudflare account.",
+  "bestFor": "Putting an app online with Cloudflare",
+  "watchOut": "The plugin can reach your live account. Use a key with narrow access.",
+  "install": "/plugin marketplace add cloudflare/skills\n/plugin install cloudflare@cloudflare",
+  "added": "2027-01-01",
+  "addedBy": "Anjan50"
+}

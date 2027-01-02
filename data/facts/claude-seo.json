@@ -1,0 +1,41 @@
+{
+  "slug": "claude-seo",
+  "refreshed": "2027-01-02",
+  "description": "Universal SEO skill for Claude Code. 30 sub-skills + 20 sub-agents covering technical SEO, E-E-A-T, schema, GEO/AEO, agent readiness (Lighthouse Agentic Browsing, WebMCP, llms.txt), backlinks, local SEO, e-commerce, international SEO, Google APIs, and PDF/HTML/Excel reporting. 8 optional extensions for live SEO data.",
+  "stars": 37493,
+  "license": "MIT",
+  "pushed": "2027-01-01",
+  "readmeLength": 28384,
+  "readmeHasInstall": true,
+  "archived": false,
+  "scan": {
+    "tool": "SkillSpector 2.14.0",
+    "date": "2027-01-02",
+    "commit": "16d479239eaa83f1e2da6a2c8ad088f673c7a280",
+    "skillsFound": 33,
+    "skillsScanned": 10,
+    "skillsFlagged": 3,
+    "rules": [
+      {
+        "id": "E1",
+        "title": "External Transmission",
+        "severity": "medium",
+        "count": 5
+      },
+      {
+        "id": "AS3",
+        "title": "Skill Enumeration",
+        "severity": "medium",
+        "count": 1
+      },
+      {
+        "id": "TM3",
+        "title": "Unsafe Defaults",
+        "severity": "medium",
+        "count": 1
+      }
+    ],
+    "status": "caution",
+    "note": "Scanned 10 of 33 skills in this collection."
+  }
+}

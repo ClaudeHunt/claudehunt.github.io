@@ -1,0 +1,71 @@
+{
+  "slug": "softaworks-agent-toolkit",
+  "refreshed": "2027-01-02",
+  "description": "A curated collection of skills for AI coding agents. Skills are packaged instructions and scripts that extend agent capabilities across development, documentation, planning, and professional workflows.",
+  "stars": 2826,
+  "license": "MIT",
+  "pushed": "2026-03-05",
+  "readmeLength": 9580,
+  "readmeHasInstall": true,
+  "archived": false,
+  "scan": {
+    "tool": "SkillSpector 2.14.0",
+    "date": "2027-01-02",
+    "commit": "3027f20f3181758385a1bb8c022d4041dfb4de84",
+    "skillsFound": 43,
+    "skillsScanned": 10,
+    "skillsFlagged": 6,
+    "rules": [
+      {
+        "id": "EA5",
+        "title": "External Model or Provider Selection",
+        "severity": "high",
+        "count": 21
+      },
+      {
+        "id": "EA2",
+        "title": "Autonomous Decision Making",
+        "severity": "medium",
+        "count": 6
+      },
+      {
+        "id": "TM1",
+        "title": "Tool Parameter Abuse",
+        "severity": "high",
+        "count": 3
+      },
+      {
+        "id": "RA2",
+        "title": "Session Persistence",
+        "severity": "medium",
+        "count": 3
+      },
+      {
+        "id": "AS1",
+        "title": "Agent Config Directory Access",
+        "severity": "high",
+        "count": 1
+      },
+      {
+        "id": "E4",
+        "title": "Context Leakage",
+        "severity": "high",
+        "count": 1
+      },
+      {
+        "id": "RP1",
+        "title": "MCP server referenced without pinned version: 'npx add-skill'.",
+        "severity": "medium",
+        "count": 1
+      },
+      {
+        "id": "MP3",
+        "title": "Memory Manipulation",
+        "severity": "high",
+        "count": 1
+      }
+    ],
+    "status": "caution",
+    "note": "Scanned 10 of 43 skills in this collection."
+  }
+}

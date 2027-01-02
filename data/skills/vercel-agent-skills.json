@@ -1,0 +1,12 @@
+{
+  "slug": "vercel-agent-skills",
+  "name": "Vercel Agent Skills",
+  "repo": "vercel-labs/agent-skills",
+  "category": "coding",
+  "review": "Vercel’s own collection. The best known part gives Claude more than 40 rules for fast React and Next.js pages, with the biggest wins first. Others check interface quality and the cost of running a site.",
+  "bestFor": "Making a React or Next.js site faster",
+  "watchOut": "Some skills only make sense if your site runs on Vercel.",
+  "install": "npx skills add vercel-labs/agent-skills",
+  "added": "2027-01-01",
+  "addedBy": "Anjan50"
+}

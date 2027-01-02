@@ -1,0 +1,71 @@
+{
+  "slug": "expo-skills",
+  "refreshed": "2027-01-02",
+  "description": "A collection of AI agent skills for working with Expo projects and Expo Application Services",
+  "stars": 4510,
+  "license": "MIT",
+  "pushed": "2026-12-18",
+  "readmeLength": 8785,
+  "readmeHasInstall": true,
+  "archived": false,
+  "scan": {
+    "tool": "SkillSpector 2.14.0",
+    "date": "2027-01-02",
+    "commit": "759923e0f388dbdab41d014a47fbf87a74bf6621",
+    "skillsFound": 25,
+    "skillsScanned": 10,
+    "skillsFlagged": 9,
+    "rules": [
+      {
+        "id": "RP1",
+        "title": "Manifest references MCP server without version pin: 'npx --yes @expo/agent-cli'.",
+        "severity": "medium",
+        "count": 270
+      },
+      {
+        "id": "E1",
+        "title": "External Transmission",
+        "severity": "medium",
+        "count": 5
+      },
+      {
+        "id": "PE3",
+        "title": "Credential Access",
+        "severity": "high",
+        "count": 3
+      },
+      {
+        "id": "RA2",
+        "title": "Session Persistence",
+        "severity": "medium",
+        "count": 3
+      },
+      {
+        "id": "TM1",
+        "title": "Tool Parameter Abuse",
+        "severity": "high",
+        "count": 3
+      },
+      {
+        "id": "EA2",
+        "title": "Autonomous Decision Making",
+        "severity": "medium",
+        "count": 1
+      },
+      {
+        "id": "AS2",
+        "title": "MCP Config Access",
+        "severity": "high",
+        "count": 1
+      },
+      {
+        "id": "TM2",
+        "title": "Chaining Abuse",
+        "severity": "high",
+        "count": 1
+      }
+    ],
+    "status": "caution",
+    "note": "Scanned 10 of 25 skills in this collection."
+  }
+}

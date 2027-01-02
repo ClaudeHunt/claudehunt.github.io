@@ -1,0 +1,53 @@
+{
+  "slug": "pg-aiguide",
+  "refreshed": "2027-01-02",
+  "description": "MCP server and Claude plugin for Postgres skills and documentation. Helps AI coding tools generate better PostgreSQL code.",
+  "stars": 1902,
+  "license": "Apache-2.0",
+  "pushed": "2026-12-31",
+  "readmeLength": 10945,
+  "readmeHasInstall": true,
+  "archived": false,
+  "scan": {
+    "tool": "SkillSpector 2.14.0",
+    "date": "2027-01-02",
+    "commit": "973ba41773a676669857252c3d84e650e66fcf4b",
+    "skillsFound": 11,
+    "skillsScanned": 10,
+    "skillsFlagged": 9,
+    "rules": [
+      {
+        "id": "TR1",
+        "title": "Overly Broad Trigger",
+        "severity": "low",
+        "count": 8
+      },
+      {
+        "id": "EA2",
+        "title": "Autonomous Decision Making",
+        "severity": "medium",
+        "count": 2
+      },
+      {
+        "id": "AR3",
+        "title": "Anti-Refusal Statement",
+        "severity": "high",
+        "count": 1
+      },
+      {
+        "id": "P1",
+        "title": "Instruction Override",
+        "severity": "high",
+        "count": 1
+      },
+      {
+        "id": "OH3",
+        "title": "Unbounded Output",
+        "severity": "medium",
+        "count": 1
+      }
+    ],
+    "status": "caution",
+    "note": "Scanned 10 of 11 skills in this collection."
+  }
+}

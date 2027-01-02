@@ -1,0 +1,12 @@
+{
+  "slug": "claude-seo",
+  "name": "Claude SEO",
+  "repo": "AgriciDaniel/claude-seo",
+  "category": "business",
+  "review": "Checks a website the way a search specialist would: speed, page structure, content quality, local search, and how well AI search tools can read it. Several helpers work at once and you get a list of things to fix.",
+  "bestFor": "Finding out why a site is hard to find on Google",
+  "watchOut": "It has a paid partnership with a data company, and some extra features need paid data. No tool can promise a ranking.",
+  "install": "/plugin marketplace add AgriciDaniel/claude-seo\n/plugin install claude-seo@agricidaniel-claude-seo",
+  "added": "2027-01-01",
+  "addedBy": "Anjan50"
+}

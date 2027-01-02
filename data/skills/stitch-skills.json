@@ -1,0 +1,12 @@
+{
+  "slug": "stitch-skills",
+  "name": "Stitch Skills",
+  "repo": "google-labs-code/stitch-skills",
+  "category": "design",
+  "review": "Skills from Google Labs for Stitch, its tool that draws app screens from words. Claude can write better design requests, keep one style across screens and turn them into code.",
+  "bestFor": "Going from an idea to app screens",
+  "watchOut": "Needs a Stitch account and key. Keep the key out of your project files.",
+  "install": "npx skills add google-labs-code/stitch-skills --skill '*'",
+  "added": "2027-01-01",
+  "addedBy": "Anjan50"
+}

@@ -1,0 +1,47 @@
+{
+  "slug": "hugging-face-skills",
+  "refreshed": "2027-01-02",
+  "description": "Give your agents the power of the Hugging Face ecosystem",
+  "stars": 11606,
+  "license": "Apache-2.0",
+  "pushed": "2026-12-30",
+  "readmeLength": 10554,
+  "readmeHasInstall": true,
+  "archived": false,
+  "scan": {
+    "tool": "SkillSpector 2.14.0",
+    "date": "2027-01-02",
+    "commit": "a59341a672191f53d63157755606af3c3c3b2194",
+    "skillsFound": 23,
+    "skillsScanned": 10,
+    "skillsFlagged": 6,
+    "rules": [
+      {
+        "id": "RP1",
+        "title": "MCP server referenced without pinned version: 'uvx hf-mem'.",
+        "severity": "medium",
+        "count": 4
+      },
+      {
+        "id": "SC2",
+        "title": "External Script Fetching",
+        "severity": "high",
+        "count": 3
+      },
+      {
+        "id": "E1",
+        "title": "External Transmission",
+        "severity": "medium",
+        "count": 2
+      },
+      {
+        "id": "AR2",
+        "title": "Anti-Refusal Statement",
+        "severity": "high",
+        "count": 2
+      }
+    ],
+    "status": "caution",
+    "note": "Scanned 10 of 23 skills in this collection."
+  }
+}

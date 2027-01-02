@@ -1,0 +1,12 @@
+{
+  "slug": "remotion-skills",
+  "name": "Remotion Skills",
+  "repo": "remotion-dev/skills",
+  "category": "video",
+  "review": "The official skills from the makers of Remotion, a tool that builds videos from code. They teach Claude the right way to handle timing, animation and sound in a Remotion project.",
+  "bestFor": "Making animated videos you can edit and repeat",
+  "watchOut": "You need a Remotion project, and bigger companies need a paid Remotion licence. Check its licence page first.",
+  "install": "npx skills add remotion-dev/skills",
+  "added": "2027-01-01",
+  "addedBy": "Anjan50"
+}

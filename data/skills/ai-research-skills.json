@@ -1,0 +1,12 @@
+{
+  "slug": "ai-research-skills",
+  "name": "AI Research Skills",
+  "repo": "Orchestra-Research/AI-Research-SKILLs",
+  "category": "research",
+  "review": "Nearly a hundred skills for people who study AI models. They cover the whole path from an idea to training, testing and writing the paper.",
+  "bestFor": "Students and researchers who train AI models",
+  "watchOut": "Written for experts. It expects you to know machine learning and to have access to strong computers.",
+  "install": "npx @orchestra-research/ai-research-skills",
+  "added": "2027-01-01",
+  "addedBy": "Anjan50"
+}

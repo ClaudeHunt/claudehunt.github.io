@@ -1,0 +1,12 @@
+{
+  "slug": "pg-aiguide",
+  "name": "pg-aiguide",
+  "repo": "timescale/pg-aiguide",
+  "category": "coding",
+  "review": "Helps Claude write modern Postgres code. It can search the real Postgres manual for your version and knows the common mistakes, such as missing indexes and rules.",
+  "bestFor": "Designing database tables properly",
+  "watchOut": "Made by a database company, so some advice covers its own extension too.",
+  "install": "claude plugin marketplace add timescale/pg-aiguide",
+  "added": "2027-01-01",
+  "addedBy": "Anjan50"
+}

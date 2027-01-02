@@ -1,0 +1,22 @@
+{
+  "slug": "google-workspace-cli",
+  "refreshed": "2027-01-02",
+  "description": " Community CLI for Google Workspace APIs.",
+  "stars": 32989,
+  "license": "Apache-2.0",
+  "pushed": "2026-12-15",
+  "readmeLength": 24096,
+  "readmeHasInstall": true,
+  "archived": false,
+  "scan": {
+    "tool": "SkillSpector 2.14.0",
+    "date": "2027-01-02",
+    "commit": "a03c82b813732736e64d62910fd98f48b01a40c7",
+    "skillsFound": 95,
+    "skillsScanned": 10,
+    "skillsFlagged": 0,
+    "rules": [],
+    "status": "clear",
+    "note": "Scanned 10 of 95 skills in this collection."
+  }
+}

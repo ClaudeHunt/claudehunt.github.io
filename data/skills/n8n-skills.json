@@ -1,0 +1,12 @@
+{
+  "slug": "n8n-skills",
+  "name": "n8n Skills",
+  "repo": "czlonkowski/n8n-skills",
+  "category": "business",
+  "review": "Teaches Claude to build automations in n8n that really run. It covers which steps to use, how to set them up and how to get out of repeated errors. It works together with the n8n MCP server.",
+  "bestFor": "Connecting apps without writing much code",
+  "watchOut": "You need n8n and the n8n MCP server first. Test on a copy, never on an automation your business depends on.",
+  "install": "/plugin marketplace add czlonkowski/n8n-skills",
+  "added": "2027-01-01",
+  "addedBy": "Anjan50"
+}

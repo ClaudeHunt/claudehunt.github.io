@@ -1,0 +1,71 @@
+{
+  "slug": "cloudflare-skills",
+  "refreshed": "2027-01-02",
+  "description": "Skills for teaching agents how to build on Cloudflare.",
+  "stars": 3835,
+  "license": "Apache-2.0",
+  "pushed": "2026-12-17",
+  "readmeLength": 6381,
+  "readmeHasInstall": true,
+  "archived": false,
+  "scan": {
+    "tool": "SkillSpector 2.14.0",
+    "date": "2027-01-02",
+    "commit": "632f781b4a1f889050af7dbf70e83375135ba1ad",
+    "skillsFound": 25,
+    "skillsScanned": 10,
+    "skillsFlagged": 7,
+    "rules": [
+      {
+        "id": "RP1",
+        "title": "MCP server referenced without pinned version: 'npx wrangler'.",
+        "severity": "medium",
+        "count": 24
+      },
+      {
+        "id": "E1",
+        "title": "External Transmission",
+        "severity": "medium",
+        "count": 21
+      },
+      {
+        "id": "EA2",
+        "title": "Autonomous Decision Making",
+        "severity": "medium",
+        "count": 3
+      },
+      {
+        "id": "PE3",
+        "title": "Credential Access",
+        "severity": "high",
+        "count": 2
+      },
+      {
+        "id": "TM3",
+        "title": "Unsafe Defaults",
+        "severity": "medium",
+        "count": 1
+      },
+      {
+        "id": "RA1",
+        "title": "Self-Modification",
+        "severity": "high",
+        "count": 1
+      },
+      {
+        "id": "AR2",
+        "title": "Anti-Refusal Statement",
+        "severity": "high",
+        "count": 1
+      },
+      {
+        "id": "RA2",
+        "title": "Session Persistence",
+        "severity": "medium",
+        "count": 1
+      }
+    ],
+    "status": "caution",
+    "note": "Scanned 10 of 25 skills in this collection."
+  }
+}

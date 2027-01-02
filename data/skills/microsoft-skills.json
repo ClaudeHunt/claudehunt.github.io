@@ -1,0 +1,12 @@
+{
+  "slug": "microsoft-skills",
+  "name": "Microsoft Skills",
+  "repo": "microsoft/skills",
+  "category": "coding",
+  "review": "Skills, ready-made agents and server settings from Microsoft for Azure and its AI tools. You choose what you need from a list when you install.",
+  "bestFor": "Building on Azure",
+  "watchOut": "Microsoft calls it a work in progress, so skills can change. Do not install all of them at once.",
+  "install": "npx skills add microsoft/skills",
+  "added": "2027-01-01",
+  "addedBy": "Anjan50"
+}

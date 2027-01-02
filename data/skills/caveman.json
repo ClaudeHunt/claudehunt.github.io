@@ -1,0 +1,12 @@
+{
+  "slug": "caveman",
+  "name": "Caveman",
+  "repo": "JuliusBrussee/caveman",
+  "category": "everyday",
+  "review": "Makes Claude answer in very short, plain sentences, so replies use fewer tokens and are quicker to read. You can switch it on when you want it and off again.",
+  "bestFor": "Long coding sessions where replies are too wordy",
+  "watchOut": "Short answers can leave out a reason you needed. Turn it off when you are learning something.",
+  "install": "/plugin marketplace add JuliusBrussee/caveman\n/plugin install caveman@caveman",
+  "added": "2027-01-01",
+  "addedBy": "Anjan50"
+}

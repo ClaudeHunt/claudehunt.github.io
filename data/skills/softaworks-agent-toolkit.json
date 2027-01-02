@@ -1,0 +1,12 @@
+{
+  "slug": "softaworks-agent-toolkit",
+  "name": "Softaworks Agent Toolkit",
+  "repo": "softaworks/agent-toolkit",
+  "category": "writing",
+  "review": "One developer’s personal kit for daily work. It has skills for clear writing, diagrams, handing work to the next session, planning and difficult messages at work.",
+  "bestFor": "Everyday writing and planning around code",
+  "watchOut": "The last update was in March 2026, so some parts may be out of date.",
+  "install": "npx skills add softaworks/agent-toolkit",
+  "added": "2027-01-01",
+  "addedBy": "Anjan50"
+}
