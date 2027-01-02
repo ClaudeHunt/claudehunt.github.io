@@ -1,0 +1,17 @@
+{
+  "slug": "claude-hud",
+  "name": "Claude HUD",
+  "kind": "plugin",
+  "group": "kits",
+  "repo": "jarrodwatts/claude-hud",
+  "maker": "Jarrod Watts",
+  "by": "community",
+  "does": "Shows how full Claude’s memory is, what it is running and what is left to do, under your message box.",
+  "connect": "/plugin marketplace add jarrodwatts/claude-hud\n/plugin install claude-hud",
+  "needs": [
+    "node"
+  ],
+  "version": "2.1.260",
+  "added": "2027-01-01",
+  "addedBy": "Anjan50"
+}

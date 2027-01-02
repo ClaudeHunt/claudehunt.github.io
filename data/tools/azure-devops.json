@@ -1,0 +1,13 @@
+{
+  "slug": "azure-devops",
+  "name": "Azure DevOps",
+  "kind": "mcp",
+  "group": "code",
+  "repo": "microsoft/azure-devops-mcp",
+  "maker": "Microsoft",
+  "by": "official",
+  "does": "Work items, code, builds and wikis from Azure DevOps.",
+  "note": "Microsoft now suggests its hosted version, which needs no install.",
+  "added": "2027-01-01",
+  "addedBy": "Anjan50"
+}

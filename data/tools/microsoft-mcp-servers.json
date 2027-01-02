@@ -1,0 +1,13 @@
+{
+  "slug": "microsoft-mcp-servers",
+  "name": "Microsoft MCP servers",
+  "kind": "mcp",
+  "group": "cloud",
+  "repo": "microsoft/mcp",
+  "maker": "Microsoft",
+  "by": "official",
+  "does": "Microsoft’s own list of its servers, with Azure, Microsoft Fabric and more.",
+  "note": "Give it a role that can only read until you need more.",
+  "added": "2027-01-01",
+  "addedBy": "Anjan50"
+}

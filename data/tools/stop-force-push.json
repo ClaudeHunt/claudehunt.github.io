@@ -1,0 +1,14 @@
+{
+  "slug": "stop-force-push",
+  "name": "Stop force pushes",
+  "kind": "plugin",
+  "group": "hooks",
+  "url": "https://github.com/davila7/claude-code-templates/blob/main/cli-tool/components/hooks/security/force-push-blocker.json",
+  "maker": "aitmpl.com community",
+  "by": "community",
+  "does": "Stops Claude from overwriting your shared code history with a forced git push.",
+  "connect": "npx claude-code-templates@latest --hook security/force-push-blocker",
+  "note": "We tried it: two kinds of forced push were stopped and a normal push went through.",
+  "added": "2027-01-01",
+  "addedBy": "Anjan50"
+}

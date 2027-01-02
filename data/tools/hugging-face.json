@@ -1,0 +1,14 @@
+{
+  "slug": "hugging-face",
+  "name": "Hugging Face",
+  "kind": "mcp",
+  "group": "data",
+  "repo": "huggingface/hf-mcp-server",
+  "maker": "Hugging Face",
+  "by": "official",
+  "does": "Search open AI models, datasets and papers, and run small AI apps.",
+  "connect": "claude mcp add hf-mcp-server -t http https://huggingface.co/mcp?login",
+  "note": "Apps on the site are made by many people. Do not send them private files.",
+  "added": "2027-01-01",
+  "addedBy": "Anjan50"
+}

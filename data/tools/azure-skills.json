@@ -1,0 +1,18 @@
+{
+  "slug": "azure-skills",
+  "name": "Azure Skills",
+  "kind": "plugin",
+  "group": "kits",
+  "repo": "microsoft/azure-skills",
+  "maker": "Microsoft",
+  "by": "official",
+  "does": "Helps Claude choose Azure services, check a setup and put an app online.",
+  "connect": "/plugin marketplace add microsoft/azure-skills\n/plugin install azure@azure-skills",
+  "note": "Azure can cost money. Read the plan before you agree.",
+  "needs": [
+    "node",
+    "account"
+  ],
+  "added": "2027-01-01",
+  "addedBy": "Anjan50"
+}

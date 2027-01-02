@@ -1,0 +1,13 @@
+{
+  "slug": "browser-mcp",
+  "name": "Browser MCP",
+  "kind": "mcp",
+  "group": "web",
+  "repo": "BrowserMCP/mcp",
+  "maker": "Browser MCP",
+  "by": "community",
+  "does": "Lets Claude use your own Chrome, with the sites you are signed in to.",
+  "note": "It acts as you on those sites. Use a separate Chrome profile.",
+  "added": "2027-01-01",
+  "addedBy": "Anjan50"
+}

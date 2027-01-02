@@ -1,0 +1,14 @@
+{
+  "slug": "arxiv",
+  "name": "arXiv",
+  "kind": "mcp",
+  "group": "web",
+  "repo": "blazickjp/arxiv-mcp-server",
+  "maker": "Joe Blazick",
+  "by": "community",
+  "does": "Finds research papers on arXiv, downloads them and reads single sections.",
+  "connect": "claude mcp add --transport stdio --scope user arxiv -- uvx arxiv-mcp-server",
+  "note": "Papers on arXiv are often not yet checked by other experts.",
+  "added": "2027-01-01",
+  "addedBy": "Anjan50"
+}

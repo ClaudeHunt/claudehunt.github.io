@@ -1,0 +1,14 @@
+{
+  "slug": "sharpen-the-goal",
+  "name": "Sharpen the goal",
+  "kind": "plugin",
+  "group": "loops",
+  "url": "https://github.com/davila7/claude-code-templates/blob/main/cli-tool/components/loops/engineering/goal-refiner-loop.md",
+  "maker": "ClaudeHunt, after an idea on aitmpl.com",
+  "by": "community",
+  "does": "Turns a vague wish into an exact goal, with what to leave alone and when to stop.",
+  "connect": "/loop Turn my request into one exact goal: the result, how to check it, what not to touch and when to stop. Show me the goal, and after I agree, work on it until the check passes.",
+  "note": "Good for your first loop.",
+  "added": "2027-01-01",
+  "addedBy": "Anjan50"
+}

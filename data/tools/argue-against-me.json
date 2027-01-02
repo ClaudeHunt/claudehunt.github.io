@@ -1,0 +1,14 @@
+{
+  "slug": "argue-against-me",
+  "name": "Argue against me",
+  "kind": "plugin",
+  "group": "loops",
+  "url": "https://github.com/davila7/claude-code-templates/blob/main/cli-tool/components/loops/evaluation/devils-advocate-loop.md",
+  "maker": "ClaudeHunt, after an idea on aitmpl.com",
+  "by": "community",
+  "does": "Attacks your plan from every side until each serious problem is solved or accepted.",
+  "connect": "/loop Argue against this plan as strongly as you can. List the serious problems, help me solve or accept each one, then attack the new version. Stop when no serious problem is left.",
+  "note": "Also useful for plans that have nothing to do with code.",
+  "added": "2027-01-01",
+  "addedBy": "Anjan50"
+}

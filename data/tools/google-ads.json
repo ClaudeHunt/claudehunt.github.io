@@ -1,0 +1,13 @@
+{
+  "slug": "google-ads",
+  "name": "Google Ads",
+  "kind": "mcp",
+  "group": "data",
+  "repo": "googleads/google-ads-mcp",
+  "maker": "Google",
+  "by": "official",
+  "does": "Reads your Google Ads campaigns and can help you manage them.",
+  "note": "Ads spend real money. Run it in read-only mode until you trust it.",
+  "added": "2027-01-01",
+  "addedBy": "Anjan50"
+}

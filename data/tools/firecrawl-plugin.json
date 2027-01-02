@@ -1,0 +1,17 @@
+{
+  "slug": "firecrawl-plugin",
+  "name": "Firecrawl for Claude",
+  "kind": "plugin",
+  "group": "kits",
+  "repo": "firecrawl/firecrawl-claude-plugin",
+  "maker": "Firecrawl",
+  "by": "official",
+  "does": "Lets Claude search the web and read pages, documentation and papers.",
+  "connect": "/plugin marketplace add firecrawl/firecrawl-claude-plugin\n/plugin install firecrawl@firecrawl",
+  "note": "Works through Firecrawl’s online service, so your searches go there.",
+  "needs": [
+    "account"
+  ],
+  "added": "2027-01-01",
+  "addedBy": "Anjan50"
+}

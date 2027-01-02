@@ -1,0 +1,18 @@
+{
+  "slug": "turn-inspector",
+  "name": "Turn Inspector",
+  "kind": "plugin",
+  "group": "mods",
+  "url": "https://github.com/davila7/claude-code-templates/tree/main/cli-tool/components/mods/ui/turn-inspector",
+  "maker": "aitmpl.com community",
+  "by": "community",
+  "does": "Shows what fills Claude’s memory on every turn: the system text, your messages, files and answers.",
+  "connect": "npx claude-code-templates@latest --mod ui/turn-inspector",
+  "note": "Some numbers are estimates, marked with a ~ sign.",
+  "needs": [
+    "terminal"
+  ],
+  "version": "2.1.287",
+  "added": "2027-01-01",
+  "addedBy": "Anjan50"
+}

@@ -1,0 +1,13 @@
+{
+  "slug": "ios-simulator",
+  "name": "iOS Simulator",
+  "kind": "mcp",
+  "group": "code",
+  "repo": "joshuayoes/ios-simulator-mcp",
+  "maker": "Joshua Yoes",
+  "by": "community",
+  "does": "Claude can tap, type and take pictures in the iPhone simulator to check your app.",
+  "note": "Needs a Mac with Xcode.",
+  "added": "2027-01-01",
+  "addedBy": "Anjan50"
+}

@@ -1,0 +1,17 @@
+{
+  "slug": "tidy-commit-messages",
+  "name": "Tidy commit messages",
+  "kind": "plugin",
+  "group": "hooks",
+  "url": "https://github.com/davila7/claude-code-templates/blob/main/cli-tool/components/hooks/git/conventional-commits.json",
+  "maker": "aitmpl.com community",
+  "by": "community",
+  "does": "Refuses a git commit unless the message starts with a type, like “fix:” or “feat:”.",
+  "connect": "npx claude-code-templates@latest --hook git/conventional-commits",
+  "note": "We tried it with one bad and one good message. Needs Python.",
+  "needs": [
+    "python"
+  ],
+  "added": "2027-01-01",
+  "addedBy": "Anjan50"
+}

@@ -1,0 +1,12 @@
+{
+  "slug": "superpowers-marketplace",
+  "name": "Superpowers Marketplace",
+  "kind": "helper",
+  "group": "find",
+  "repo": "obra/superpowers-marketplace",
+  "maker": "Jesse Vincent",
+  "by": "community",
+  "does": "A small, picked set of plugins from the maker of Superpowers.",
+  "added": "2027-01-01",
+  "addedBy": "Anjan50"
+}

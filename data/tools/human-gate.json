@@ -1,0 +1,15 @@
+{
+  "slug": "human-gate",
+  "name": "Human Gate",
+  "kind": "plugin",
+  "group": "mods",
+  "url": "https://github.com/davila7/claude-code-templates/tree/main/cli-tool/components/mods/security/human-gate",
+  "maker": "aitmpl.com community",
+  "by": "community",
+  "does": "Claude must ask you before it publishes, puts something live, sends a message or moves money.",
+  "connect": "npx claude-code-templates@latest --mod security/human-gate",
+  "note": "It knows common commands only. It is an extra check, not a lock.",
+  "version": "2.1.304",
+  "added": "2027-01-01",
+  "addedBy": "Anjan50"
+}

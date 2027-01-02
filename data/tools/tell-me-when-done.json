@@ -1,0 +1,17 @@
+{
+  "slug": "tell-me-when-done",
+  "name": "Tell me when done",
+  "kind": "plugin",
+  "group": "hooks",
+  "url": "https://github.com/davila7/claude-code-templates/blob/main/cli-tool/components/hooks/automation/simple-notifications.json",
+  "maker": "aitmpl.com community",
+  "by": "community",
+  "does": "Shows a desktop message when Claude has finished or needs an answer.",
+  "connect": "npx claude-code-templates@latest --hook automation/simple-notifications",
+  "note": "Mac and Linux only.",
+  "needs": [
+    "mac-linux"
+  ],
+  "added": "2027-01-01",
+  "addedBy": "Anjan50"
+}

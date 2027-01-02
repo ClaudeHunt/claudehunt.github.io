@@ -1,0 +1,17 @@
+{
+  "slug": "notion-plugin",
+  "name": "Notion for Claude Code",
+  "kind": "plugin",
+  "group": "kits",
+  "repo": "makenotion/claude-code-notion-plugin",
+  "maker": "Notion",
+  "by": "official",
+  "does": "Skills, commands and the Notion connection together, so Claude can search and update your pages.",
+  "connect": "/plugin marketplace add makenotion/claude-code-notion-plugin\n/plugin install notion-workspace-plugin@notion-plugin-marketplace",
+  "note": "It can change pages that other people use.",
+  "needs": [
+    "account"
+  ],
+  "added": "2027-01-01",
+  "addedBy": "Anjan50"
+}

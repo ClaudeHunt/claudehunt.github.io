@@ -1,0 +1,13 @@
+{
+  "slug": "jupyter",
+  "name": "Jupyter",
+  "kind": "mcp",
+  "group": "data",
+  "repo": "datalayer/jupyter-mcp-server",
+  "maker": "Datalayer",
+  "by": "community",
+  "does": "Lets Claude read, edit and run the cells of a Jupyter notebook.",
+  "note": "It runs code. Keep a copy of a notebook you care about.",
+  "added": "2027-01-01",
+  "addedBy": "Anjan50"
+}

@@ -1,0 +1,13 @@
+{
+  "slug": "skills-installer",
+  "name": "skills",
+  "kind": "helper",
+  "group": "find",
+  "repo": "vercel-labs/skills",
+  "maker": "Vercel",
+  "by": "community",
+  "does": "The “npx skills” command that many projects use. It adds a skill to Claude Code and other agents in one line.",
+  "note": "It copies files from GitHub. Read the skill first.",
+  "added": "2027-01-01",
+  "addedBy": "Anjan50"
+}

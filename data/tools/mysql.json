@@ -1,0 +1,13 @@
+{
+  "slug": "mysql",
+  "name": "MySQL",
+  "kind": "mcp",
+  "group": "data",
+  "repo": "benborla/mcp-server-mysql",
+  "maker": "Ben Borla",
+  "by": "community",
+  "does": "Looks at the tables in a MySQL database and answers questions with queries.",
+  "note": "Only reads unless you turn writing on. Leave it that way.",
+  "added": "2027-01-01",
+  "addedBy": "Anjan50"
+}

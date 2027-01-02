@@ -1,0 +1,13 @@
+{
+  "slug": "world-monitor",
+  "name": "World Monitor",
+  "kind": "mcp",
+  "group": "web",
+  "repo": "koala73/worldmonitor",
+  "maker": "Elie Habib",
+  "by": "community",
+  "does": "Live world news, conflicts, shipping and markets, in one place Claude can ask.",
+  "note": "The free account allows only a few questions a day. Check serious news at the source.",
+  "added": "2027-01-01",
+  "addedBy": "Anjan50"
+}

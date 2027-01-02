@@ -1,0 +1,13 @@
+{
+  "slug": "tons-of-skills",
+  "name": "Tons of Skills",
+  "kind": "helper",
+  "group": "find",
+  "repo": "jeremylongshore/tons-of-skills-marketplace",
+  "maker": "Jeremy Longshore",
+  "by": "community",
+  "does": "A big plugin marketplace with its own website and install tool.",
+  "note": "Look for the one plugin you need instead of adding the lot.",
+  "added": "2027-01-01",
+  "addedBy": "Anjan50"
+}

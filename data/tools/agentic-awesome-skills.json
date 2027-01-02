@@ -1,0 +1,13 @@
+{
+  "slug": "agentic-awesome-skills",
+  "name": "Agentic Awesome Skills",
+  "kind": "helper",
+  "group": "find",
+  "repo": "sickn33/agentic-awesome-skills",
+  "maker": "sickn33",
+  "by": "community",
+  "does": "A searchable library of more than 4,000 skills for Claude Code and other agents.",
+  "note": "Far too many to have been checked closely. Read a skill before you add it.",
+  "added": "2027-01-01",
+  "addedBy": "Anjan50"
+}

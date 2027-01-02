@@ -1,0 +1,14 @@
+{
+  "slug": "knowledge-work-plugins",
+  "name": "Knowledge Work Plugins",
+  "kind": "plugin",
+  "group": "kits",
+  "repo": "anthropics/knowledge-work-plugins",
+  "maker": "Anthropic",
+  "by": "anthropic",
+  "does": "Anthropic’s plugins for office jobs such as sales, support, finance, legal and marketing.",
+  "connect": "claude plugin marketplace add anthropics/knowledge-work-plugins\nclaude plugin install sales@knowledge-work-plugins",
+  "note": "Made for Cowork and also work in Claude Code. Connect only the apps you use.",
+  "added": "2027-01-01",
+  "addedBy": "Anjan50"
+}

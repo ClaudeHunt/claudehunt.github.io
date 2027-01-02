@@ -1,0 +1,13 @@
+{
+  "slug": "monday",
+  "name": "monday.com",
+  "kind": "mcp",
+  "group": "apps",
+  "repo": "mondaycom/mcp",
+  "maker": "monday.com",
+  "by": "official",
+  "does": "Lets Claude read and update your monday.com boards and tasks.",
+  "note": "Start in read-only mode.",
+  "added": "2027-01-01",
+  "addedBy": "Anjan50"
+}

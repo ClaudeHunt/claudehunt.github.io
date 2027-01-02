@@ -1,0 +1,18 @@
+{
+  "slug": "terminal-pet",
+  "name": "Terminal pet",
+  "kind": "plugin",
+  "group": "mods",
+  "url": "https://github.com/davila7/claude-code-templates/tree/main/cli-tool/components/mods/games/pet",
+  "maker": "Seza Akgün",
+  "by": "community",
+  "does": "A small pet that grows when Claude passes tests and saves work, and sulks when tests fail.",
+  "connect": "npx claude-code-templates@latest --mod games/pet",
+  "note": "Just for fun, and it uses no tokens. Needs a terminal.",
+  "needs": [
+    "terminal"
+  ],
+  "version": "2.1.287",
+  "added": "2027-01-01",
+  "addedBy": "Anjan50"
+}

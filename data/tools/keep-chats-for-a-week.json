@@ -1,0 +1,14 @@
+{
+  "slug": "keep-chats-for-a-week",
+  "name": "Keep chats for a week",
+  "kind": "plugin",
+  "group": "settings",
+  "url": "https://github.com/davila7/claude-code-templates/blob/main/cli-tool/components/settings/cleanup/retention-7-days.json",
+  "maker": "aitmpl.com community",
+  "by": "community",
+  "does": "Deletes saved Claude Code chats on your computer after seven days.",
+  "connect": "npx claude-code-templates@latest --setting cleanup/retention-7-days",
+  "note": "Old chats are gone for good, and you cannot continue them.",
+  "added": "2027-01-01",
+  "addedBy": "Anjan50"
+}

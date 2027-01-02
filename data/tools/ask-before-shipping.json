@@ -1,0 +1,14 @@
+{
+  "slug": "ask-before-shipping",
+  "name": "Ask before shipping",
+  "kind": "plugin",
+  "group": "loops",
+  "url": "https://github.com/davila7/claude-code-templates/blob/main/cli-tool/components/loops/evaluation/human-approval-loop.md",
+  "maker": "ClaudeHunt, after an idea on aitmpl.com",
+  "by": "community",
+  "does": "Does the work, then stops and waits for you to approve, change or skip it.",
+  "connect": "/loop Do the task, then stop and show me the result with three choices: approve, change or skip. Publish or send nothing until I approve.",
+  "note": "Be honest with yourself: do read it before you approve.",
+  "added": "2027-01-01",
+  "addedBy": "Anjan50"
+}

@@ -1,0 +1,15 @@
+{
+  "slug": "claude-octopus",
+  "name": "Claude Octopus",
+  "kind": "plugin",
+  "group": "kits",
+  "repo": "nyldn/claude-octopus",
+  "maker": "nyldn",
+  "by": "community",
+  "does": "Asks several AI models the same question and shows you where they disagree.",
+  "connect": "claude plugin marketplace add https://github.com/nyldn/plugins.git\nclaude plugin install octo@nyldn-plugins",
+  "note": "Your code goes to every model you connect, and each one can cost money.",
+  "version": "2.1.346",
+  "added": "2027-01-01",
+  "addedBy": "Anjan50"
+}

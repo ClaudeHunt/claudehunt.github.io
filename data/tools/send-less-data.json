@@ -1,0 +1,14 @@
+{
+  "slug": "send-less-data",
+  "name": "Send less data",
+  "kind": "plugin",
+  "group": "settings",
+  "url": "https://github.com/davila7/claude-code-templates/blob/main/cli-tool/components/settings/environment/privacy-focused.json",
+  "maker": "aitmpl.com community",
+  "by": "community",
+  "does": "Turns off usage statistics, error reports and other traffic Claude Code does not need.",
+  "connect": "npx claude-code-templates@latest --setting environment/privacy-focused",
+  "note": "It also stops automatic updates, so update by hand. Your messages still go to Claude.",
+  "added": "2027-01-01",
+  "addedBy": "Anjan50"
+}

@@ -1,0 +1,14 @@
+{
+  "slug": "compound-engineering",
+  "name": "Compound Engineering",
+  "kind": "plugin",
+  "group": "kits",
+  "repo": "EveryInc/compound-engineering-plugin",
+  "maker": "Every",
+  "by": "community",
+  "does": "Plan, build, review, then write down what you learned, so the next job is easier.",
+  "connect": "/plugin marketplace add EveryInc/compound-engineering-plugin\n/plugin install compound-engineering",
+  "note": "More than 30 skills. Learn the main loop first.",
+  "added": "2027-01-01",
+  "addedBy": "Anjan50"
+}

@@ -1,0 +1,13 @@
+{
+  "slug": "markitdown",
+  "name": "MarkItDown",
+  "kind": "mcp",
+  "group": "data",
+  "repo": "microsoft/markitdown",
+  "maker": "Microsoft",
+  "by": "official",
+  "does": "Turns PDF, Word, Excel and PowerPoint files into plain text that Claude can read easily.",
+  "note": "It can open any file your account can open. Use it on files you trust.",
+  "added": "2027-01-01",
+  "addedBy": "Anjan50"
+}

@@ -1,0 +1,14 @@
+{
+  "slug": "keep-docs-up-to-date",
+  "name": "Keep docs up to date",
+  "kind": "plugin",
+  "group": "loops",
+  "url": "https://github.com/davila7/claude-code-templates/blob/main/cli-tool/components/loops/engineering/docs-sweep-loop.md",
+  "maker": "ClaudeHunt, after an idea on aitmpl.com",
+  "by": "community",
+  "does": "Compares your documentation with the code and suggests corrections each time it runs.",
+  "connect": "/loop 1d Compare the documentation with the code. Correct anything that is wrong or missing and open a pull request for me to review. If nothing changed, do nothing.",
+  "note": "It opens a pull request, so a person still decides.",
+  "added": "2027-01-01",
+  "addedBy": "Anjan50"
+}

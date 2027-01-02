@@ -1,0 +1,13 @@
+{
+  "slug": "searxng",
+  "name": "SearXNG",
+  "kind": "mcp",
+  "group": "web",
+  "repo": "ihor-sokoliuk/mcp-searxng",
+  "maker": "Ihor Sokoliuk",
+  "by": "community",
+  "does": "Private web search through SearXNG, a search engine you can run yourself.",
+  "note": "You need a SearXNG server that you run or trust.",
+  "added": "2027-01-01",
+  "addedBy": "Anjan50"
+}

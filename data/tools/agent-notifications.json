@@ -1,0 +1,13 @@
+{
+  "slug": "agent-notifications",
+  "name": "Agent Notifications",
+  "kind": "plugin",
+  "group": "kits",
+  "repo": "777genius/agent-notifications",
+  "maker": "777genius",
+  "by": "community",
+  "does": "A desktop message when Claude finishes or needs you, on Mac, Windows and Linux.",
+  "note": "It installs with a script from its website. Read the script first.",
+  "added": "2027-01-01",
+  "addedBy": "Anjan50"
+}

@@ -1,0 +1,13 @@
+{
+  "slug": "build-with-claude",
+  "name": "Build with Claude",
+  "kind": "helper",
+  "group": "find",
+  "repo": "davepoon/buildwithclaude",
+  "maker": "Dave Poon",
+  "by": "community",
+  "does": "One place to browse plugins, skills, agents, commands and hooks.",
+  "connect": "/plugin marketplace add davepoon/buildwithclaude",
+  "added": "2027-01-01",
+  "addedBy": "Anjan50"
+}

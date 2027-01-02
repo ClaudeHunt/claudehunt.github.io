@@ -1,0 +1,13 @@
+{
+  "slug": "google-analytics",
+  "name": "Google Analytics",
+  "kind": "mcp",
+  "group": "data",
+  "repo": "googleanalytics/google-analytics-mcp",
+  "maker": "Google",
+  "by": "official",
+  "does": "Ask how many people visited your site, where they came from and what they did.",
+  "note": "It only needs read access.",
+  "added": "2027-01-01",
+  "addedBy": "Anjan50"
+}

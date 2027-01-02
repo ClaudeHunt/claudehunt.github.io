@@ -1,0 +1,14 @@
+{
+  "slug": "agree-what-done-means",
+  "name": "Agree what “done” means",
+  "kind": "plugin",
+  "group": "loops",
+  "url": "https://github.com/davila7/claude-code-templates/blob/main/cli-tool/components/loops/engineering/completion-contract-loop.md",
+  "maker": "ClaudeHunt, after an idea on aitmpl.com",
+  "by": "community",
+  "does": "Claude first writes down what finished looks like and how to prove it, then works until it can.",
+  "connect": "/loop First write a short list of what “done” means for this task and how you will prove each point, then show it to me. After I agree, work until every point has proof. Stop then.",
+  "note": "Read the list before it starts. A weak list gives weak work.",
+  "added": "2027-01-01",
+  "addedBy": "Anjan50"
+}

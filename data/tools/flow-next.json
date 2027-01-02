@@ -1,0 +1,14 @@
+{
+  "slug": "flow-next",
+  "name": "Flow-Next",
+  "kind": "plugin",
+  "group": "kits",
+  "repo": "gmickel/flow-next",
+  "maker": "Gordon Mickel",
+  "by": "community",
+  "does": "Turns a request into a pull request: a plan, the code, and a review by a second AI.",
+  "connect": "/plugin marketplace add gmickel/flow-next\n/plugin install flow@flow-next",
+  "note": "Best for teams that already use pull requests.",
+  "added": "2027-01-01",
+  "addedBy": "Anjan50"
+}

@@ -1,0 +1,14 @@
+{
+  "slug": "look-do-not-touch",
+  "name": "Look, do not touch",
+  "kind": "plugin",
+  "group": "settings",
+  "url": "https://github.com/davila7/claude-code-templates/blob/main/cli-tool/components/settings/permissions/read-only-mode.json",
+  "maker": "aitmpl.com community",
+  "by": "community",
+  "does": "Claude can read and search a project but cannot change files or run commands.",
+  "connect": "npx claude-code-templates@latest --setting permissions/read-only-mode",
+  "note": "Great for a project you do not know yet. Remove it when you want to build.",
+  "added": "2027-01-01",
+  "addedBy": "Anjan50"
+}

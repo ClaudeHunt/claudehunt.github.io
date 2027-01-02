@@ -1,0 +1,18 @@
+{
+  "slug": "agent-flow",
+  "name": "Agent Flow",
+  "kind": "plugin",
+  "group": "mods",
+  "url": "https://github.com/davila7/claude-code-templates/tree/main/cli-tool/components/mods/ui/agent-flow",
+  "maker": "aitmpl.com community",
+  "by": "community",
+  "does": "Draws a live tree of the helpers Claude starts, what each one was told and what it sent back.",
+  "connect": "npx claude-code-templates@latest --mod ui/agent-flow",
+  "note": "A nice way to learn how subagents work.",
+  "needs": [
+    "terminal"
+  ],
+  "version": "2.1.287",
+  "added": "2027-01-01",
+  "addedBy": "Anjan50"
+}

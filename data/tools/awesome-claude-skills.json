@@ -1,0 +1,13 @@
+{
+  "slug": "awesome-claude-skills",
+  "name": "Awesome Claude Skills",
+  "kind": "helper",
+  "group": "find",
+  "repo": "ComposioHQ/awesome-claude-skills",
+  "maker": "Composio",
+  "by": "community",
+  "does": "A long, well-known list of Claude skills sorted by job.",
+  "note": "Made by a company that also promotes its own service on the page.",
+  "added": "2027-01-01",
+  "addedBy": "Anjan50"
+}

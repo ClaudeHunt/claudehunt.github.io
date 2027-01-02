@@ -1,0 +1,18 @@
+{
+  "slug": "cc-arcade",
+  "name": "CC Arcade",
+  "kind": "plugin",
+  "group": "mods",
+  "repo": "sezaakgun/cc-arcade",
+  "maker": "Seza Akgün",
+  "by": "community",
+  "does": "Snake, Tetris and other small games to play above the prompt while Claude works.",
+  "connect": "claude plugin marketplace add sezaakgun/cc-arcade\nclaude plugin install cc-arcade@cc-arcade",
+  "note": "The game pauses when Claude finishes. Needs a terminal.",
+  "needs": [
+    "terminal"
+  ],
+  "version": "2.1.287",
+  "added": "2027-01-01",
+  "addedBy": "Anjan50"
+}

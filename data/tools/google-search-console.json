@@ -1,0 +1,13 @@
+{
+  "slug": "google-search-console",
+  "name": "Google Search Console",
+  "kind": "mcp",
+  "group": "data",
+  "repo": "AminForou/mcp-gsc",
+  "maker": "Amin Foroutan",
+  "by": "community",
+  "does": "Shows which searches bring people to your site and which pages Google has a problem with.",
+  "note": "Uses your Google sign-in. Give access to one site first.",
+  "added": "2027-01-01",
+  "addedBy": "Anjan50"
+}

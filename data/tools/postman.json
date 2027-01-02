@@ -1,0 +1,13 @@
+{
+  "slug": "postman",
+  "name": "Postman",
+  "kind": "mcp",
+  "group": "code",
+  "repo": "postmanlabs/postman-mcp-server",
+  "maker": "Postman",
+  "by": "official",
+  "does": "Works with your Postman collections, so Claude can test and describe an API.",
+  "note": "Begin with the minimal version. The full one adds many tools.",
+  "added": "2027-01-01",
+  "addedBy": "Anjan50"
+}

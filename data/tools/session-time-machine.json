@@ -1,0 +1,18 @@
+{
+  "slug": "session-time-machine",
+  "name": "Session Time Machine",
+  "kind": "plugin",
+  "group": "mods",
+  "url": "https://github.com/davila7/claude-code-templates/tree/main/cli-tool/components/mods/productivity/session-time-machine",
+  "maker": "aitmpl.com community",
+  "by": "community",
+  "does": "Go back to any point in a chat and try a different way, without losing the first one.",
+  "connect": "npx claude-code-templates@latest --mod productivity/session-time-machine",
+  "note": "It copies the chat, not your files. Use git for those.",
+  "needs": [
+    "terminal"
+  ],
+  "version": "2.1.287",
+  "added": "2027-01-01",
+  "addedBy": "Anjan50"
+}

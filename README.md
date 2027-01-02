@@ -11,7 +11,7 @@ The best things people make with Claude, hunted daily: short lessons with diagra
 | Part | Where |
 |---|---|
 | Lessons, concepts and techniques | `src/lib/lessons.js`, checked against Anthropic’s own pages |
-| MCP servers, agents, integrations and winners | `data/tools`, with stars and dates in `data/tool-facts.json` |
+| MCP servers, agents, plugins, hooks, settings, mods, loops, integrations and winners | `data/tools`, with stars and dates in `data/tool-facts.json` |
 | Reports from people, challenge entries | `data/reports` and `data/entries.json`, written by `scripts/community.mjs` from GitHub issues |
 | Rank history | `data/history`, one file a day |
 | Hunters, points and founding places | worked out by `scripts/hunters.mjs`; places are in `data/founders.json` |

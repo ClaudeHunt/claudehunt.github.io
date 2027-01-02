@@ -1,0 +1,13 @@
+{
+  "slug": "redis",
+  "name": "Redis",
+  "kind": "mcp",
+  "group": "data",
+  "repo": "redis/mcp-redis",
+  "maker": "Redis",
+  "by": "official",
+  "does": "Stores and searches data in Redis when you ask in plain words.",
+  "note": "Make a read-only Redis user if Claude only needs to look.",
+  "added": "2027-01-01",
+  "addedBy": "Anjan50"
+}

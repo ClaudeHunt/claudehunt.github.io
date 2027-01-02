@@ -1,0 +1,14 @@
+{
+  "slug": "wait-a-week-for-packages",
+  "name": "Wait a week for packages",
+  "kind": "plugin",
+  "group": "settings",
+  "url": "https://github.com/davila7/claude-code-templates/blob/main/cli-tool/components/settings/environment/dependency-cooldown.json",
+  "maker": "aitmpl.com community",
+  "by": "community",
+  "does": "Skips code packages published in the last seven days, when a hijacked one is most likely to be unnoticed.",
+  "connect": "npx claude-code-templates@latest --setting environment/dependency-cooldown",
+  "note": "Covers npm, pnpm and uv in recent versions. It does not cover pip, yarn or bun.",
+  "added": "2027-01-01",
+  "addedBy": "Anjan50"
+}

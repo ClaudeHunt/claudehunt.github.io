@@ -1,0 +1,13 @@
+{
+  "slug": "bright-data",
+  "name": "Bright Data",
+  "kind": "mcp",
+  "group": "web",
+  "repo": "brightdata/brightdata-mcp",
+  "maker": "Bright Data",
+  "by": "official",
+  "does": "Reads public web pages that often block simple tools.",
+  "note": "Needs an account and can cost money. Follow each site’s rules and leave personal data alone.",
+  "added": "2027-01-01",
+  "addedBy": "Anjan50"
+}

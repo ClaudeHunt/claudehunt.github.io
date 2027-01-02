@@ -1,0 +1,17 @@
+{
+  "slug": "context-bar",
+  "name": "Context bar",
+  "kind": "plugin",
+  "group": "settings",
+  "url": "https://github.com/davila7/claude-code-templates/blob/main/cli-tool/components/settings/statusline/context-monitor.json",
+  "maker": "aitmpl.com community",
+  "by": "community",
+  "does": "Shows how full Claude’s memory is, the cost and your git branch in one line.",
+  "connect": "npx claude-code-templates@latest --setting statusline/context-monitor",
+  "note": "Needs Python. Choose this or Claude HUD, not both.",
+  "needs": [
+    "python"
+  ],
+  "added": "2027-01-01",
+  "addedBy": "Anjan50"
+}

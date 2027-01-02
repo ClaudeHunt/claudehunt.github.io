@@ -1,0 +1,18 @@
+{
+  "slug": "claude-forge",
+  "name": "Claude Forge",
+  "kind": "plugin",
+  "group": "kits",
+  "repo": "sangrokjung/claude-forge",
+  "maker": "Sangrok Jung",
+  "by": "community",
+  "does": "Agents, commands, skills and safety hooks for Claude Code in one install.",
+  "connect": "/plugin marketplace add sangrokjung/claude-forge\n/plugin install claude-forge",
+  "note": "It changes a lot at once. Back up your Claude settings folder first.",
+  "needs": [
+    "python"
+  ],
+  "version": "2.1.110",
+  "added": "2027-01-01",
+  "addedBy": "Anjan50"
+}

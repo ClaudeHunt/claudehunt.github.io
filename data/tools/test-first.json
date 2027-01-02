@@ -1,0 +1,17 @@
+{
+  "slug": "test-first",
+  "name": "Test first",
+  "kind": "plugin",
+  "group": "hooks",
+  "url": "https://github.com/davila7/claude-code-templates/blob/main/cli-tool/components/hooks/quality-gates/tdd-gate.json",
+  "maker": "aitmpl.com community",
+  "by": "community",
+  "does": "Claude may not change your code until it has written a test and watched it fail.",
+  "connect": "npx claude-code-templates@latest --hook quality-gates/tdd-gate",
+  "note": "Strict, and small fixes take longer. Needs a tool called jq, and does nothing without it.",
+  "needs": [
+    "jq"
+  ],
+  "added": "2027-01-01",
+  "addedBy": "Anjan50"
+}

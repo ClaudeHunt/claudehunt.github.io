@@ -1,0 +1,15 @@
+{
+  "slug": "wrapped",
+  "name": "Wrapped",
+  "kind": "plugin",
+  "group": "mods",
+  "url": "https://github.com/davila7/claude-code-templates/tree/main/cli-tool/components/mods/ui/wrapped",
+  "maker": "aitmpl.com community",
+  "by": "community",
+  "does": "Your year with Claude Code as a short slideshow: days, hours, tools and your longest streak.",
+  "connect": "npx claude-code-templates@latest --mod ui/wrapped",
+  "note": "Check for project names before you share a picture of it.",
+  "version": "2.1.337",
+  "added": "2027-01-01",
+  "addedBy": "Anjan50"
+}

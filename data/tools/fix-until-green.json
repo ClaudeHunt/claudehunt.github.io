@@ -1,0 +1,14 @@
+{
+  "slug": "fix-until-green",
+  "name": "Fix until it passes",
+  "kind": "plugin",
+  "group": "loops",
+  "url": "https://github.com/davila7/claude-code-templates/blob/main/cli-tool/components/loops/engineering/build-test-fix-loop.md",
+  "maker": "ClaudeHunt, after an idea on aitmpl.com",
+  "by": "community",
+  "does": "Build one step, run the tests, fix what broke and repeat until everything passes.",
+  "connect": "/loop Do the next step in the plan. Then run the tests and fix anything that fails. Stop when every test passes, or ask me after three tries at the same problem.",
+  "note": "Set a limit first. A stuck loop can use a lot of your plan.",
+  "added": "2027-01-01",
+  "addedBy": "Anjan50"
+}

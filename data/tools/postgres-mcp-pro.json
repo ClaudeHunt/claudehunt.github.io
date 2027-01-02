@@ -1,0 +1,13 @@
+{
+  "slug": "postgres-mcp-pro",
+  "name": "Postgres MCP Pro",
+  "kind": "mcp",
+  "group": "data",
+  "repo": "crystaldba/postgres-mcp",
+  "maker": "Crystal DBA",
+  "by": "community",
+  "does": "Reads a Postgres database, checks its health and suggests indexes that make it faster.",
+  "note": "Use restricted mode, so Claude can only read.",
+  "added": "2027-01-01",
+  "addedBy": "Anjan50"
+}

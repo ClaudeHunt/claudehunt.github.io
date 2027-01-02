@@ -1,0 +1,13 @@
+{
+  "slug": "android-device",
+  "name": "Android",
+  "kind": "mcp",
+  "group": "code",
+  "repo": "CursorTouch/Android-MCP",
+  "maker": "CursorTouch",
+  "by": "community",
+  "does": "Lets Claude control an Android phone or emulator to test an app.",
+  "note": "Use an emulator or a spare phone, not the one with your bank app.",
+  "added": "2027-01-01",
+  "addedBy": "Anjan50"
+}

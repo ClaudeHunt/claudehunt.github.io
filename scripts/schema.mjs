@@ -15,8 +15,11 @@ export const TOOLS = {
   mcp: { apps: 'Everyday apps', code: 'Code and documentation', web: 'Browse and search the web', data: 'Databases and numbers', design: 'Design and 3D', cloud: 'Servers, errors and payments', automation: 'Automation' },
   agent: { anthropic: 'Made by Anthropic', helpers: 'Ready-made subagents', methods: 'Ways of working with Claude Code', others: 'Other agents that work with Claude', frameworks: 'Kits for building your own agent' },
   helper: { places: 'Use Claude where you already work', sessions: 'Run and follow several sessions', insight: 'See what Claude did and used', find: 'Places to find more', build: 'Build your own MCP server' },
+  plugin: { kits: 'Plugins', hooks: 'Hooks: rules that always run', settings: 'Ready-made settings', mods: 'Mods: new parts for Claude Code', loops: 'Loops: jobs that repeat' },
   winner: { 'opus-4-7': 'Built with Opus 4.7, April 2026', 'opus-4-6': 'Built with Opus 4.6, February 2026' },
 };
+/** Things an add-on needs before it works. */
+export const NEEDS = { node: 'Node.js', python: 'Python', jq: 'jq, a small free tool', terminal: 'Claude Code in a terminal', account: 'An account with the service', 'mac-linux': 'A Mac or Linux computer' };
 /** Answers in the report form. The wording must match .github/ISSUE_TEMPLATE/5-report.yml. */
 export const RESULTS = { worked: 'It worked', partly: 'It partly worked', failed: 'It did not work' };
 export const PLACES = { app: 'Claude app', code: 'Claude Code', other: 'Another tool' };
@@ -69,6 +72,8 @@ export const Tool = z.strictObject({
   does: z.string().min(20).max(160),
   connect: z.string().max(300).optional(),
   note: z.string().min(10).max(200).optional(),
+  needs: z.array(z.enum(Object.keys(NEEDS))).min(1).optional(),
+  version: z.string().regex(/^\d+\.\d+\.\d+$/).optional(), // oldest Claude Code that works
   award: award.optional(),
   added: day,
   addedBy: handle,

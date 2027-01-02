@@ -1,0 +1,13 @@
+{
+  "slug": "trello",
+  "name": "Trello",
+  "kind": "mcp",
+  "group": "apps",
+  "repo": "delorenj/mcp-server-trello",
+  "maker": "Jarad DeLorenzo",
+  "by": "community",
+  "does": "Reads and updates Trello boards: cards, lists, checklists and comments.",
+  "note": "Changes are live for your whole team.",
+  "added": "2027-01-01",
+  "addedBy": "Anjan50"
+}
