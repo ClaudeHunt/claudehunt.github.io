@@ -1,0 +1,273 @@
+---
+import { MADE_BY, TOOLS, compact, longDate, tools } from '../lib/data.js';
+import { NEEDS } from '../../scripts/schema.mjs';
+import { GOALS, KITS, SYSTEMS } from '../lib/addons.js';
+import Icon from './Icon.astro';
+import { ICONS } from '../lib/icons.js';
+const PLUGIN_OFF = 'In Claude Code, open /plugin, choose it and uninstall it.';
+const FILE_OFF = 'Open .claude/settings.json in your project and delete its part, or ask Claude to do that.';
+// For each type: icon, name, what it is, link, link text, what it does on your computer, how to remove it.
+const ABOUT = {
+  kits: ['box', 'Plugin', 'Several parts in one install. The easiest way to add something big.', '/learn/plugins/', 'How plugins work', 'Can add commands, skills, hooks and connections. Hooks run on your computer.', PLUGIN_OFF],
+  hooks: ['shield', 'Hook', 'A rule that runs every time, even when Claude forgets.', '/learn/hooks/', 'How hooks work', 'Runs a small script on your computer each time.', FILE_OFF],
+  settings: ['gear', 'Setting', 'A choice saved in a file, such as what Claude may open.', '/learn/stay-safe/', 'How to stay safe', 'Changes the Claude Code settings file in your project.', FILE_OFF],
+  mods: ['puzzle', 'Mod', 'Adds a panel, a game or a check inside Claude Code.', 'https://code.claude.com/docs/en/plugins/mods/overview', 'Anthropic’s guide to mods', 'Runs its own code inside Claude Code.', 'Delete its folder in .claude/skills in your project, then start Claude Code again.'],
+  loops: ['clock', 'Loop', 'A prompt Claude repeats until a goal is met. Nothing to install.', 'https://code.claude.com/docs/en/scheduled-tasks', 'Anthropic’s guide to loops', 'Installs nothing. Each round uses some of your Claude plan.', 'Tell Claude to stop the loop, or close the session.'],
+};
+const all = tools.filter((t) => t.kind === 'plugin');
+const items = Object.keys(ABOUT).flatMap((g) => all.filter((t) => t.group === g));
+const count = (g) => items.filter((t) => t.group === g).length;
+const nameOf = (s) => items.find((t) => t.slug === s).name;
+const data = JSON.stringify({
+  needs: NEEDS,
+  items: items.map((t) => ({
+    slug: t.slug, name: t.name, group: t.group, type: ABOUT[t.group][1], by: t.by, madeBy: MADE_BY[t.by], maker: t.maker, does: t.does, note: t.note, connect: t.connect, link: t.link, needs: t.needs, version: t.version,
+    stars: t.facts?.stars, starsText: t.facts && compact(t.facts.stars), updated: t.facts?.pushed, updatedText: t.facts && longDate(t.facts.pushed),
+    touches: ABOUT[t.group][5], remove: t.group === 'mods' && t.repo ? PLUGIN_OFF : ABOUT[t.group][6],
+    text: `${t.name} ${t.maker} ${t.does} ${t.note ?? ''} ${ABOUT[t.group][1]} ${(t.needs ?? []).map((n) => NEEDS[n]).join(' ')}`.toLowerCase(),
+  })),
+}).replace(/</g, '\\u003c');
+---
+<section class="ready" data-needs-js hidden>
+  <div class="ready-head"><h2>Start with a ready kit</h2><button class="button" type="button" data-guide>Help me choose</button></div>
+  <ul>{KITS.map(([name, text, list]) => <li><button type="button" data-kit={list.join(' ')} aria-pressed="false"><b>{name}</b><span>{text}</span><small>{list.map(nameOf).join(', ')}</small></button></li>)}</ul>
+</section>
+<form class="addon-filter" role="search" onsubmit="return false" data-needs-js hidden>
+  <div class="search"><Icon name="search" /><label class="sr" for="addon-q">Search add-ons</label><input id="addon-q" name="q" type="search" placeholder="Try “tests” or “safe”" autocomplete="off" aria-keyshortcuts="/" /></div>
+  <fieldset class="chips"><legend class="sr">Type</legend>
+    <label><input class="sr" type="radio" name="type" value="" checked /><span>All {items.length}</span></label>
+    {Object.keys(ABOUT).map((g) => <label><input class="sr" type="radio" name="type" value={g} /><span>{TOOLS.plugin[g].split(':')[0].replace('Ready-made settings', 'Settings')} {count(g)}</span></label>)}
+  </fieldset>
+  <details class="more-filters" data-more>
+    <summary>Filter and sort<span data-active></span></summary>
+    <div>
+      <label>Sort by <select name="sort"><option value="">Our order</option><option value="easy">Easiest first</option><option value="stars">GitHub stars</option><option value="updated">Last update</option><option value="name">Name</option></select></label>
+      <label>My computer <select name="system"><option value="">Any</option>{Object.entries(SYSTEMS).map(([k, v]) => <option value={k}>{v}</option>)}</select></label>
+      <label>Made by <select name="by"><option value="">Anyone</option><option value="anthropic">Anthropic</option><option value="official">The service itself</option><option value="community">The community</option></select></label>
+      <p class="checks"><label><input type="checkbox" name="easy" value="1" /> No Python, jq or account needed</label><label><input type="checkbox" name="tried" value="1" /> We tried it</label><label><input type="checkbox" name="saved" value="1" /> Saved by me</label></p>
+      <button class="button light" type="button" data-reset>Clear all filters</button>
+    </div>
+  </details>
+</form>
+<ul class="about-types">{Object.entries(ABOUT).map(([g, [icon, name, text, link, more]]) => <li data-about={g}><svg viewBox="0 0 48 48" aria-hidden="true" set:html={ICONS[icon]} /><p><b>{name}.</b> {text} <a href={link}>{more}</a></p></li>)}</ul>
+<div class="bar addon-bar"><p class="count" role="status" data-count>{items.length} add-ons</p>
+  <p class="addon-tools" data-needs-js hidden><button type="button" data-compare hidden>Compare saved</button><button type="button" data-random>Surprise me</button><button type="button" data-view aria-pressed="false">Short list</button><button type="button" data-help aria-keyshortcuts="?">Shortcuts</button></p></div>
+<ul class="tools addons" data-cards>{items.map((t) => (
+  <li class="tool copy" id={`tool-${t.slug}`} data-slug={t.slug}>
+    <h3><a href={t.link} rel="noopener" data-details>{t.name}</a></h3>
+    <p class="tags"><span class="tag">{ABOUT[t.group][1]}</span>{t.by !== 'community' && <span class={`tag ${t.by}`}>{MADE_BY[t.by]}</span>}{t.facts && <span class="stars"><Icon name="star" />{compact(t.facts.stars)}<span class="sr"> GitHub stars</span></span>}</p>
+    <p>{t.does}</p>
+    {t.note && <p class="note">{t.note}</p>}
+    {t.needs && <p class="small">Needs: {t.needs.map((n) => NEEDS[n]).join(', ')}</p>}
+    {t.connect && <details data-no-js><summary>{t.group === 'loops' ? 'See the prompt' : 'See the command'}</summary><pre tabindex="0">{t.connect}</pre></details>}
+    <p class="do" data-needs-js hidden><button class="button light" type="button" data-add aria-pressed="false">Add to my kit</button>{t.connect && <button class="button light extra" type="button" data-copy aria-label={`Copy the ${t.group === 'loops' ? 'prompt' : 'command'} for ${t.name}`}>Copy</button>}<button class="button light extra" type="button" data-save aria-pressed="false">Save<span class="sr"> {t.name}</span></button></p>
+  </li>
+))}</ul>
+<p class="empty" data-none hidden>Nothing matches. <button class="as-link" type="button" data-reset>Clear all filters</button></p>
+
+<section class="tray" data-tray aria-label="My kit" hidden>
+  <div class="tray-bar"><p><b data-total></b> <span data-names></span></p>
+    <button class="button light" type="button" data-open aria-expanded="false" aria-controls="tray-list">Show commands</button></div>
+  <div id="tray-list" data-list hidden>
+    <ul class="tray-items" data-items></ul>
+    <p class="tray-needs" data-kit-needs hidden></p>
+    <ul class="tray-warn" data-warnings></ul>
+    <div data-steps></div>
+    <p class="small">Add one thing at a time if you are new, and read the yellow notes first.</p>
+    <p class="do"><button class="button light" type="button" data-share>Copy link to this kit</button><button class="button light" type="button" data-download>Save as a file</button><button class="button light" type="button" data-clear>Empty the kit</button></p>
+  </div>
+</section>
+<div class="toast" role="status" data-toast hidden><span></span><button type="button" hidden>Undo</button></div>
+
+<dialog class="sheet" data-sheet="item" aria-labelledby="sheet-title"><div data-body></div></dialog>
+<dialog class="sheet" data-sheet="compare" aria-labelledby="compare-title"><div><button class="close" type="button" data-close>Close</button><h2 id="compare-title">Compare saved add-ons</h2><div class="scroll-x" tabindex="0" role="region" aria-labelledby="compare-title" data-body></div></div></dialog>
+<dialog class="sheet small-sheet" data-sheet="help" aria-labelledby="help-title"><div><button class="close" type="button" data-close>Close</button><h2 id="help-title">Keyboard shortcuts</h2>
+  <dl class="keys"><dt><kbd>/</kbd></dt><dd>Search</dd><dt><kbd>K</kbd></dt><dd>Show or hide my kit</dd><dt><kbd>←</kbd> <kbd>→</kbd></dt><dd>Previous or next add-on, when one is open</dd><dt><kbd>?</kbd></dt><dd>This list</dd><dt><kbd>Esc</kbd></dt><dd>Close</dd></dl></div></dialog>
+<dialog class="sheet small-sheet" data-sheet="guide" aria-labelledby="guide-title"><div><button class="close" type="button" data-close>Close</button><h2 id="guide-title">Help me choose</h2>
+  <form data-guide-form onsubmit="return false">
+    <fieldset><legend>What do you want most?</legend>{Object.entries(GOALS).map(([k, [name]], i) => <label><input type="radio" name="goal" value={k} checked={i === 0} /> {name}</label>)}</fieldset>
+    <fieldset><legend>How well do you know Claude Code?</legend><label><input type="radio" name="level" value="new" checked /> I am new</label><label><input type="radio" name="level" value="used" /> I use it often</label></fieldset>
+    <fieldset><legend>What computer do you use?</legend>{Object.entries(SYSTEMS).map(([k, v], i) => <label><input type="radio" name="system" value={k} checked={i === 0} /> {v}</label>)}</fieldset>
+  </form>
+  <section class="picks" aria-live="polite"><h3>Good for you</h3><ol data-picks></ol><button class="button" type="button" data-add-picks>Add these to my kit</button></section></div></dialog>
+<script type="application/json" id="addon-data" set:html={data} />
+<script>
+  import { commands } from '../lib/kit.js';
+  import { checkKit, filterItems, related, sortItems, suggest } from '../lib/addons.js';
+  type Item = { slug: string; name: string; group: string; type: string; by: string; madeBy: string; maker: string; does: string; note?: string; connect?: string; link: string; needs?: string[]; version?: string; starsText?: string; updatedText?: string; touches: string; remove: string; text: string };
+  const { items, needs: NEEDS }: { items: Item[]; needs: Record<string, string> } = JSON.parse(document.getElementById('addon-data')!.textContent!);
+  const $ = <T extends HTMLElement>(s: string, root: ParentNode = document) => root.querySelector<T>(s)!;
+  const $$ = <T extends HTMLElement>(s: string) => [...document.querySelectorAll<T>(s)];
+  // el('p', { class: 'x' }, 'text', node): text is never read as HTML.
+  const el = (tag: string, attrs: Record<string, string> = {}, ...kids: (Node | string)[]) => { const e = document.createElement(tag); for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v); e.append(...kids); return e; };
+  const button = (text: string, run: () => void, cls = 'button light') => { const b = el('button', { type: 'button', class: cls }, text); b.addEventListener('click', run); return b; };
+  const store = { get: (k: string) => { try { return localStorage.getItem(`addons-${k}`) ?? ''; } catch { return ''; } }, set: (k: string, v: string) => { try { localStorage.setItem(`addons-${k}`, v); } catch { /* private window */ } } };
+  const find = (s: string) => items.find((t) => t.slug === s)!;
+  const clean = (text: string | null) => [...new Set((text ?? '').split('.'))].filter((s) => items.some((t) => t.slug === s));
+  const cards = new Map($$('[data-slug]').map((c) => [c.dataset.slug!, c]));
+  const list = $('[data-cards]'), form = $<HTMLFormElement>('.addon-filter'), tray = $('[data-tray]'), trayList = $('[data-list]'), open = $('[data-open]');
+  const sheet = (name: string) => $<HTMLDialogElement>(`[data-sheet=${name}]`);
+  const FIELDS = ['q', 'type', 'by', 'sort', 'easy', 'tried', 'saved'];
+
+  // State: the address wins over what this browser remembers.
+  const params = new URLSearchParams(location.search);
+  let kit = params.has('kit') ? clean(params.get('kit')) : clean(store.get('kit'));
+  let saved = clean(store.get('saved'));
+  let shown: Item[] = items, current: Item | undefined;
+  const field = (k: string) => form.elements.namedItem(k) as any;
+  const setField = (k: string, v: string) => { const f = field(k); if (f.type === 'checkbox') f.checked = v === '1'; else f.value = v; };
+  for (const k of FIELDS) if (params.get(k)) setField(k, params.get(k)!);
+  if (!field('type').value) field('type').value = '';
+  for (const k of ['sort', 'by']) if (field(k).selectedIndex < 0) field(k).value = '';
+  field('system').value = store.get('system'); if (field('system').selectedIndex < 0) field('system').value = '';
+  const values = () => Object.fromEntries(new FormData(form)) as Record<string, string>;
+
+  const address = (onlyKit = false) => {
+    const u = new URL(location.pathname, location.origin), f = values();
+    if (!onlyKit) for (const k of FIELDS) if (f[k]) u.searchParams.set(k, f[k]);
+    if (kit.length) u.searchParams.set('kit', kit.join('.'));
+    return u.href;
+  };
+  const remember = () => { history.replaceState(null, '', address() + (current ? `#tool-${current.slug}` : '')); store.set('kit', kit.join('.')); store.set('saved', saved.join('.')); };
+
+  let timer = 0;
+  const toast = (text: string, undo?: () => void) => {
+    const box = $('[data-toast]'), b = $<HTMLButtonElement>('button', box);
+    $('span', box).textContent = text; b.hidden = !undo; b.onclick = () => { box.hidden = true; undo?.(); }; box.hidden = false;
+    clearTimeout(timer); timer = window.setTimeout(() => (box.hidden = true), undo ? 8000 : 3000);
+  };
+  const copy = async (text: string, done: string) => { try { await navigator.clipboard.writeText(text); toast(done); } catch { toast('Your browser did not allow copying. Select the text and copy it.'); } };
+
+  const filter = () => {
+    const f = values();
+    shown = sortItems(filterItems(items, f, saved), f.sort) as Item[];
+    for (const [s, c] of cards) c.hidden = !shown.some((t) => t.slug === s);
+    for (const t of [...shown, ...items.filter((t) => !shown.includes(t))]) list.append(cards.get(t.slug)!);
+    for (const a of $$('[data-about]')) a.hidden = a.dataset.about !== f.type;
+    $('[data-count]').textContent = `${shown.length} ${shown.length === 1 ? 'add-on' : 'add-ons'}`; $('[data-none]').hidden = shown.length > 0;
+    const active = ['sort', 'system', 'by', 'easy', 'tried', 'saved'].filter((k) => f[k]).length;
+    $('[data-active]').textContent = active ? ` (${active} on)` : '';
+  };
+  const showTray = (on: boolean) => { trayList.hidden = !on; open.setAttribute('aria-expanded', String(on)); open.textContent = on ? 'Hide commands' : 'Show commands'; };
+  const paint = () => {
+    for (const [s, c] of cards) {
+      const a = $('[data-add]', c), v = $('[data-save]', c), inKit = kit.includes(s), isSaved = saved.includes(s);
+      a.setAttribute('aria-pressed', String(inKit)); a.textContent = inKit ? 'In my kit' : 'Add to my kit';
+      v.setAttribute('aria-pressed', String(isSaved)); v.firstChild!.textContent = isSaved ? 'Saved' : 'Save';
+    }
+    for (const b of $$('[data-kit]')) b.setAttribute('aria-pressed', String(b.dataset.kit!.split(' ').every((s) => kit.includes(s))));
+    const compare = $('[data-compare]'); compare.hidden = saved.length < 2; compare.textContent = `Compare saved (${Math.min(saved.length, 4)})`;
+    const chosen = kit.map(find), { needs, version, warnings } = checkKit(chosen, values().system);
+    tray.hidden = !kit.length; document.body.classList.toggle('has-tray', kit.length > 0); if (!kit.length) showTray(false);
+    $('[data-total]').textContent = `${kit.length} in my kit:`; $('[data-names]').textContent = chosen.map((c) => c.name).join(', ');
+    $('[data-items]').replaceChildren(...chosen.map((c) => { const b = button('Remove', () => toggleKit(c.slug), 'as-link'); b.setAttribute('aria-label', `Remove ${c.name}`); return el('li', {}, c.name, b); }));
+    const must = [...needs.map((n: string) => NEEDS[n]), ...(version ? [`Claude Code ${version} or newer`] : [])];
+    $('[data-kit-needs]').hidden = !must.length; $('[data-kit-needs]').replaceChildren(el('b', {}, 'You will need: '), must.join(', '));
+    $('[data-warnings]').replaceChildren(...warnings.map((w: string) => el('li', {}, w)));
+    $('[data-steps]').replaceChildren(...commands(chosen.map((c) => ({ name: c.name, command: c.connect ?? '', link: c.link }))).map(([title, text, link]: string[]) => {
+      if (link) return el('div', {}, el('h3', {}, title), el('a', { href: link, rel: 'noopener' }, text));
+      return el('div', { class: 'copy' }, el('h3', {}, title), el('pre', { tabindex: '0' }, text), el('button', { type: 'button', class: 'button light', 'data-copy': '' }, 'Copy'));
+    }));
+  };
+  const setKit = (next: string[], text: string) => { const before = kit; kit = next; remember(); paint(); toast(text, () => { kit = before; remember(); paint(); details(); }); };
+  const toggleKit = (s: string) => kit.includes(s) ? setKit(kit.filter((x) => x !== s), `${find(s).name} removed from your kit`) : setKit([...kit, s], `${find(s).name} added to your kit`);
+  const toggleSaved = (s: string) => { saved = saved.includes(s) ? saved.filter((x) => x !== s) : [...saved, s]; remember(); filter(); paint(); toast(saved.includes(s) ? `${find(s).name} saved in this browser` : `${find(s).name} is no longer saved`); };
+
+  // The details window for one add-on.
+  const facts = (t: Item) => [
+    ['Type', t.type], ['Made by', t.by === 'anthropic' ? t.maker : `${t.maker} (${t.madeBy.toLowerCase()})`], ['You need', [...(t.needs ?? []).map((n) => NEEDS[n]), ...(t.version ? [`Claude Code ${t.version} or newer`] : [])].join(', ') || 'Nothing extra that we found'],
+    ['On your computer', t.touches], ['To remove it', t.remove], ...(t.starsText ? [['GitHub stars', t.starsText], ['Last update', t.updatedText!]] : []),
+  ];
+  const details = () => {
+    if (!current) return;
+    const t = current, dialog = sheet('item'), i = shown.indexOf(t), inKit = kit.includes(t.slug), isSaved = saved.includes(t.slug);
+    const held = (document.activeElement as HTMLElement | null)?.dataset.key;
+    const go = (text: string, key: string, run: () => void, cls?: string) => { const b = button(text, run, cls); b.dataset.key = key; return b; };
+    const nav = el('p', { class: 'do sheet-nav' });
+    if (i >= 0 && shown.length > 1) nav.append(go('Previous', 'previous', () => step(-1)), el('span', {}, `${i + 1} of ${shown.length}`), go('Next', 'next', () => step(1)));
+    const like = related(items, t) as Item[];
+    $('[data-body]', dialog).replaceChildren(
+      go('Close', 'close', () => dialog.close(), 'close'), el('h2', { id: 'sheet-title' }, t.name), el('p', {}, t.does), ...(t.note ? [el('p', { class: 'note' }, t.note)] : []),
+      ...(t.connect ? [el('div', { class: 'copy' }, el('pre', { tabindex: '0' }, t.connect), el('button', { type: 'button', class: 'button', 'data-copy': '', 'data-key': 'copy' }, t.group === 'loops' ? 'Copy prompt' : 'Copy command'))] : []),
+      el('p', { class: 'do' }, go(inKit ? 'Remove from my kit' : 'Add to my kit', 'kit', () => { toggleKit(t.slug); details(); }), go(isSaved ? 'Remove from saved' : 'Save', 'save', () => { toggleSaved(t.slug); details(); }), go('Copy link', 'link', () => copy(`${location.origin}${location.pathname}#tool-${t.slug}`, 'Link copied')), el('a', { class: 'button light', href: t.link, rel: 'noopener' }, 'See the original')),
+      el('dl', { class: 'facts' }, ...facts(t).flatMap(([k, v]) => [el('dt', {}, k), el('dd', {}, v)])),
+      ...(like.length ? [el('h3', {}, 'You may also like'), el('ul', { class: 'like' }, ...like.map((o) => el('li', {}, button(o.name, () => show(o), 'as-link'), ` ${o.does}`)))] : []), nav);
+    if (held) $(`[data-key=${held}]`, dialog)?.focus();
+  };
+  const show = (t: Item) => { current = t; details(); const d = sheet('item'); if (!d.open) d.showModal(); d.scrollTop = 0; if (!d.contains(document.activeElement)) $('[data-key=close]', d).focus(); remember(); };
+  const step = (by: number) => { const i = shown.indexOf(current!); if (i >= 0) show(shown[(i + by + shown.length) % shown.length]); };
+  sheet('item').addEventListener('close', () => { current = undefined; remember(); });
+
+  const compare = () => {
+    const four = saved.slice(0, 4).map(find), names = facts(four[0]).slice(0, 5).map(([k]) => k);
+    const row = (name: string, cells: (Node | string)[]) => el('tr', {}, el('th', { scope: 'row' }, name), ...cells.map((c) => el('td', {}, c)));
+    $('[data-body]', sheet('compare')).replaceChildren(el('table', {}, el('thead', {}, el('tr', {}, el('td'), ...four.map((t) => el('th', { scope: 'col' }, t.name)))),
+      el('tbody', {}, row('What it does', four.map((t) => t.does)), row('Watch out', four.map((t) => t.note ?? 'No note')), ...names.map((n, i) => row(n, four.map((t) => facts(t)[i][1]))), row('GitHub stars', four.map((t) => t.starsText ?? 'Not counted')), row('Details', four.map((t) => button('Open', () => { sheet('compare').close(); show(t); }))))));
+    sheet('compare').showModal();
+  };
+
+  const guide = $<HTMLFormElement>('[data-guide-form]');
+  let picks: Item[] = [];
+  const advise = () => {
+    picks = suggest(items, Object.fromEntries(new FormData(guide)) as any) as Item[];
+    $('[data-picks]').replaceChildren(...picks.map((t) => el('li', {}, button(t.name, () => { sheet('guide').close(); show(t); }, 'as-link'), ` ${t.does}`)));
+  };
+  guide.addEventListener('input', advise);
+  $('[data-guide]').addEventListener('click', () => {
+    const guess = /Win/.test(navigator.userAgent) ? 'windows' : /Linux|Android/.test(navigator.userAgent) ? 'linux' : 'mac';
+    (guide.elements.namedItem('system') as RadioNodeList).value = values().system || guess; advise(); sheet('guide').showModal();
+  });
+  $('[data-add-picks]').addEventListener('click', () => {
+    const system = String(new FormData(guide).get('system')); field('system').value = system; store.set('system', system);
+    setKit([...new Set([...kit, ...picks.map((t) => t.slug)])], 'Added to your kit'); filter(); sheet('guide').close(); showTray(true);
+  });
+
+  const setView = (compactView: boolean) => { list.classList.toggle('compact', compactView); $('[data-view]').setAttribute('aria-pressed', String(compactView)); };
+  setView(store.get('view') ? store.get('view') === 'short' : matchMedia('(max-width: 40rem)').matches);
+  $('[data-view]').addEventListener('click', () => { const on = !list.classList.contains('compact'); setView(on); store.set('view', on ? 'short' : 'cards'); });
+
+  form.addEventListener('input', () => { store.set('system', values().system); filter(); paint(); remember(); });
+  for (const b of $$('[data-reset]')) b.addEventListener('click', () => { for (const k of [...FIELDS, 'system']) setField(k, ''); store.set('system', ''); filter(); paint(); remember(); $('#addon-q').focus(); });
+  list.addEventListener('click', (e) => {
+    const target = e.target as HTMLElement, s = target.closest<HTMLElement>('[data-slug]')?.dataset.slug; if (!s) return;
+    if (target.closest('[data-add]')) toggleKit(s);
+    else if (target.closest('[data-save]')) toggleSaved(s);
+    else if (target.closest('[data-details]') && !(e.ctrlKey || e.metaKey || e.shiftKey)) { e.preventDefault(); show(find(s)); }
+  });
+  for (const b of $$('[data-kit]')) b.addEventListener('click', () => {
+    const s = b.dataset.kit!.split(' '), name = $('b', b).textContent;
+    if (b.getAttribute('aria-pressed') === 'true') setKit(kit.filter((x) => !s.includes(x)), `“${name}” removed from your kit`);
+    else setKit([...new Set([...kit, ...s])], `“${name}” added to your kit`);
+  });
+  open.addEventListener('click', () => showTray(trayList.hidden));
+  $('[data-clear]').addEventListener('click', () => { setKit([], 'Your kit is empty'); $('#addon-q').focus(); });
+  $('[data-share]').addEventListener('click', () => copy(address(true), 'Link copied'));
+  $('[data-download]').addEventListener('click', () => {
+    const chosen = kit.map(find), lines = ['# My Claude Code kit', '', address(true), ''];
+    for (const t of chosen) lines.push(`- ${t.name}: ${t.does}${t.note ? ` ${t.note}` : ''} ${t.link}`);
+    for (const [title, text, link] of commands(chosen.map((c) => ({ name: c.name, command: c.connect ?? '', link: c.link })))) lines.push('', `## ${title}`, '', ...(link ? [link] : ['```', text, '```']));
+    lines.push('', '## To remove them', '', ...chosen.map((t) => `- ${t.name}: ${t.remove}`), '');
+    const a = el('a', { download: 'my-claude-kit.md', href: URL.createObjectURL(new Blob([lines.join('\n')], { type: 'text/markdown' })) }) as HTMLAnchorElement;
+    a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000); toast('Saved as my-claude-kit.md');
+  });
+  $('[data-compare]').addEventListener('click', compare);
+  $('[data-random]').addEventListener('click', () => { const from = shown.length ? shown : items; show(from[Math.floor(Math.random() * from.length)]); });
+  $('[data-help]').addEventListener('click', () => sheet('help').showModal());
+  for (const d of $$<HTMLDialogElement>('dialog')) d.addEventListener('click', (e) => { if (e.target === d || (e.target as HTMLElement).closest('[data-close]')) d.close(); });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    const typing = (e.target as HTMLElement).closest('input, select, textarea, pre'), dialog = $<HTMLDialogElement>('dialog[open]');
+    if (dialog) { if (dialog === sheet('item') && !typing && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) { e.preventDefault(); step(e.key === 'ArrowLeft' ? -1 : 1); } return; }
+    if (e.key === 'Escape' && !trayList.hidden) { showTray(false); open.focus(); return; }
+    if (typing) return;
+    if (e.key === '/') { e.preventDefault(); $('#addon-q').focus(); }
+    else if (e.key === '?') sheet('help').showModal();
+    else if (e.key.toLowerCase() === 'k' && kit.length) { showTray(trayList.hidden); open.focus(); }
+  });
+
+  for (const e of $$('[data-needs-js]')) e.hidden = false;
+  for (const e of $$('[data-no-js]')) e.hidden = true;
+  const fromHash = () => { const t = items.find((x) => `#tool-${x.slug}` === location.hash); if (t && t !== current) { cards.get(t.slug)!.scrollIntoView({ block: 'center' }); show(t); } };
+  filter(); paint(); fromHash(); addEventListener('hashchange', fromHash);
+</script>

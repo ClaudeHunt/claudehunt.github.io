@@ -1,0 +1,16 @@
+---
+import Page from '../../layouts/Page.astro';
+import ToolNav from '../../components/ToolNav.astro';
+import Addons from '../../components/Addons.astro';
+---
+<Page title="Plugins, hooks, settings, mods and loops for Claude Code" description="Picked add-ons for Claude Code, explained in plain words, with who made each one, how to add it and what to watch out for.">
+  <div class="wrap page">
+    <h1>Plugins and hooks</h1>
+    <p class="intro">Small add-ons that change how Claude Code works. Pick what you need, and we put the install commands together for you.</p>
+    <ToolNav />
+    <Addons />
+    <section class="block-top prose"><h2>Where these come from</h2>
+      <p>Commands that start with “npx claude-code-templates” use the free installer from <a href="https://www.aitmpl.com/" rel="noopener">aitmpl.com</a>, an independent project with an MIT licence. It counts installs unless you set CCT_NO_TRACKING=true. Each name links to the original, so you can read it before you run it.</p>
+      <p>We read the page or file for each one. We tested only those that say “We tried it”. Hooks and mods run on your computer, so add one at a time.</p></section>
+  </div>
+</Page>

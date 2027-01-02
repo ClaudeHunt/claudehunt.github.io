@@ -1,7 +1,7 @@
 import { CATEGORIES, TOOLS, TYPE_LABEL, hunts, setups, skills, tools, usecases } from '../lib/data.js';
 import { TECHNIQUES, WORDS, lessons } from '../lib/lessons.js';
 
-const PAGE = { mcp: ['MCP server', 'mcp'], agent: ['Agent', 'agents'], helper: ['Integration', 'integrations'], winner: ['Hackathon winner', 'winners'] };
+const PAGE = { mcp: ['MCP server', 'mcp'], agent: ['Agent', 'agents'], helper: ['Integration', 'integrations'], plugin: ['Add-on', 'plugins'], winner: ['Hackathon winner', 'winners'] };
 
 export const GET = () => Response.json([
   ...lessons.map((l) => ({ kind: 'Lesson', title: l.title, text: `${l.short} ${l.concept ? `${l.concept.name}: ${l.concept.like}` : ''}`.trim(), url: `/learn/${l.slug}/` })),

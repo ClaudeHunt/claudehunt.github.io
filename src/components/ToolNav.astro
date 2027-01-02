@@ -1,4 +1,4 @@
 ---
-const links = [['/tools/', 'Overview'], ['/tools/mcp/', 'MCP servers'], ['/tools/agents/', 'Agents'], ['/tools/integrations/', 'Integrations'], ['/tools/winners/', 'Hackathon winners']];
+const links = [['/tools/', 'Overview'], ['/tools/mcp/', 'MCP servers'], ['/tools/agents/', 'Agents'], ['/tools/plugins/', 'Plugins and hooks'], ['/tools/integrations/', 'Integrations'], ['/tools/winners/', 'Hackathon winners']];
 ---
 <nav class="subnav" aria-label="Tools">{links.map(([h, t]) => <a href={h} aria-current={Astro.url.pathname === h ? 'page' : undefined}>{t}</a>)}</nav>
